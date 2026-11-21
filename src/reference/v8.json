@@ -1137,6 +1137,24 @@
     }
   },
   "layout_heatmap": {
+    "heatmap-geometry": {
+      "type": "enum",
+      "values": {
+        "vertices": {
+          "doc": "Every vertex of every feature is drawn as a point, so lines and polygons contribute only at their vertices."
+        },
+        "shapes": {
+          "doc": "Lines contribute along their whole length and polygons over their whole area, each spread by the same kernel as a point. A long line, or the inside of a large polygon, adds `heatmap-weight` times `heatmap-intensity`. Points are drawn as with `vertices`. Polygons are blurred with the radius at the current zoom, so a `heatmap-radius` that depends on feature properties applies to points and lines only."
+        }
+      },
+      "default": "vertices",
+      "doc": "How lines and polygons contribute to the heatmap.",
+      "example": "shapes",
+      "sdk-support": {
+        "basic functionality": {}
+      },
+      "property-type": "constant"
+    },
     "visibility": {
       "type": "enum",
       "values": {
@@ -8032,7 +8050,7 @@
       "minimum": 1,
       "transition": true,
       "units": "pixels",
-      "doc": "Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed.",
+      "doc": "Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed. With `heatmap-geometry` set to `shapes`, it is also the distance over which lines and the edges of polygons fade out.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
@@ -8065,7 +8083,7 @@
       "default": 1,
       "minimum": 0,
       "transition": false,
-      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering.",
+      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering. With `heatmap-geometry` set to `shapes`, it is the weight of each line and polygon as a whole.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
