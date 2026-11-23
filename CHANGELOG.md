@@ -1,6 +1,8 @@
 ## main
 ### ✨ Features and improvements
 - Document how `fill-extrusion` roof height, direction, and color work and enlarge the labels in the roof shape illustration ([#2013](https://github.com/maplibre/maplibre-style-spec/issues/2013)) (by [@etnav](https://github.com/etnav))
+- Add `light.ambient-color` and `light.ambient-intensity` properties to configure ambient lighting independently of the directional light
+- _...Add new stuff here..._
 
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
