@@ -1,5 +1,6 @@
 ## main
 ### ✨ Features and improvements
+- Add `fill-extrusion-roof-shape`, `fill-extrusion-roof-direction`, `fill-extrusion-roof-height`, and `fill-extrusion-roof-color` for LOD2 building roofs
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
