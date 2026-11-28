@@ -29,6 +29,75 @@ describe('filter', () => {
         expect(featureFilter(['>=', ['zoom'], 5], 'layers[0].filter').needCamera).toBe(false);
         expect(featureFilter(undefined, 'layers[0].filter').needCamera).toBe(false);
     });
+
+    test('getCameraIndependentFilter returns null when the filter does not read pitch or bearing', () => {
+        expect(
+            featureFilter(
+                ['==', ['get', 'class'], 'primary'],
+                'layers[0].filter'
+            ).getCameraIndependentFilter()
+        ).toBeNull();
+        expect(
+            featureFilter(undefined, 'layers[0].filter').getCameraIndependentFilter()
+        ).toBeNull();
+    });
+
+    test('getCameraIndependentFilter returns the filter without its pitch condition', () => {
+        const filter = featureFilter(
+            ['all', ['==', ['get', 'class'], 'primary'], ['<', ['pitch'], 60]],
+            'layers[0].filter'
+        );
+        expect(filter.needCamera).toBe(true);
+
+        const cameraIndependent = filter.getCameraIndependentFilter();
+
+        expect(cameraIndependent).not.toBe(filter);
+        expect(cameraIndependent.needCamera).toBe(false);
+        expect(
+            cameraIndependent.filter({zoom: 0}, {properties: {class: 'primary'}} as any as Feature)
+        ).toBe(true);
+        expect(
+            cameraIndependent.filter({zoom: 0}, {
+                properties: {class: 'residential'}
+            } as any as Feature)
+        ).toBe(false);
+    });
+
+    test('getCameraIndependentFilter returns null when the same condition reads both pitch and a feature property', () => {
+        const filter = featureFilter(
+            ['case', ['>', ['pitch'], 60], ['==', ['get', 'class'], 'primary'], true],
+            'layers[0].filter'
+        );
+
+        expect(filter.getCameraIndependentFilter()).toBeNull();
+    });
+
+    test('getCameraIndependentFilter does not take a literal "pitch" string for the pitch expression', () => {
+        const cameraIndependent = featureFilter(
+            [
+                'all',
+                ['in', ['get', 'name'], ['literal', ['pitch', 'bearing']]],
+                ['<', ['pitch'], 60]
+            ],
+            'layers[0].filter'
+        ).getCameraIndependentFilter();
+
+        expect(
+            cameraIndependent.filter({zoom: 0}, {properties: {name: 'pitch'}} as any as Feature)
+        ).toBe(true);
+        expect(
+            cameraIndependent.filter({zoom: 0}, {properties: {name: 'other'}} as any as Feature)
+        ).toBe(false);
+    });
+
+    test('getCameraIndependentFilter returns null when a pitch condition reads a feature property inside collator options', () => {
+        const filter = featureFilter(
+            ['==', ['to-string', ['pitch']], '0', ['collator', {locale: ['get', 'lang']}]],
+            'layers[0].filter'
+        );
+
+        expect(filter.getCameraIndependentFilter()).toBeNull();
+    });
 });
 
 describe('getGlobalStateRefs', () => {

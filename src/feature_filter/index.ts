@@ -1,9 +1,9 @@
 import {createExpression, findGlobalStateRefs} from '../expression';
 import {isGlobalPropertyConstant} from '../expression/compound_expression';
-import type {GlobalProperties, Feature} from '../expression';
 import {ICanonicalTileID} from '../tiles_and_coordinates';
 import {StylePropertySpecification} from '..';
 import {ExpressionFilterSpecification, type FilterSpecification} from '../types.g';
+import type {GlobalProperties, Feature} from '../expression';
 
 type FilterExpression = (
     globalProperties: GlobalProperties,
@@ -20,6 +20,14 @@ export type FeatureFilter = {
      */
     needCamera: boolean;
     getGlobalStateRefs: () => Set<string>;
+    /**
+     * For a filter that reads the camera, the part that reads the feature, when the rest reads only the camera: a
+     * feature passes this filter exactly when it passes the returned filter and the camera conditions hold, and those
+     * give every feature the same answer. So a renderer can drop features before the camera is known, and filter the
+     * rest together. Null when the filter doesn't read the camera, or has a condition that reads both the camera and the
+     * feature and so can't be split.
+     */
+    getCameraIndependentFilter: () => FeatureFilter | null;
 };
 
 type MixedFilterDiagnostic = {
@@ -258,7 +266,8 @@ export function featureFilter(
             filter: () => true,
             needGeometry: false,
             needCamera: false,
-            getGlobalStateRefs: () => new Set()
+            getGlobalStateRefs: () => new Set(),
+            getCameraIndependentFilter: () => null
         };
     }
 
@@ -278,6 +287,16 @@ export function featureFilter(
         throw new Error(compiled.value.map((err) => `${err.key}: ${err.message}`).join(', '));
     } else {
         const needGeometry = geometryNeeded(filter);
+        const needCamera = !isGlobalPropertyConstant(compiled.value.expression, [
+            'pitch',
+            'bearing'
+        ]);
+        const cameraIndependentFilter = createCameraIndependentFilter(
+            filter as ExpressionFilterSpecification,
+            needCamera,
+            rootKey,
+            globalState
+        );
         return {
             filter: (
                 globalProperties: GlobalProperties,
@@ -285,10 +304,49 @@ export function featureFilter(
                 canonical?: ICanonicalTileID
             ) => compiled.value.evaluate(globalProperties, feature, {}, canonical),
             needGeometry,
-            needCamera: !isGlobalPropertyConstant(compiled.value.expression, ['pitch', 'bearing']),
-            getGlobalStateRefs: () => findGlobalStateRefs(compiled.value.expression)
+            needCamera,
+            getGlobalStateRefs: () => findGlobalStateRefs(compiled.value.expression),
+            getCameraIndependentFilter: () => cameraIndependentFilter
         };
     }
+}
+
+/**
+ * Compiles the conditions of a filter that don't read the camera, see {@link FeatureFilter.getCameraIndependentFilter}.
+ *
+ * A filter is the conditions of its top-level `all`, or the filter itself. When none of them reads both the camera and
+ * the feature, the filter is exactly the returned conditions together with the ones that read the camera, and those give
+ * every feature the same answer.
+ * @param filter - the filter, in expression syntax
+ * @param needCamera - whether the filter reads the camera
+ * @param rootKey - where the filter is in the style, for runtime warnings
+ * @param globalState - the global state the filter reads
+ * @returns the compiled conditions, or null when the filter doesn't read the camera or a condition reads both the
+ * camera and the feature
+ */
+function createCameraIndependentFilter(
+    filter: ExpressionFilterSpecification,
+    needCamera: boolean,
+    rootKey: string,
+    globalState?: Record<string, any>
+): FeatureFilter | null {
+    if (!needCamera) return null;
+
+    const conditions = (
+        Array.isArray(filter) && filter[0] === 'all' ? filter.slice(1) : [filter]
+    ) as ExpressionFilterSpecification[];
+    const remaining: ExpressionFilterSpecification[] = [];
+    for (const condition of conditions) {
+        const readsCamera = containsOperator(condition, CAMERA_OPERATORS);
+        if (!readsCamera) {
+            remaining.push(condition);
+            continue;
+        }
+        const readsFeature = containsOperator(condition, FEATURE_OPERATORS);
+        if (readsFeature) return null;
+    }
+
+    return featureFilter(['all', ...remaining], rootKey, globalState);
 }
 
 // Comparison function to sort numbers and strings
@@ -301,6 +359,39 @@ function geometryNeeded(filter) {
     if (filter[0] === 'within' || filter[0] === 'distance') return true;
     for (let index = 1; index < filter.length; index++) {
         if (geometryNeeded(filter[index])) return true;
+    }
+    return false;
+}
+
+/** The operators that read the camera, which a renderer can only supply once the camera is known. */
+const CAMERA_OPERATORS = new Set(['pitch', 'bearing']);
+
+/** The operators that read the feature, so that a condition using them can decide differently for each feature. */
+const FEATURE_OPERATORS = new Set([
+    'get',
+    'has',
+    'properties',
+    'id',
+    'geometry-type',
+    'feature-state',
+    'within',
+    'distance'
+]);
+
+/**
+ * Whether any expression inside `json`, outside of literal values, uses one of `operators`.
+ * @param json - the expression, or a value inside one, to look through
+ * @param operators - the operators to look for
+ * @returns whether any of them is used
+ */
+function containsOperator(json: unknown, operators: Set<string>): boolean {
+    if (Array.isArray(json)) {
+        if (json[0] === 'literal') return false;
+        if (operators.has(json[0])) return true;
+        return json.some((child) => containsOperator(child, operators));
+    }
+    if (json !== null && typeof json === 'object') {
+        return Object.values(json).some((child) => containsOperator(child, operators));
     }
     return false;
 }
