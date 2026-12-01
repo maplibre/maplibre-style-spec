@@ -7299,7 +7299,7 @@
       "default": 0,
       "minimum": 0,
       "maximum": 1,
-      "doc": "Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and not yet implemented in any SDK.",
+      "doc": "Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -7321,7 +7321,7 @@
       "default": 3,
       "minimum": 0,
       "units": "meters",
-      "doc": "Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and not yet implemented in any SDK.",
+      "doc": "Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -7343,7 +7343,7 @@
       "default": 0,
       "minimum": 0,
       "maximum": 1,
-      "doc": "Intensity of the ambient occlusion darkening applied to the ground around the base of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and not yet implemented in any SDK.",
+      "doc": "Intensity of the ambient occlusion darkening applied to the ground around the base of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -7365,7 +7365,7 @@
       "default": 3,
       "minimum": 0,
       "units": "meters",
-      "doc": "Radius of the ambient occlusion effect applied to the ground around the base of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-ground-intensity` is `0`. **Note:** this property is experimental and not yet implemented in any SDK.",
+      "doc": "Radius of the ambient occlusion effect applied to the ground around the base of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-ground-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
