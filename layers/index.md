@@ -1913,7 +1913,7 @@ Whether this layer is displayed.
 
 ### hillshade-illumination-direction
 
-*[Paint](<#paint>) property. Optional [numberArray](<https://maplibre.org/maplibre-style-spec/types/index.md#numberarray>) with value(s) in range `[0, 359]`. Defaults to `335`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions.*
+*[Paint](<#paint>) property. Optional [numberArray](<https://maplibre.org/maplibre-style-spec/types/index.md#numberarray>) with value(s) in range `[0, 360]`. Defaults to `335`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions.*
 
 The direction of the light source(s) used to generate the hillshading with 0 as the top of the viewport if [`hillshade-illumination-anchor`](<https://maplibre.org/maplibre-style-spec/layers/index.md#hillshade-illumination-anchor>) is set to `viewport` and due north if `hillshade-illumination-anchor` is set to `map`. Only when [`hillshade-method`](<https://maplibre.org/maplibre-style-spec/layers/index.md#hillshade-method>) is set to `multidirectional` can you specify multiple light sources.
 
