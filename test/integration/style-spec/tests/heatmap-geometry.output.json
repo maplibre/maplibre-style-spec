@@ -1,0 +1,17 @@
+[
+  {
+    "message": "layers[2].layout.heatmap-geometry: expected one of [vertices, shapes], \"polygons\" found",
+    "severity": "error",
+    "line": 34
+  },
+  {
+    "message": "layers[3].layout.heatmap-geometry: expected one of [vertices, shapes], [\"get\",\"geometry\"] found",
+    "severity": "error",
+    "line": 42
+  },
+  {
+    "message": "layers[4].layout.heatmap-geometry: expected one of [vertices, shapes], [\"step\",[\"zoom\"],\"vertices\",8,\"shapes\"] found",
+    "severity": "error",
+    "line": 50
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "version": 8,
+  "sources": {
+    "storms": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "valid-shapes",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry": "shapes"
+      }
+    },
+    {
+      "id": "valid-vertices",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry": "vertices"
+      }
+    },
+    {
+      "id": "unknown-geometry",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry": "polygons"
+      }
+    },
+    {
+      "id": "geometry-from-feature",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry": ["get", "geometry"]
+      }
+    },
+    {
+      "id": "geometry-by-zoom",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry": ["step", ["zoom"], "vertices", 8, "shapes"]
+      }
+    }
+  ]
+}
