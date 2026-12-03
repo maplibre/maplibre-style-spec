@@ -3,6 +3,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Document `hillshade-illumination-direction` as accepting values up to 360 instead of 359, since it takes fractional degrees ([#939](https://github.com/maplibre/maplibre-style-spec/issues/939)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 - _...Add new stuff here..._
 
 ## 27.0.0
