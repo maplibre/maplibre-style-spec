@@ -22,6 +22,7 @@ import {ProjectionDefinition} from './types/projection_definition';
 import {GlobalState} from './definitions/global_state';
 import {RuntimeError} from './runtime_error';
 import {success, error} from '../util/result';
+import {getOwn} from '../util/get_own';
 import {
     supportsPropertyExpression,
     supportsZoomExpression,
@@ -99,6 +100,10 @@ export type FeatureState = {[_: string]: any};
 
 export type GlobalProperties = Readonly<{
     zoom: number;
+    /** The pitch of the camera in degrees, supplied while symbols are placed. */
+    pitch?: number;
+    /** The bearing of the camera in degrees, supplied while symbols are placed. */
+    bearing?: number;
     heatmapDensity?: number;
     elevation?: number;
     lineProgress?: number;
@@ -243,7 +248,7 @@ export function isExpression(expression: unknown) {
         Array.isArray(expression) &&
         expression.length > 0 &&
         typeof expression[0] === 'string' &&
-        expression[0] in expressions
+        getOwn(expressions, expression[0]) !== undefined
     );
 }
 
@@ -517,6 +522,15 @@ export function createPropertyExpression(
     const isZoomConstant = isGlobalPropertyConstant(parsed, ['zoom']);
     if (!isZoomConstant && !supportsZoomExpression(propertySpec)) {
         return error([new ExpressionParsingError('', 'zoom expressions not supported')]);
+    }
+
+    if (!isGlobalPropertyConstant(parsed, ['pitch', 'bearing'])) {
+        return error([
+            new ExpressionParsingError(
+                '',
+                '"pitch" and "bearing" expressions are only supported in symbol layer filters.'
+            )
+        ]);
     }
 
     const zoomCurve = findZoomCurve(parsed);
@@ -839,10 +853,20 @@ function addGlobalState(
     globals: GlobalProperties,
     globalState: Record<string, any>
 ): GlobalProperties {
-    const {zoom, heatmapDensity, elevation, lineProgress, isSupportedScript, accumulated} =
-        globals ?? {};
+    const {
+        zoom,
+        pitch,
+        bearing,
+        heatmapDensity,
+        elevation,
+        lineProgress,
+        isSupportedScript,
+        accumulated
+    } = globals ?? {};
     return {
         zoom,
+        pitch,
+        bearing,
         heatmapDensity,
         elevation,
         lineProgress,

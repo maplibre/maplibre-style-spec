@@ -1,13 +1,46 @@
 ## main
 ### ✨ Features and improvements
 - Add `heatmap-geometry`, so a heatmap can spread lines along their length and polygons over their area instead of only at their vertices
+- Add `fill-extrusion-roof-shape`, `fill-extrusion-roof-direction`, `fill-extrusion-roof-height`, and `fill-extrusion-roof-color` for LOD2 building roofs
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Document that a key in a source overrides the same key in the TileJSON loaded from its `url` ([#2006](https://github.com/maplibre/maplibre-style-spec/issues/2006)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Document `hillshade-illumination-direction` as accepting values up to 360 instead of 359, since it takes fractional degrees ([#939](https://github.com/maplibre/maplibre-style-spec/issues/939)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 - _...Add new stuff here..._
 
-## 26.9.0
+## 27.0.0
 ### ✨ Features and improvements
+- Remove the unused `fill-extrusion-layer-opacity` ([#2022](https://github.com/maplibre/maplibre-style-spec/pull/2022)) (by [@birkskyum](https://github.com/birkskyum))
+
+### 🐞 Bug fixes
+
+## 26.11.0
+### ✨ Features and improvements
+- Add the `difference`, `exclusion`, `soft-light`, `hard-light`, `darken`, `lighten`, `color-dodge`, `color-burn`, `hue` and `saturation` blend modes to `fill-layer-blend`, `line-layer-blend` and `raster-layer-blend` ([#2017](https://github.com/maplibre/maplibre-style-spec/pull/2017)) (by [@jo-chemla](https://github.com/jo-chemla))
+
+
+### 🐞 Bug fixes
+
+
+## 26.10.0
+
+### ✨ Features and improvements
+
+- Add `fill-rounded-corner-distance` for rounded polygon corners in fill layers ([#2007](https://github.com/maplibre/maplibre-style-spec/pull/2007)) (by [@louwers](https://github.com/louwers))
+- Add the `pitch` and `bearing` expressions for symbol layer filters ([#346](https://github.com/maplibre/maplibre-style-spec/issues/346)) (by [@HarelM](https://github.com/HarelM))
+- Add `--max-line-length` to `gl-style-format` and a `maxLength` argument to `format()` for an adjustable maximum line length ([#2011](https://github.com/maplibre/maplibre-style-spec/pull/2011)) (by [@zstadler](https://github.com/zstadler))
+- Read standard input in `gl-style-format` and `gl-style-validate` when no path is given ([#2015](https://github.com/maplibre/maplibre-style-spec/pull/2015)) (by [@zstadler](https://github.com/zstadler))
+
+### 🐞 Bug fixes
+
+- Report validation errors instead of throwing when validating malformed styles ([#1025](https://github.com/maplibre/maplibre-style-spec/issues/1025)) (by [@HarelM](https://github.com/HarelM))
+- Improve error handling ([#2008](https://github.com/maplibre/maplibre-style-spec/pull/2008)) (by [@HarelM](https://github.com/HarelM))
+
+## 26.9.0
+
+### ✨ Features and improvements
+
 - Make `fill-extrusion-opacity` data-driven and add `fill-extrusion-layer-opacity` for the opacity of the layer as a whole ([#1994](https://github.com/maplibre/maplibre-style-spec/pull/1994)) (by [@birkskyum](https://github.com/birkskyum))
 
 ### 🐞 Bug fixes
