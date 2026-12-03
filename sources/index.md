@@ -63,7 +63,12 @@ The type of the source.
 
 *Optional [string](<https://maplibre.org/maplibre-style-spec/types/index.md#string>).*
 
-A URL to a TileJSON resource. Supported protocols are `http:` and `https:`.
+A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ✅ | ✅ | ✅ |
+| source keys override TileJSON | ✅ | ❌ ([\#4885](<https://github.com/maplibre/maplibre-native/issues/4885>)) | ❌ ([\#4885](<https://github.com/maplibre/maplibre-native/issues/4885>)) |
 
 ### tiles
 
@@ -188,7 +193,12 @@ The type of the source.
 
 *Optional [string](<https://maplibre.org/maplibre-style-spec/types/index.md#string>).*
 
-A URL to a TileJSON resource. Supported protocols are `http:` and `https:`.
+A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ✅ | ✅ | ✅ |
+| source keys override TileJSON | ✅ | ❌ ([\#4885](<https://github.com/maplibre/maplibre-native/issues/4885>)) | ❌ ([\#4885](<https://github.com/maplibre/maplibre-native/issues/4885>)) |
 
 ### tiles
 
@@ -289,7 +299,12 @@ The type of the source.
 
 *Optional [string](<https://maplibre.org/maplibre-style-spec/types/index.md#string>).*
 
-A URL to a TileJSON resource. Supported protocols are `http:` and `https:`.
+A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ✅ | ✅ | ✅ |
+| source keys override TileJSON | ✅ | ❌ ([\#4885](<https://github.com/maplibre/maplibre-native/issues/4885>)) | ❌ ([\#4885](<https://github.com/maplibre/maplibre-native/issues/4885>)) |
 
 ### tiles
 
