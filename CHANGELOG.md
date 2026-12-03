@@ -8,12 +8,10 @@
 
 ### 🐞 Bug fixes
 
-- Document hillshade-illumination-direction up to 360 degrees ([#2032](https://github.com/maplibre/maplibre-style-spec/pull/2032)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
-- Document that source keys override the TileJSON loaded from url ([#2031](https://github.com/maplibre/maplibre-style-spec/pull/2031)) (by [@KhadeerBasha1232]
-
-### 🐞 Bug fixes
+- Document `hillshade-illumination-direction` can support up to 360 degrees ([#2032](https://github.com/maplibre/maplibre-style-spec/pull/2032)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 - Document that a key in a source overrides the same key in the TileJSON loaded from its `url` ([#2006](https://github.com/maplibre/maplibre-style-spec/issues/2006)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 - Document `hillshade-illumination-direction` as accepting values up to 360 instead of 359, since it takes fractional degrees ([#939](https://github.com/maplibre/maplibre-style-spec/issues/939)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Link the `in` expression to an example that uses it, instead of one with a legacy `in` filter ([#665](https://github.com/maplibre/maplibre-style-spec/issues/665)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 
 ## 27.0.0
 ### ✨ Features and improvements
