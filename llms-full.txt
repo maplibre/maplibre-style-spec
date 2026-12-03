@@ -888,7 +888,7 @@ Example:
 
 Determines whether an item exists in an array or a substring exists in a string.
 
-- [Measure distances](<https://maplibre.org/maplibre-gl-js/docs/examples/measure-distances/>)
+- [Select features with boxZoomEnd callback](<https://maplibre.org/maplibre-gl-js/docs/examples/select-features-with-boxzoomend-callback/>)
 
 Syntax:
 
