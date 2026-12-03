@@ -1256,10 +1256,18 @@
         }
       },
       "default": "flat",
-      "doc": "The LOD2 roof shape used when extruding the fill. Values are a subset of Overture Maps `roof_shape`. Unknown values fall back to `flat`.",
+      "doc": "The LOD2 roof shape used when extruding the fill. Values are a subset of Overture Maps `roof_shape`. Unknown values fall back to `flat`.\n![fill-extrusion-roof-shape values](assets/fill-extrusion-roof-shape.png)",
       "sdk-support": {
-        "basic functionality": {},
-        "data-driven styling": {}
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
       },
       "expression": {
         "interpolated": false,
@@ -1277,8 +1285,16 @@
       "units": "degrees",
       "doc": "Bearing of the main roof slope face in degrees clockwise from north, matching OSM `roof:direction`. When unset, the direction is derived from the roof frame.",
       "sdk-support": {
-        "basic functionality": {},
-        "data-driven styling": {}
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
       },
       "expression": {
         "interpolated": false,
@@ -7175,8 +7191,16 @@
         }
       ],
       "sdk-support": {
-        "basic functionality": {},
-        "data-driven styling": {}
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
       },
       "expression": {
         "interpolated": true,
@@ -7195,8 +7219,16 @@
       "doc": "Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of `0` means a zero-height roof.",
       "transition": true,
       "sdk-support": {
-        "basic functionality": {},
-        "data-driven styling": {}
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
       },
       "expression": {
         "interpolated": true,
