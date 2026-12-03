@@ -1072,6 +1072,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-shape
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-direction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fill-extrusion-opacity" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1087,6 +1109,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         fill-extrusion-color
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-color
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-height" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-height
       </span>
     </span>
   </a>
@@ -3353,6 +3397,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-shape
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-direction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fill-extrusion-opacity" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3368,6 +3434,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         fill-extrusion-color
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-color
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-roof-height" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-roof-height
       </span>
     </span>
   </a>
@@ -5895,7 +5983,7 @@
 </table>
 <h3 id="fill-extrusion-rounded-corner-distance">fill-extrusion-rounded-corner-distance<a class="headerlink" href="#fill-extrusion-rounded-corner-distance" title="Permanent link">&para;</a></h3>
 <p><em><a href="#layout">Layout</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, ∞)</code>. Units in meters. Defaults to <code>0</code>.</em></p>
-<p>The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of <code>0</code> disables rounded corners.</p>
+<p>The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of <code>0</code> disables rounded corners. Applies only when <a href="../layers/#fill-extrusion-roof-shape"><code>fill-extrusion-roof-shape</code></a> is <code>flat</code>.</p>
 <table>
 <thead>
 <tr>
@@ -5911,6 +5999,74 @@
 <td>6.2.0</td>
 <td>13.4.0</td>
 <td>6.28.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fill-extrusion-roof-shape">fill-extrusion-roof-shape<a class="headerlink" href="#fill-extrusion-roof-shape" title="Permanent link">&para;</a></h3>
+<p><em><a href="#layout">Layout</a> property. Optional <a href="../types/#enum">enum</a>. Possible values: <code>flat</code>, <code>skillion</code>, <code>gabled</code>, <code>hipped</code>, <code>half_hipped</code>, <code>pyramidal</code>, <code>mansard</code>, <code>gambrel</code>, <code>saltbox</code>, <code>round</code>, <code>dome</code>. Defaults to <code>"flat"</code>.</em></p>
+<p>The LOD2 roof shape used when extruding the fill. Values are a subset of Overture Maps <code>roof_shape</code>. Unknown values fall back to <code>flat</code>.
+<img alt="fill-extrusion-roof-shape values" src="../assets/fill-extrusion-roof-shape.png" /></p>
+<ul>
+<li><code>flat</code>: A flat roof matching the top of a simple extrusion.</li>
+<li><code>skillion</code>: A single-pitch shed roof.</li>
+<li><code>gabled</code>: A two-sided gabled roof with vertical gable walls.</li>
+<li><code>hipped</code>: A roof that slopes down to the eaves on all sides.</li>
+<li><code>half_hipped</code>: A gabled roof with hips on the short ends.</li>
+<li><code>pyramidal</code>: A roof that rises to a single apex.</li>
+<li><code>mansard</code>: A roof with a shallow upper slope and a steep lower slope on each side.</li>
+<li><code>gambrel</code>: A two-sided roof with a shallow upper slope and a steep lower slope.</li>
+<li><code>saltbox</code>: An asymmetrical two-sided roof with one long and one short slope.</li>
+<li><code>round</code>: A vaulted roof approximated by a sequence of planes.</li>
+<li><code>dome</code>: A dome profile extruded radially over the footprint.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+</tr>
+<tr>
+<td>data-driven styling</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fill-extrusion-roof-direction">fill-extrusion-roof-direction<a class="headerlink" href="#fill-extrusion-roof-direction" title="Permanent link">&para;</a></h3>
+<p><em><a href="#layout">Layout</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, 360]</code>. Units in degrees.</em></p>
+<p>Bearing of the main roof slope face in degrees clockwise from north, matching OSM <code>roof:direction</code>. When unset, the direction is derived from the roof frame.</p>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+</tr>
+<tr>
+<td>data-driven styling</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -5987,6 +6143,60 @@
 </tr>
 </tbody>
 </table>
+<h3 id="fill-extrusion-roof-color">fill-extrusion-roof-color<a class="headerlink" href="#fill-extrusion-roof-color" title="Permanent link">&para;</a></h3>
+<p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#color">color</a>. Disabled by <a href="#fill-extrusion-pattern"><code>fill-extrusion-pattern</code></a>. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>The color of roof surfaces. Matches <a href="../layers/#fill-extrusion-color"><code>fill-extrusion-color</code></a> if unspecified. Wall surfaces keep using <code>fill-extrusion-color</code>.</p>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+</tr>
+<tr>
+<td>data-driven styling</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fill-extrusion-roof-height">fill-extrusion-roof-height<a class="headerlink" href="#fill-extrusion-roof-height" title="Permanent link">&para;</a></h3>
+<p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, ∞)</code>. Units in meters. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of <code>0</code> means a zero-height roof.</p>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+</tr>
+<tr>
+<td>data-driven styling</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9203">#9203</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5195">#5195</a>)</td>
+</tr>
+</tbody>
+</table>
 <h3 id="fill-extrusion-translate">fill-extrusion-translate<a class="headerlink" href="#fill-extrusion-translate" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#array">array</a>. Units in pixels. Defaults to <code>[0,0]</code>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
 <p>The geometry's offset. Values are <code>[x, y]</code> where negatives indicate left and up (on the flat plane), respectively.</p>
@@ -6047,7 +6257,7 @@
 </table>
 <h3 id="fill-extrusion-pattern">fill-extrusion-pattern<a class="headerlink" href="#fill-extrusion-pattern" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#resolvedimage">resolvedImage</a>. <a href="../transition/">Transitionable</a>.</em></p>
-<p>Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.</p>
+<p>Name of image in sprite to use for drawing images on extruded fills. Projected from above onto roof surfaces. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.</p>
 <table>
 <thead>
 <tr>
@@ -6080,7 +6290,7 @@
 </table>
 <h3 id="fill-extrusion-height">fill-extrusion-height<a class="headerlink" href="#fill-extrusion-height" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a>. Units in meters. Defaults to <code>0</code>. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
-<p>The height with which to extrude this layer. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.</p>
+<p>The height with which to extrude this layer. When <a href="../layers/#fill-extrusion-roof-shape"><code>fill-extrusion-roof-shape</code></a> is not <code>flat</code>, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.</p>
 <table>
 <thead>
 <tr>
@@ -6158,7 +6368,7 @@
 </table>
 <h3 id="fill-extrusion-vertical-gradient">fill-extrusion-vertical-gradient<a class="headerlink" href="#fill-extrusion-vertical-gradient" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#boolean">boolean</a>. Defaults to <code>true</code>.</em></p>
-<p>Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, sides will be shaded slightly darker farther down.</p>
+<p>Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, wall sides will be shaded slightly darker farther down; roof surfaces are not affected.</p>
 <table>
 <thead>
 <tr>

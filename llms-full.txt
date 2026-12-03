@@ -3401,11 +3401,45 @@ Whether this layer is displayed.
 
 *[Layout](<#layout>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, ∞)`. Units in meters. Defaults to `0`.*
 
-The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners.
+The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners. Applies only when [`fill-extrusion-roof-shape`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-roof-shape>) is `flat`.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
 | basic functionality | 6.2.0 | 13.4.0 | 6.28.0 |
+
+### fill-extrusion-roof-shape
+
+*[Layout](<#layout>) property. Optional [enum](<https://maplibre.org/maplibre-style-spec/types/index.md#enum>). Possible values: `flat`, `skillion`, `gabled`, `hipped`, `half_hipped`, `pyramidal`, `mansard`, `gambrel`, `saltbox`, `round`, `dome`. Defaults to `"flat"`.*
+
+The LOD2 roof shape used when extruding the fill. Values are a subset of Overture Maps `roof_shape`. Unknown values fall back to `flat`. ![fill-extrusion-roof-shape values](<https://maplibre.org/maplibre-style-spec/assets/fill-extrusion-roof-shape.png>)
+
+- `flat`: A flat roof matching the top of a simple extrusion.
+- `skillion`: A single-pitch shed roof.
+- `gabled`: A two-sided gabled roof with vertical gable walls.
+- `hipped`: A roof that slopes down to the eaves on all sides.
+- `half_hipped`: A gabled roof with hips on the short ends.
+- `pyramidal`: A roof that rises to a single apex.
+- `mansard`: A roof with a shallow upper slope and a steep lower slope on each side.
+- `gambrel`: A two-sided roof with a shallow upper slope and a steep lower slope.
+- `saltbox`: An asymmetrical two-sided roof with one long and one short slope.
+- `round`: A vaulted roof approximated by a sequence of planes.
+- `dome`: A dome profile extruded radially over the footprint.
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
+| data-driven styling | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
+
+### fill-extrusion-roof-direction
+
+*[Layout](<#layout>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, 360]`. Units in degrees.*
+
+Bearing of the main roof slope face in degrees clockwise from north, matching OSM `roof:direction`. When unset, the direction is derived from the roof frame.
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
+| data-driven styling | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
 
 ### fill-extrusion-opacity
 
@@ -3433,6 +3467,28 @@ The base color of the extruded fill. The extrusion's surfaces will be shaded dif
 | data-driven styling | 0.27.0 | 5.1.0 | 3.6.0 |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 5.6.0 | 13.7.1 | 7.0.0 |
 | [`elevation`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#elevation>) expression | ❌ ([\#8799](<https://github.com/maplibre/maplibre-gl-js/issues/8799>)) | ❌ ([\#4787](<https://github.com/maplibre/maplibre-native/issues/4787>)) | ❌ ([\#4787](<https://github.com/maplibre/maplibre-native/issues/4787>)) |
+
+### fill-extrusion-roof-color
+
+*[Paint](<#paint>) property. Optional [color](<https://maplibre.org/maplibre-style-spec/types/index.md#color>). Disabled by [`fill-extrusion-pattern`](<#fill-extrusion-pattern>). Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
+
+The color of roof surfaces. Matches [`fill-extrusion-color`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-color>) if unspecified. Wall surfaces keep using `fill-extrusion-color`.
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
+| data-driven styling | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
+
+### fill-extrusion-roof-height
+
+*[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, ∞)`. Units in meters. Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
+
+Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of `0` means a zero-height roof.
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
+| data-driven styling | ❌ ([\#9203](<https://github.com/maplibre/maplibre-gl-js/issues/9203>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) | ❌ ([\#5195](<https://github.com/maplibre/maplibre-native/issues/5195>)) |
 
 ### fill-extrusion-translate
 
@@ -3463,7 +3519,7 @@ Controls the frame of reference for [`fill-extrusion-translate`](<https://maplib
 
 *[Paint](<#paint>) property. Optional [resolvedImage](<https://maplibre.org/maplibre-style-spec/types/index.md#resolvedimage>). [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.
+Name of image in sprite to use for drawing images on extruded fills. Projected from above onto roof surfaces. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
@@ -3475,7 +3531,7 @@ Name of image in sprite to use for drawing images on extruded fills. For seamles
 
 *[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>). Units in meters. Defaults to `0`. Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-The height with which to extrude this layer. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.
+The height with which to extrude this layer. When [`fill-extrusion-roof-shape`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-roof-shape>) is not `flat`, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
@@ -3501,7 +3557,7 @@ The height with which to extrude the base of this layer. Must be less than or eq
 
 *[Paint](<#paint>) property. Optional [boolean](<https://maplibre.org/maplibre-style-spec/types/index.md#boolean>). Defaults to `true`.*
 
-Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, sides will be shaded slightly darker farther down.
+Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, wall sides will be shaded slightly darker farther down; roof surfaces are not affected.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
