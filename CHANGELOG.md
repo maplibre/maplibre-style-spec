@@ -3,6 +3,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Document that a key in a source overrides the same key in the TileJSON loaded from its `url` ([#2006](https://github.com/maplibre/maplibre-style-spec/issues/2006)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 - _...Add new stuff here..._
 
 ## 27.0.0

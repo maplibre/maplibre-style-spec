@@ -302,7 +302,7 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON."
     },
     "tiles": {
       "type": "array",
@@ -431,7 +431,7 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON."
     },
     "tiles": {
       "type": "array",
@@ -525,7 +525,7 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON."
     },
     "tiles": {
       "type": "array",
