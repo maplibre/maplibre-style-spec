@@ -2,15 +2,14 @@
 ### ✨ Features and improvements
 - _...Add new stuff here..._
 
-### 🐞 Bug fixes
-- _...Add new stuff here..._
-
-- Document that source keys override the TileJSON loaded from url ([#2031](https://github.com/maplibre/maplibre-style-spec/pull/2031)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
-- feat: add fill-extrusion roof properties ([#2014](https://github.com/maplibre/maplibre-style-spec/pull/2014)) (by [@etnav](https://github.com/etnav))
-- Document hillshade-illumination-direction up to 360 degrees ([#2032](https://github.com/maplibre/maplibre-style-spec/pull/2032)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 ## 27.1.0
 ### ✨ Features and improvements
-- Add `fill-extrusion-roof-shape`, `fill-extrusion-roof-direction`, `fill-extrusion-roof-height`, and `fill-extrusion-roof-color` for LOD2 building roofs
+- Add `fill-extrusion-roof-shape`, `fill-extrusion-roof-direction`, `fill-extrusion-roof-height`, and `fill-extrusion-roof-color` for LOD2 building roofs ([#2014](https://github.com/maplibre/maplibre-style-spec/pull/2014)) (by [@etnav](https://github.com/etnav))
+
+### 🐞 Bug fixes
+
+- Document hillshade-illumination-direction up to 360 degrees ([#2032](https://github.com/maplibre/maplibre-style-spec/pull/2032)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Document that source keys override the TileJSON loaded from url ([#2031](https://github.com/maplibre/maplibre-style-spec/pull/2031)) (by [@KhadeerBasha1232]
 
 ### 🐞 Bug fixes
 - Document that a key in a source overrides the same key in the TileJSON loaded from its `url` ([#2006](https://github.com/maplibre/maplibre-style-spec/issues/2006)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
