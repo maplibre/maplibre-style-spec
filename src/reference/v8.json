@@ -243,7 +243,7 @@
       },
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6637",
+          "js": "6.7.0",
           "android": "11.13.0",
           "ios": "6.18.0"
         }
@@ -361,10 +361,10 @@
     "sparse": {
       "type": "boolean",
       "default": false,
-      "doc": "Experimental. Whether the tileset is sparse. When `true`, an empty tile response (HTTP 204, or no tile data from an archive such as PMTiles) means the tileset has no tile there at that zoom level, and a renderer may use a tile from a lower zoom level in its place. When `false`, an empty tile response means the tile is in the tileset and has nothing at that place.",
+      "doc": "Experimental. Whether the tileset is sparse (leaves tiles out). When `true`, a tile the server answers with a 404 (Not Found) is drawn from the nearest ancestor tile that exists, up to 10 zoom levels up and no lower than `minzoom`, sliced. When no ancestor in reach exists, the tile is empty. When `false`, a tile the server answers with a 404 is empty. Either way, a response without content, such as a 204 (No Content), is a tile that exists and has nothing in it.",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/3990",
+          "js": "6.17.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4767",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4767"
         }
@@ -2434,7 +2434,7 @@
           "ios": "4.0.0"
         },
         "local fonts": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/3302",
+          "js": "5.11.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/165",
           "ios": "https://github.com/maplibre/maplibre-native/issues/165"
         },
@@ -3268,7 +3268,7 @@
       ],
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/644",
+          "js": "6.6.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/1929",
           "ios": "https://github.com/maplibre/maplibre-native/issues/1929"
         }
@@ -4220,7 +4220,7 @@
         "group": "Ramps, scales, curves",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           }
@@ -4259,7 +4259,7 @@
         "group": "Ramps, scales, curves",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
@@ -5121,7 +5121,7 @@
         "group": "Camera",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/8671",
+            "js": "6.21.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4077",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
           }
@@ -5150,7 +5150,7 @@
         "group": "Camera",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/8671",
+            "js": "6.21.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4077",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
           }
@@ -6937,7 +6937,7 @@
       "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike per-feature opacity properties such as `fill-opacity`, this property affects the final composited layer output and determines how it interacts with the existing map contents.\n\n![fill-layer-blend examples](assets/fill-layer-blend.svg)",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/48",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/2963",
           "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
         }
@@ -6962,7 +6962,7 @@
           "ios": "3.5.0"
         },
         "SDF fill pattern colorization": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/8342",
+          "js": "6.8.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4526",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4526"
         },
@@ -7125,7 +7125,7 @@
       "doc": "The distance from each fill corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners.",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9122",
+          "js": "6.21.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4670",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4670"
         }
@@ -7159,7 +7159,7 @@
           "ios": "7.0.0"
         },
         "data-driven styling": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/4492",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/5047",
           "ios": "https://github.com/maplibre/maplibre-native/issues/5047"
         }
@@ -7599,7 +7599,7 @@
       "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike per-feature opacity properties such as [`line-opacity`](#line-opacity), this property affects the final composited layer output and determines how it interacts with the existing map contents.\n\n![line-layer-blend examples](assets/line-layer-blend.svg)",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/48",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/2963",
           "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
         }
@@ -9077,7 +9077,7 @@
       "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike [`raster-opacity`](#raster-opacity), which only fades the layer, this property determines how its colors interact with the existing map contents.",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/48",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/2963",
           "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
         }
@@ -9859,12 +9859,12 @@
             "android": "https://github.com/maplibre/maplibre-native/issues/2784"
           },
           "interpolate-oklch": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           },
           "interpolate-oklab": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
@@ -9910,12 +9910,12 @@
             "android": "https://github.com/maplibre/maplibre-native/issues/2784"
           },
           "interpolate-oklch": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           },
           "interpolate-oklab": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
@@ -9982,12 +9982,12 @@
             "android": "https://github.com/maplibre/maplibre-native/issues/2784"
           },
           "interpolate-oklch": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           },
           "interpolate-oklab": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
