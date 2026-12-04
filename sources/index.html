@@ -2419,7 +2419,7 @@
 </ul>
 <h3 id="sparse">sparse<a class="headerlink" href="#sparse" title="Permanent link">&para;</a></h3>
 <p><em>Optional <a href="../types/#boolean">boolean</a>. Defaults to <code>false</code>.</em></p>
-<p>Experimental. Whether the tileset is sparse. When <code>true</code>, an empty tile response (HTTP 204, or no tile data from an archive such as PMTiles) means the tileset has no tile there at that zoom level, and a renderer may use a tile from a lower zoom level in its place. When <code>false</code>, an empty tile response means the tile is in the tileset and has nothing at that place.</p>
+<p>Experimental. Whether the tileset is sparse (leaves tiles out). When <code>true</code>, a tile the server answers with a 404 (Not Found) is drawn from the nearest ancestor tile that exists, up to 10 zoom levels up and no lower than <code>minzoom</code>, sliced. When no ancestor in reach exists, the tile is empty. When <code>false</code>, a tile the server answers with a 404 is empty. Either way, a response without content, such as a 204 (No Content), is a tile that exists and has nothing in it.</p>
 <table>
 <thead>
 <tr>
@@ -2432,7 +2432,7 @@
 <tbody>
 <tr>
 <td>basic functionality</td>
-<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/3990">#3990</a>)</td>
+<td>6.17.0</td>
 <td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4767">#4767</a>)</td>
 <td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4767">#4767</a>)</td>
 </tr>

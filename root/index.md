@@ -327,7 +327,7 @@ What type of fonts are supported is implementation-defined. Unsupported fonts ar
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#6637](<https://github.com/maplibre/maplibre-gl-js/issues/6637>)) | 11.13.0 | 6.18.0 |
+| basic functionality | 6.7.0 | 11.13.0 | 6.18.0 |
 
 ## transition
 

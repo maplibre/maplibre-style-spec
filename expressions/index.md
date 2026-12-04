@@ -1409,7 +1409,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#9011](<https://github.com/maplibre/maplibre-gl-js/issues/9011>)) | ❌ ([\#4970](<https://github.com/maplibre/maplibre-native/issues/4970>)) | ❌ ([\#4970](<https://github.com/maplibre/maplibre-native/issues/4970>)) |
+| basic functionality | 6.19.0 | ❌ ([\#4970](<https://github.com/maplibre/maplibre-native/issues/4970>)) | ❌ ([\#4970](<https://github.com/maplibre/maplibre-native/issues/4970>)) |
 
 ### interpolate-oklab
 
@@ -1454,7 +1454,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#9051](<https://github.com/maplibre/maplibre-gl-js/issues/9051>)) | ❌ ([\#5000](<https://github.com/maplibre/maplibre-native/issues/5000>)) | ❌ ([\#5000](<https://github.com/maplibre/maplibre-native/issues/5000>)) |
+| basic functionality | 6.19.0 | ❌ ([\#5000](<https://github.com/maplibre/maplibre-native/issues/5000>)) | ❌ ([\#5000](<https://github.com/maplibre/maplibre-native/issues/5000>)) |
 
 ## Math
 
@@ -2281,7 +2281,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#8671](<https://github.com/maplibre/maplibre-gl-js/issues/8671>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
+| basic functionality | 6.21.0 | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
 
 ### bearing
 
@@ -2301,7 +2301,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#8671](<https://github.com/maplibre/maplibre-gl-js/issues/8671>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
+| basic functionality | 6.21.0 | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
 
 ## Heatmap
 

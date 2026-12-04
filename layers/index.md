@@ -235,7 +235,7 @@ Controls how the layer is composited with the content already rendered beneath i
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#48](<https://github.com/maplibre/maplibre-gl-js/issues/48>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) |
+| basic functionality | 6.20.0 | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) |
 
 ### fill-color
 
@@ -247,7 +247,7 @@ The color of the filled part of this layer. This color can be specified as `rgba
 | --- | --- | --- | --- |
 | basic functionality | 0.10.0 | 2.0.1 | 2.0.0 |
 | data-driven styling | 0.19.0 | 5.0.0 | 3.5.0 |
-| SDF fill pattern colorization | ❌ ([\#8342](<https://github.com/maplibre/maplibre-gl-js/issues/8342>)) | ❌ ([\#4526](<https://github.com/maplibre/maplibre-native/issues/4526>)) | ❌ ([\#4526](<https://github.com/maplibre/maplibre-native/issues/4526>)) |
+| SDF fill pattern colorization | 6.8.0 | ❌ ([\#4526](<https://github.com/maplibre/maplibre-native/issues/4526>)) | ❌ ([\#4526](<https://github.com/maplibre/maplibre-native/issues/4526>)) |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 5.6.0 | 13.7.1 | 7.0.0 |
 
 ### fill-outline-color
@@ -307,7 +307,7 @@ The distance from each fill corner, measured along the adjacent edges, that is r
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#9122](<https://github.com/maplibre/maplibre-gl-js/issues/9122>)) | ❌ ([\#4670](<https://github.com/maplibre/maplibre-native/issues/4670>)) | ❌ ([\#4670](<https://github.com/maplibre/maplibre-native/issues/4670>)) |
+| basic functionality | 6.21.0 | ❌ ([\#4670](<https://github.com/maplibre/maplibre-native/issues/4670>)) | ❌ ([\#4670](<https://github.com/maplibre/maplibre-native/issues/4670>)) |
 
 ## Circle
 
@@ -620,7 +620,7 @@ The opacity of each extrusion. Where several extrusions overlap on screen, only 
 | --- | --- | --- | --- |
 | basic functionality | 0.27.0 | 5.1.0 | 3.6.0 |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 5.6.0 | 13.7.1 | 7.0.0 |
-| data-driven styling | ❌ ([\#4492](<https://github.com/maplibre/maplibre-gl-js/issues/4492>)) | ❌ ([\#5047](<https://github.com/maplibre/maplibre-native/issues/5047>)) | ❌ ([\#5047](<https://github.com/maplibre/maplibre-native/issues/5047>)) |
+| data-driven styling | 6.20.0 | ❌ ([\#5047](<https://github.com/maplibre/maplibre-native/issues/5047>)) | ❌ ([\#5047](<https://github.com/maplibre/maplibre-native/issues/5047>)) |
 
 ### fill-extrusion-color
 
@@ -868,7 +868,7 @@ Controls how the layer is composited with the content already rendered beneath i
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#48](<https://github.com/maplibre/maplibre-gl-js/issues/48>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) |
+| basic functionality | 6.20.0 | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) |
 
 ### line-color
 
@@ -1315,7 +1315,7 @@ Fonts to use for displaying text. If the `glyphs` root property is specified, th
 | --- | --- | --- | --- |
 | basic functionality | 0.10.0 | 2.0.1 | 2.0.0 |
 | data-driven styling | 0.43.0 | 6.0.0 | 4.0.0 |
-| local fonts | ❌ ([\#3302](<https://github.com/maplibre/maplibre-gl-js/issues/3302>)) | ❌ ([\#165](<https://github.com/maplibre/maplibre-native/issues/165>)) | ❌ ([\#165](<https://github.com/maplibre/maplibre-native/issues/165>)) |
+| local fonts | 5.11.0 | ❌ ([\#165](<https://github.com/maplibre/maplibre-native/issues/165>)) | ❌ ([\#165](<https://github.com/maplibre/maplibre-native/issues/165>)) |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 5.7.0 | 13.7.1 | 7.0.0 |
 
 ### text-size
@@ -1614,7 +1614,7 @@ Defines what [`symbol-height-offset`](<https://maplibre.org/maplibre-style-spec/
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#644](<https://github.com/maplibre/maplibre-gl-js/issues/644>)) | ❌ ([\#1929](<https://github.com/maplibre/maplibre-native/issues/1929>)) | ❌ ([\#1929](<https://github.com/maplibre/maplibre-native/issues/1929>)) |
+| basic functionality | 6.6.0 | ❌ ([\#1929](<https://github.com/maplibre/maplibre-native/issues/1929>)) | ❌ ([\#1929](<https://github.com/maplibre/maplibre-native/issues/1929>)) |
 
 ### visibility
 
@@ -1855,7 +1855,7 @@ Controls how the layer is composited with the content already rendered beneath i
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#48](<https://github.com/maplibre/maplibre-gl-js/issues/48>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) |
+| basic functionality | 6.20.0 | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) | ❌ ([\#2963](<https://github.com/maplibre/maplibre-native/issues/2963>)) |
 
 ### raster-hue-rotate
 
