@@ -21,6 +21,9 @@ describe('style-spec', () => {
         expectTypeOf<{
             'intensity-transition': {duration: 100};
         }>().toExtend<LightSpecification>();
+        expectTypeOf<{
+            'shadow-intensity-transition': {duration: 100};
+        }>().toExtend<LightSpecification>();
     });
     test('LightSpecification does not contain *-transition keys for untransitionable properties', () => {
         expectTypeOf<{
@@ -155,12 +158,6 @@ describe('style-spec', () => {
             FillExtrusionLayerSpecification['paint']
         >();
         expectTypeOf<{'fill-extrusion-base-transition': {duration: 100}}>().toExtend<
-            FillExtrusionLayerSpecification['paint']
-        >();
-        expectTypeOf<{'fill-extrusion-shadow-opacity-transition': {duration: 100}}>().toExtend<
-            FillExtrusionLayerSpecification['paint']
-        >();
-        expectTypeOf<{'fill-extrusion-shadow-color-transition': {duration: 100}}>().toExtend<
             FillExtrusionLayerSpecification['paint']
         >();
     });
