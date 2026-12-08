@@ -243,7 +243,7 @@
       },
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6637",
+          "js": "6.7.0",
           "android": "11.13.0",
           "ios": "6.18.0"
         }
@@ -302,7 +302,19 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "supported",
+          "android": "supported",
+          "ios": "supported"
+        },
+        "source keys override TileJSON": {
+          "js": "supported",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4885",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4885"
+        }
+      }
     },
     "tiles": {
       "type": "array",
@@ -349,10 +361,10 @@
     "sparse": {
       "type": "boolean",
       "default": false,
-      "doc": "Experimental. Whether the tileset is sparse. When `true`, an empty tile response (HTTP 204, or no tile data from an archive such as PMTiles) means the tileset has no tile there at that zoom level, and a renderer may use a tile from a lower zoom level in its place. When `false`, an empty tile response means the tile is in the tileset and has nothing at that place.",
+      "doc": "Experimental. Whether the tileset is sparse (leaves tiles out). When `true`, a tile the server answers with a 404 (Not Found) is drawn from the nearest ancestor tile that exists, up to 10 zoom levels up and no lower than `minzoom`, sliced. When no ancestor in reach exists, the tile is empty. When `false`, a tile the server answers with a 404 is empty. Either way, a response without content, such as a 204 (No Content), is a tile that exists and has nothing in it.",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/3990",
+          "js": "6.17.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4767",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4767"
         }
@@ -431,7 +443,19 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "supported",
+          "android": "supported",
+          "ios": "supported"
+        },
+        "source keys override TileJSON": {
+          "js": "supported",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4885",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4885"
+        }
+      }
     },
     "tiles": {
       "type": "array",
@@ -525,7 +549,19 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "supported",
+          "android": "supported",
+          "ios": "supported"
+        },
+        "source keys override TileJSON": {
+          "js": "supported",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4885",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4885"
+        }
+      }
     },
     "tiles": {
       "type": "array",
@@ -953,7 +989,7 @@
     },
     "filter": {
       "type": "filter",
-      "doc": "A expression specifying conditions on source features. Only features that match the filter are displayed. Zoom expressions in filters are only evaluated at integer zoom levels. The [`feature-state`](expressions/#feature-state) expression is not supported in filter expressions."
+      "doc": "A expression specifying conditions on source features. Only features that match the filter are displayed. Zoom expressions in filters are only evaluated at integer zoom levels. The [`feature-state`](expressions/#feature-state) expression is not supported in filter expressions. The [`pitch`](expressions/#pitch) and [`bearing`](expressions/#bearing) expressions are supported only in the filters of `symbol` layers."
     },
     "layout": {
       "type": "layout",
@@ -1208,7 +1244,7 @@
       "default": 0,
       "minimum": 0,
       "units": "meters",
-      "doc": "The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners.",
+      "doc": "The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners. Applies only when [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is `flat`.",
       "sdk-support": {
         "basic functionality": {
           "js": "6.2.0",
@@ -1217,6 +1253,93 @@
         }
       },
       "property-type": "constant"
+    },
+    "fill-extrusion-roof-shape": {
+      "type": "enum",
+      "values": {
+        "flat": {
+          "doc": "A flat roof matching the top of a simple extrusion."
+        },
+        "skillion": {
+          "doc": "A single-pitch shed roof."
+        },
+        "gabled": {
+          "doc": "A two-sided gabled roof with vertical gable walls."
+        },
+        "hipped": {
+          "doc": "A roof that slopes down to the eaves on all sides."
+        },
+        "half_hipped": {
+          "doc": "A gabled roof with hips on the short ends."
+        },
+        "pyramidal": {
+          "doc": "A roof that rises to a single apex."
+        },
+        "mansard": {
+          "doc": "A roof with a shallow upper slope and a steep lower slope on each side."
+        },
+        "gambrel": {
+          "doc": "A two-sided roof with a shallow upper slope and a steep lower slope."
+        },
+        "saltbox": {
+          "doc": "An asymmetrical two-sided roof with one long and one short slope."
+        },
+        "round": {
+          "doc": "A vaulted roof approximated by a sequence of planes."
+        },
+        "dome": {
+          "doc": "A dome profile extruded radially over the footprint."
+        }
+      },
+      "default": "flat",
+      "doc": "The LOD2 roof shape used when extruding the fill. Values are a subset of Overture Maps `roof_shape`. Unknown values fall back to `flat`.\n![fill-extrusion-roof-shape values](assets/fill-extrusion-roof-shape.png)",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": false,
+        "parameters": [
+          "zoom",
+          "feature"
+        ]
+      },
+      "property-type": "data-driven"
+    },
+    "fill-extrusion-roof-direction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360,
+      "units": "degrees",
+      "doc": "Bearing of the main roof slope face in degrees clockwise from north, matching OSM `roof:direction`. When unset, the direction is derived from the roof frame.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": false,
+        "parameters": [
+          "zoom",
+          "feature"
+        ]
+      },
+      "property-type": "data-driven"
     }
   },
   "layout_line": {
@@ -2311,7 +2434,7 @@
           "ios": "4.0.0"
         },
         "local fonts": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/3302",
+          "js": "5.11.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/165",
           "ios": "https://github.com/maplibre/maplibre-native/issues/165"
         },
@@ -3145,7 +3268,7 @@
       ],
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/644",
+          "js": "6.6.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/1929",
           "ios": "https://github.com/maplibre/maplibre-native/issues/1929"
         }
@@ -3300,7 +3423,9 @@
       "interpolated": false,
       "parameters": [
         "zoom",
-        "feature"
+        "feature",
+        "pitch",
+        "bearing"
       ]
     },
     "property-type": "data-driven"
@@ -3655,7 +3780,7 @@
         }
       },
       "in": {
-        "doc": "Determines whether an item exists in an array or a substring exists in a string.\n\n - [Measure distances](https://maplibre.org/maplibre-gl-js/docs/examples/measure-distances/)",
+        "doc": "Determines whether an item exists in an array or a substring exists in a string.\n\n - [Select features with boxZoomEnd callback](https://maplibre.org/maplibre-gl-js/docs/examples/select-features-with-boxzoomend-callback/)",
         "syntax": {
           "overloads": [
             {
@@ -4095,7 +4220,7 @@
         "group": "Ramps, scales, curves",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           }
@@ -4134,7 +4259,7 @@
         "group": "Ramps, scales, curves",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
@@ -4973,6 +5098,61 @@
             "js": "0.41.0",
             "android": "6.0.0",
             "ios": "4.0.0"
+          }
+        }
+      },
+      "pitch": {
+        "doc": "Returns the current pitch of the map in degrees. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.",
+        "syntax": {
+          "overloads": [
+            {
+              "parameters": [],
+              "output-type": "number"
+            }
+          ]
+        },
+        "example": [
+          ">",
+          [
+            "pitch"
+          ],
+          45
+        ],
+        "group": "Camera",
+        "sdk-support": {
+          "basic functionality": {
+            "js": "6.21.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4077",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
+          }
+        }
+      },
+      "bearing": {
+        "doc": "Returns the current bearing of the map in degrees. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.",
+        "syntax": {
+          "overloads": [
+            {
+              "parameters": [],
+              "output-type": "number"
+            }
+          ]
+        },
+        "example": [
+          "<",
+          [
+            "abs",
+            [
+              "bearing"
+            ]
+          ],
+          90
+        ],
+        "group": "Camera",
+        "sdk-support": {
+          "basic functionality": {
+            "js": "6.21.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4077",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
           }
         }
       },
@@ -6721,13 +6901,43 @@
         },
         "overlay": {
           "doc": "[Overlay](https://www.w3.org/TR/compositing-1/#blendingoverlay) blending. Multiplies or screens colors depending on the colors underneath, preserving highlights and shadows while adding contrast."
+        },
+        "difference": {
+          "doc": "[Difference](https://www.w3.org/TR/compositing-1/#blendingdifference) blending. Subtracts the darker of the layer color and the color underneath from the lighter one. Identical colors give black. Useful for spotting changes between two images of the same place."
+        },
+        "exclusion": {
+          "doc": "[Exclusion](https://www.w3.org/TR/compositing-1/#blendingexclusion) blending. Similar to `difference`, with lower contrast in the mid-tones."
+        },
+        "soft-light": {
+          "doc": "[Soft-light](https://www.w3.org/TR/compositing-1/#blendingsoftlight) blending. Darkens or lightens the colors underneath depending on the layer color, like a diffused spotlight. A gentler `hard-light`. Useful for shading imagery with a hillshade."
+        },
+        "hard-light": {
+          "doc": "[Hard-light](https://www.w3.org/TR/compositing-1/#blendinghardlight) blending. Multiplies or screens colors depending on the layer color, like a harsh spotlight. The same as `overlay` with the layer and the content underneath swapped."
+        },
+        "darken": {
+          "doc": "[Darken](https://www.w3.org/TR/compositing-1/#blendingdarken) blending. Keeps the darker of the layer color and the color underneath, per channel. Useful for combining two images so that bright areas such as clouds drop out."
+        },
+        "lighten": {
+          "doc": "[Lighten](https://www.w3.org/TR/compositing-1/#blendinglighten) blending. Keeps the lighter of the layer color and the color underneath, per channel. Useful for combining two images so that dark areas such as shadows drop out."
+        },
+        "color-dodge": {
+          "doc": "[Color-dodge](https://www.w3.org/TR/compositing-1/#blendingcolordodge) blending. Brightens the colors underneath to reflect the layer color. Black in the layer leaves them unchanged."
+        },
+        "color-burn": {
+          "doc": "[Color-burn](https://www.w3.org/TR/compositing-1/#blendingcolorburn) blending. Darkens the colors underneath to reflect the layer color. White in the layer leaves them unchanged."
+        },
+        "hue": {
+          "doc": "[Hue](https://www.w3.org/TR/compositing-1/#blendinghue) blending. Creates a color with the hue of the layer and the saturation and luminosity of the content underneath. Gray content underneath stays gray."
+        },
+        "saturation": {
+          "doc": "[Saturation](https://www.w3.org/TR/compositing-1/#blendingsaturation) blending. Creates a color with the saturation of the layer and the hue and luminosity of the content underneath. A gray layer turns the content underneath gray."
         }
       },
       "default": "normal",
       "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike per-feature opacity properties such as `fill-opacity`, this property affects the final composited layer output and determines how it interacts with the existing map contents.\n\n![fill-layer-blend examples](assets/fill-layer-blend.svg)",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/48",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/2963",
           "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
         }
@@ -6752,7 +6962,7 @@
           "ios": "3.5.0"
         },
         "SDF fill pattern colorization": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/8342",
+          "js": "6.8.0",
           "android": "13.7.1",
           "ios": "7.0.0"
         },
@@ -6915,7 +7125,7 @@
       "doc": "The distance from each fill corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners.",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9122",
+          "js": "6.21.0",
           "android": "13.8.0",
           "ios": "7.1.0"
         }
@@ -6935,7 +7145,7 @@
       "default": 1,
       "minimum": 0,
       "maximum": 1,
-      "doc": "The opacity of each extrusion. Extrusions at `1` show through the others. Where several extrusions below `1` overlap on screen, only the surface closest to the camera is drawn, so they don't show through each other. Use [`fill-extrusion-layer-opacity`](layers/#fill-extrusion-layer-opacity) to fade the layer as a whole.\n\n![fill-extrusion-opacity vs. fill-extrusion-layer-opacity](assets/fill-extrusion-opacity.svg)",
+      "doc": "The opacity of each extrusion. Where several extrusions overlap on screen, only the surface closest to the camera is drawn, so they don't show through each other.\n\n![fill-extrusion-opacity](assets/fill-extrusion-opacity.svg)",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -6949,7 +7159,7 @@
           "ios": "7.0.0"
         },
         "data-driven styling": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/4492",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/5047",
           "ios": "https://github.com/maplibre/maplibre-native/issues/5047"
         }
@@ -6963,34 +7173,6 @@
         ]
       },
       "property-type": "data-driven"
-    },
-    "fill-extrusion-layer-opacity": {
-      "type": "number",
-      "default": 1,
-      "minimum": 0,
-      "maximum": 1,
-      "doc": "Opacity applied to the layer as a whole, multiplied with [`fill-extrusion-opacity`](layers/#fill-extrusion-opacity). The extrusions at a `fill-extrusion-opacity` of `1` appear as a single surface at the given opacity and still show through the others. This property affects only the layer it is set on.\n\n![fill-extrusion-opacity vs. fill-extrusion-layer-opacity](assets/fill-extrusion-opacity.svg)",
-      "transition": true,
-      "sdk-support": {
-        "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/4492",
-          "android": "https://github.com/maplibre/maplibre-native/issues/5047",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/5047"
-        },
-        "[`global-state`](expressions/#global-state) expression": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/4492",
-          "android": "https://github.com/maplibre/maplibre-native/issues/5047",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/5047"
-        }
-      },
-      "expression": {
-        "interpolated": true,
-        "parameters": [
-          "zoom",
-          "global-state"
-        ]
-      },
-      "property-type": "data-constant"
     },
     "fill-extrusion-color": {
       "type": "color",
@@ -7031,6 +7213,65 @@
           "feature",
           "feature-state",
           "elevation"
+        ]
+      },
+      "property-type": "data-driven"
+    },
+    "fill-extrusion-roof-color": {
+      "type": "color",
+      "doc": "The color of roof surfaces. Matches [`fill-extrusion-color`](layers/#fill-extrusion-color) if unspecified. Wall surfaces keep using `fill-extrusion-color`.",
+      "transition": true,
+      "requires": [
+        {
+          "!": "fill-extrusion-pattern"
+        }
+      ],
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom",
+          "feature",
+          "feature-state"
+        ]
+      },
+      "property-type": "data-driven"
+    },
+    "fill-extrusion-roof-height": {
+      "type": "number",
+      "minimum": 0,
+      "units": "meters",
+      "doc": "Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of `0` means a zero-height roof.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom",
+          "feature",
+          "feature-state"
         ]
       },
       "property-type": "data-driven"
@@ -7104,7 +7345,7 @@
     "fill-extrusion-pattern": {
       "type": "resolvedImage",
       "transition": true,
-      "doc": "Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.",
+      "doc": "Name of image in sprite to use for drawing images on extruded fills. Projected from above onto roof surfaces. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.27.0",
@@ -7135,7 +7376,7 @@
       "type": "number",
       "default": 0,
       "units": "meters",
-      "doc": "The height with which to extrude this layer. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
+      "doc": "The height with which to extrude this layer. When [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is not `flat`, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -7213,7 +7454,7 @@
     "fill-extrusion-vertical-gradient": {
       "type": "boolean",
       "default": true,
-      "doc": "Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, sides will be shaded slightly darker farther down.",
+      "doc": "Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, wall sides will be shaded slightly darker farther down; roof surfaces are not affected.",
       "transition": false,
       "sdk-support": {
         "basic functionality": {
@@ -7229,6 +7470,94 @@
       },
       "expression": {
         "interpolated": false,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-wall-intensity": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "doc": "Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-wall-radius": {
+      "type": "number",
+      "default": 3,
+      "minimum": 0,
+      "units": "meters",
+      "doc": "Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-ground-intensity": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "doc": "Intensity of the ambient occlusion darkening applied to the ground around the base of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-ground-radius": {
+      "type": "number",
+      "default": 3,
+      "minimum": 0,
+      "units": "meters",
+      "doc": "Radius of the ambient occlusion effect applied to the ground around the base of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-ground-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
         "parameters": [
           "zoom"
         ]
@@ -7322,13 +7651,43 @@
         },
         "overlay": {
           "doc": "[Overlay](https://www.w3.org/TR/compositing-1/#blendingoverlay) blending. Multiplies or screens colors depending on the colors underneath, preserving highlights and shadows while adding contrast."
+        },
+        "difference": {
+          "doc": "[Difference](https://www.w3.org/TR/compositing-1/#blendingdifference) blending. Subtracts the darker of the layer color and the color underneath from the lighter one. Identical colors give black. Useful for spotting changes between two images of the same place."
+        },
+        "exclusion": {
+          "doc": "[Exclusion](https://www.w3.org/TR/compositing-1/#blendingexclusion) blending. Similar to `difference`, with lower contrast in the mid-tones."
+        },
+        "soft-light": {
+          "doc": "[Soft-light](https://www.w3.org/TR/compositing-1/#blendingsoftlight) blending. Darkens or lightens the colors underneath depending on the layer color, like a diffused spotlight. A gentler `hard-light`. Useful for shading imagery with a hillshade."
+        },
+        "hard-light": {
+          "doc": "[Hard-light](https://www.w3.org/TR/compositing-1/#blendinghardlight) blending. Multiplies or screens colors depending on the layer color, like a harsh spotlight. The same as `overlay` with the layer and the content underneath swapped."
+        },
+        "darken": {
+          "doc": "[Darken](https://www.w3.org/TR/compositing-1/#blendingdarken) blending. Keeps the darker of the layer color and the color underneath, per channel. Useful for combining two images so that bright areas such as clouds drop out."
+        },
+        "lighten": {
+          "doc": "[Lighten](https://www.w3.org/TR/compositing-1/#blendinglighten) blending. Keeps the lighter of the layer color and the color underneath, per channel. Useful for combining two images so that dark areas such as shadows drop out."
+        },
+        "color-dodge": {
+          "doc": "[Color-dodge](https://www.w3.org/TR/compositing-1/#blendingcolordodge) blending. Brightens the colors underneath to reflect the layer color. Black in the layer leaves them unchanged."
+        },
+        "color-burn": {
+          "doc": "[Color-burn](https://www.w3.org/TR/compositing-1/#blendingcolorburn) blending. Darkens the colors underneath to reflect the layer color. White in the layer leaves them unchanged."
+        },
+        "hue": {
+          "doc": "[Hue](https://www.w3.org/TR/compositing-1/#blendinghue) blending. Creates a color with the hue of the layer and the saturation and luminosity of the content underneath. Gray content underneath stays gray."
+        },
+        "saturation": {
+          "doc": "[Saturation](https://www.w3.org/TR/compositing-1/#blendingsaturation) blending. Creates a color with the saturation of the layer and the hue and luminosity of the content underneath. A gray layer turns the content underneath gray."
         }
       },
       "default": "normal",
       "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike per-feature opacity properties such as [`line-opacity`](#line-opacity), this property affects the final composited layer output and determines how it interacts with the existing map contents.\n\n![line-layer-blend examples](assets/line-layer-blend.svg)",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/48",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/2963",
           "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
         }
@@ -8770,13 +9129,43 @@
         },
         "overlay": {
           "doc": "[Overlay](https://www.w3.org/TR/compositing-1/#blendingoverlay) blending. Multiplies or screens colors depending on the colors underneath, preserving highlights and shadows while adding contrast."
+        },
+        "difference": {
+          "doc": "[Difference](https://www.w3.org/TR/compositing-1/#blendingdifference) blending. Subtracts the darker of the layer color and the color underneath from the lighter one. Identical colors give black. Useful for spotting changes between two images of the same place."
+        },
+        "exclusion": {
+          "doc": "[Exclusion](https://www.w3.org/TR/compositing-1/#blendingexclusion) blending. Similar to `difference`, with lower contrast in the mid-tones."
+        },
+        "soft-light": {
+          "doc": "[Soft-light](https://www.w3.org/TR/compositing-1/#blendingsoftlight) blending. Darkens or lightens the colors underneath depending on the layer color, like a diffused spotlight. A gentler `hard-light`. Useful for shading imagery with a hillshade."
+        },
+        "hard-light": {
+          "doc": "[Hard-light](https://www.w3.org/TR/compositing-1/#blendinghardlight) blending. Multiplies or screens colors depending on the layer color, like a harsh spotlight. The same as `overlay` with the layer and the content underneath swapped."
+        },
+        "darken": {
+          "doc": "[Darken](https://www.w3.org/TR/compositing-1/#blendingdarken) blending. Keeps the darker of the layer color and the color underneath, per channel. Useful for combining two images so that bright areas such as clouds drop out."
+        },
+        "lighten": {
+          "doc": "[Lighten](https://www.w3.org/TR/compositing-1/#blendinglighten) blending. Keeps the lighter of the layer color and the color underneath, per channel. Useful for combining two images so that dark areas such as shadows drop out."
+        },
+        "color-dodge": {
+          "doc": "[Color-dodge](https://www.w3.org/TR/compositing-1/#blendingcolordodge) blending. Brightens the colors underneath to reflect the layer color. Black in the layer leaves them unchanged."
+        },
+        "color-burn": {
+          "doc": "[Color-burn](https://www.w3.org/TR/compositing-1/#blendingcolorburn) blending. Darkens the colors underneath to reflect the layer color. White in the layer leaves them unchanged."
+        },
+        "hue": {
+          "doc": "[Hue](https://www.w3.org/TR/compositing-1/#blendinghue) blending. Creates a color with the hue of the layer and the saturation and luminosity of the content underneath. Gray content underneath stays gray."
+        },
+        "saturation": {
+          "doc": "[Saturation](https://www.w3.org/TR/compositing-1/#blendingsaturation) blending. Creates a color with the saturation of the layer and the hue and luminosity of the content underneath. A gray layer turns the content underneath gray."
         }
       },
       "default": "normal",
       "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike [`raster-opacity`](#raster-opacity), which only fades the layer, this property determines how its colors interact with the existing map contents.",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/48",
+          "js": "6.20.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/2963",
           "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
         }
@@ -9016,7 +9405,7 @@
       "type": "numberArray",
       "default": 335,
       "minimum": 0,
-      "maximum": 359,
+      "maximum": 360,
       "doc": "The direction of the light source(s) used to generate the hillshading with 0 as the top of the viewport if [`hillshade-illumination-anchor`](layers/#hillshade-illumination-anchor) is set to `viewport` and due north if `hillshade-illumination-anchor` is set to `map`. Only when [`hillshade-method`](layers/#hillshade-method) is set to `multidirectional` can you specify multiple light sources.",
       "transition": false,
       "sdk-support": {
@@ -9558,12 +9947,12 @@
             "android": "13.7.1"
           },
           "interpolate-oklch": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           },
           "interpolate-oklab": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
@@ -9609,12 +9998,12 @@
             "android": "13.7.1"
           },
           "interpolate-oklch": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           },
           "interpolate-oklab": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
@@ -9681,12 +10070,12 @@
             "android": "13.7.1"
           },
           "interpolate-oklch": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9011",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4970",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
           },
           "interpolate-oklab": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9051",
+            "js": "6.19.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/5000",
             "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
