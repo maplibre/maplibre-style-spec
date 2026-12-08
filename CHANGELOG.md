@@ -1,7 +1,15 @@
 ## main
 ### ✨ Features and improvements
-- Add experimental `fill-extrusion-ambient-occlusion-wall-intensity`, `fill-extrusion-ambient-occlusion-wall-radius`, `fill-extrusion-ambient-occlusion-ground-intensity` and `fill-extrusion-ambient-occlusion-ground-radius` paint properties to support ambient occlusion on extruded geometries. These properties are experimental and may change or be removed in a future minor release ([#1796](https://github.com/maplibre/maplibre-style-spec/issues/1796))
 - _...Add new stuff here..._
+
+### 🐞 Bug fixes
+- _...Add new stuff here..._
+
+## 27.2.0
+### ✨ Features and improvements
+- Add experimental `fill-extrusion-ambient-occlusion-wall-intensity`, `fill-extrusion-ambient-occlusion-wall-radius`, `fill-extrusion-ambient-occlusion-ground-intensity` and `fill-extrusion-ambient-occlusion-ground-radius` paint properties to support ambient occlusion on extruded geometries. These properties are experimental and may change or be removed in a future minor release ([#1796](https://github.com/maplibre/maplibre-style-spec/issues/1796))
+- Add fill-extrusion ambient occlusion properties ([#1944](https://github.com/maplibre/maplibre-style-spec/pull/1944)) (by [@zarechnyy](https://github.com/zarechnyy))
+- chore: update with version releases ([#2038](https://github.com/maplibre/maplibre-style-spec/pull/2038)) (by [@HarelM](https://github.com/HarelM))
 
 ## 27.1.0
 ### ✨ Features and improvements
