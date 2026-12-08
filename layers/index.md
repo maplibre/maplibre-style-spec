@@ -247,7 +247,7 @@ The color of the filled part of this layer. This color can be specified as `rgba
 | --- | --- | --- | --- |
 | basic functionality | 0.10.0 | 2.0.1 | 2.0.0 |
 | data-driven styling | 0.19.0 | 5.0.0 | 3.5.0 |
-| SDF fill pattern colorization | 6.8.0 | ❌ ([\#4526](<https://github.com/maplibre/maplibre-native/issues/4526>)) | ❌ ([\#4526](<https://github.com/maplibre/maplibre-native/issues/4526>)) |
+| SDF fill pattern colorization | 6.8.0 | 13.7.1 | 7.0.0 |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 5.6.0 | 13.7.1 | 7.0.0 |
 
 ### fill-outline-color
@@ -307,7 +307,7 @@ The distance from each fill corner, measured along the adjacent edges, that is r
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 6.21.0 | ❌ ([\#4670](<https://github.com/maplibre/maplibre-native/issues/4670>)) | ❌ ([\#4670](<https://github.com/maplibre/maplibre-native/issues/4670>)) |
+| basic functionality | 6.21.0 | 13.8.0 | 7.1.0 |
 
 ## Circle
 
@@ -1475,7 +1475,7 @@ When the renderer chooses the `left` anchor, `[3, 0]` will be used for `text-off
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
 | basic functionality | 3.3.0 | 11.6.0 | 6.8.0 |
-| data-driven styling | 3.3.0 | ❌ ([\#2358](<https://github.com/maplibre/maplibre-native/issues/2358>)) | ❌ ([\#2358](<https://github.com/maplibre/maplibre-native/issues/2358>)) |
+| data-driven styling | 3.3.0 | 11.6.0 | 6.8.0 |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 5.7.0 | 13.7.1 | 7.0.0 |
 
 ### text-anchor

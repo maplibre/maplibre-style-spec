@@ -397,7 +397,7 @@ Value that will be multiplied by the green channel value when decoding. Only use
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 3.4.0 | ❌ ([\#2783](<https://github.com/maplibre/maplibre-native/issues/2783>)) | ❌ ([\#2358](<https://github.com/maplibre/maplibre-native/issues/2358>)) |
+| basic functionality | 3.4.0 | ❌ ([\#2783](<https://github.com/maplibre/maplibre-native/issues/2783>)) | ❌ ([\#2783](<https://github.com/maplibre/maplibre-native/issues/2783>)) |
 
 ### baseShift
 

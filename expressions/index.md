@@ -248,7 +248,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 6.6.0 | ❌ ([\#4401](<https://github.com/maplibre/maplibre-native/issues/4401>)) | ❌ ([\#4401](<https://github.com/maplibre/maplibre-native/issues/4401>)) |
+| basic functionality | 6.6.0 | 13.7.1 | 6.31.0 |
 
 ### array
 
@@ -1319,7 +1319,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 0.49.0 | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) |
+| basic functionality | 0.49.0 | 13.7.1 | 7.0.0 |
 
 ### interpolate-lab
 
@@ -1364,7 +1364,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | 0.49.0 | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) | ❌ ([\#2784](<https://github.com/maplibre/maplibre-native/issues/2784>)) |
+| basic functionality | 0.49.0 | 13.7.1 | 7.0.0 |
 
 ### interpolate-oklch
 
