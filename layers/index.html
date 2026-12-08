@@ -32,7 +32,7 @@
       
       
       <link rel="icon" href="https://maplibre.org/favicon.ico">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -43,7 +43,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -70,7 +70,7 @@
     
       <link rel="stylesheet" href="../assets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -1197,6 +1197,50 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         fill-extrusion-vertical-gradient
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-wall-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-wall-intensity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-wall-radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-wall-radius
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-ground-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-ground-intensity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-ground-radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-ground-radius
       </span>
     </span>
   </a>
@@ -3522,6 +3566,50 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         fill-extrusion-vertical-gradient
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-wall-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-wall-intensity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-wall-radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-wall-radius
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-ground-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-ground-intensity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fill-extrusion-ambient-occlusion-ground-radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        fill-extrusion-ambient-occlusion-ground-radius
       </span>
     </span>
   </a>
@@ -6390,6 +6478,90 @@
 <td>5.6.0</td>
 <td>13.7.1</td>
 <td>7.0.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fill-extrusion-ambient-occlusion-wall-intensity">fill-extrusion-ambient-occlusion-wall-intensity<a class="headerlink" href="#fill-extrusion-ambient-occlusion-wall-intensity" title="Permanent link">&para;</a></h3>
+<p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, 1]</code>. Defaults to <code>0</code>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where <code>0</code> disables the effect and <code>1</code> is the strongest darkening. <strong>Note:</strong> this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.</p>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/6482">#6482</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fill-extrusion-ambient-occlusion-wall-radius">fill-extrusion-ambient-occlusion-wall-radius<a class="headerlink" href="#fill-extrusion-ambient-occlusion-wall-radius" title="Permanent link">&para;</a></h3>
+<p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, ∞)</code>. Units in meters. Defaults to <code>3</code>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when <code>fill-extrusion-ambient-occlusion-wall-intensity</code> is <code>0</code>. <strong>Note:</strong> this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.</p>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/6482">#6482</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fill-extrusion-ambient-occlusion-ground-intensity">fill-extrusion-ambient-occlusion-ground-intensity<a class="headerlink" href="#fill-extrusion-ambient-occlusion-ground-intensity" title="Permanent link">&para;</a></h3>
+<p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, 1]</code>. Defaults to <code>0</code>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>Intensity of the ambient occlusion darkening applied to the ground around the base of extruded geometries, where <code>0</code> disables the effect and <code>1</code> is the strongest darkening. <strong>Note:</strong> this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.</p>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/6482">#6482</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fill-extrusion-ambient-occlusion-ground-radius">fill-extrusion-ambient-occlusion-ground-radius<a class="headerlink" href="#fill-extrusion-ambient-occlusion-ground-radius" title="Permanent link">&para;</a></h3>
+<p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, ∞)</code>. Units in meters. Defaults to <code>3</code>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>Radius of the ambient occlusion effect applied to the ground around the base of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when <code>fill-extrusion-ambient-occlusion-ground-intensity</code> is <code>0</code>. <strong>Note:</strong> this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.</p>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/6482">#6482</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4856">#4856</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -9901,7 +10073,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","toc.follow","search.suggest","navigation.instant","navigation.sections","navigation.top"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
     
