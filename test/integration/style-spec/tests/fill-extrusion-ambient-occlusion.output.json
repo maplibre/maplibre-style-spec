@@ -1,0 +1,52 @@
+[
+  {
+    "message": "layers[2].paint.fill-extrusion-ambient-occlusion-wall-intensity: -0.1 is less than the minimum value 0",
+    "severity": "error",
+    "line": 90
+  },
+  {
+    "message": "layers[2].paint.fill-extrusion-ambient-occlusion-wall-radius: -1 is less than the minimum value 0",
+    "severity": "error",
+    "line": 91
+  },
+  {
+    "message": "layers[2].paint.fill-extrusion-ambient-occlusion-ground-intensity: -0.5 is less than the minimum value 0",
+    "severity": "error",
+    "line": 92
+  },
+  {
+    "message": "layers[2].paint.fill-extrusion-ambient-occlusion-ground-radius: -2 is less than the minimum value 0",
+    "severity": "error",
+    "line": 93
+  },
+  {
+    "message": "layers[3].paint.fill-extrusion-ambient-occlusion-wall-intensity: 1.5 is greater than the maximum value 1",
+    "severity": "error",
+    "line": 102
+  },
+  {
+    "message": "layers[3].paint.fill-extrusion-ambient-occlusion-ground-intensity: 2 is greater than the maximum value 1",
+    "severity": "error",
+    "line": 103
+  },
+  {
+    "message": "layers[4].paint.fill-extrusion-ambient-occlusion-wall-intensity: data expressions not supported",
+    "severity": "error",
+    "line": 112
+  },
+  {
+    "message": "layers[4].paint.fill-extrusion-ambient-occlusion-wall-radius: data expressions not supported",
+    "severity": "error",
+    "line": 113
+  },
+  {
+    "message": "layers[4].paint.fill-extrusion-ambient-occlusion-ground-intensity: data expressions not supported",
+    "severity": "error",
+    "line": 114
+  },
+  {
+    "message": "layers[4].paint.fill-extrusion-ambient-occlusion-ground-radius: data expressions not supported",
+    "severity": "error",
+    "line": 115
+  }
+]
