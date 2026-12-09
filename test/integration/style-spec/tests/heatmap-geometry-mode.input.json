@@ -11,43 +11,51 @@
   },
   "layers": [
     {
-      "id": "valid-shapes",
+      "id": "valid-point",
       "type": "heatmap",
       "source": "storms",
       "layout": {
-        "heatmap-geometry": "shapes"
+        "heatmap-geometry-mode": "point"
       }
     },
     {
-      "id": "valid-vertices",
+      "id": "valid-line",
       "type": "heatmap",
       "source": "storms",
       "layout": {
-        "heatmap-geometry": "vertices"
+        "heatmap-geometry-mode": "line"
       }
     },
     {
-      "id": "unknown-geometry",
+      "id": "valid-polygon",
       "type": "heatmap",
       "source": "storms",
       "layout": {
-        "heatmap-geometry": "polygons"
+        "heatmap-geometry-mode": "polygon"
       }
     },
     {
-      "id": "geometry-from-feature",
+      "id": "geometry-type-capitalization",
       "type": "heatmap",
       "source": "storms",
       "layout": {
-        "heatmap-geometry": ["get", "geometry"]
+        "heatmap-geometry-mode": "Polygon"
       }
     },
     {
-      "id": "geometry-by-zoom",
+      "id": "mode-from-feature",
       "type": "heatmap",
       "source": "storms",
       "layout": {
-        "heatmap-geometry": ["step", ["zoom"], "vertices", 8, "shapes"]
+        "heatmap-geometry-mode": ["get", "mode"]
+      }
+    },
+    {
+      "id": "mode-by-zoom",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry-mode": ["step", ["zoom"], "point", 8, "polygon"]
       }
     }
   ]
