@@ -825,15 +825,11 @@ function getExpectedType(spec: StylePropertySpecification): Type {
 }
 
 function getDefaultValue(spec: StylePropertySpecification): Value {
-    if (spec.type === 'color' && isFunction(spec.default)) {
-        // Special case for heatmap-color: it uses the 'default:' to define a
-        // default color ramp, but createExpression expects a simple value to fall
-        // back to in case of runtime errors
-        return new Color(0, 0, 0, 0);
-    }
     switch (spec.type) {
         case 'color':
-            return Color.parse(spec.default) || null;
+            // Color properties without a plain default (fill-outline-color, or color ramps such as
+            // heatmap-color) fall back to transparent, so evaluating them never yields null.
+            return Color.parse(spec.default) || Color.transparent;
         case 'padding':
             return Padding.parse(spec.default) || null;
         case 'numberArray':

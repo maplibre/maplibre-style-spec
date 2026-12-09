@@ -10,6 +10,7 @@ import v8 from '../reference/v8.json' with {type: 'json'};
 import {createExpression, StylePropertySpecification} from '..';
 import {ExpressionParsingError} from './parsing_error';
 import {VariableAnchorOffsetCollection} from './types/variable_anchor_offset_collection';
+import {Color} from './types/color';
 import {assert, describe, test, expect, vi} from 'vitest';
 
 // filter out internal "error" and "filter-*" expressions from definition list
@@ -93,6 +94,17 @@ describe('evaluate expression', () => {
 
         expect(value.evaluate({globalState: {}, zoom: 10} as GlobalProperties)).toBe(42);
         expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    test('falls back to transparent for a color property without a default', () => {
+        const {value} = createPropertyExpression(
+            ['feature-state', 'outline-color'],
+            'layers[0].paint.fill-outline-color',
+            v8.paint_fill['fill-outline-color'] as StylePropertySpecification
+        ) as {value: StylePropertyExpression};
+
+        expect(value.evaluate({zoom: 0} as GlobalProperties, {properties: {}} as any as Feature, {})).toEqual(Color.transparent);
+        expect(value.evaluate({zoom: 0} as GlobalProperties, {properties: {}} as any as Feature, {'outline-color': 'blue'})).toEqual(Color.parse('blue'));
     });
 
     test('global state as expression property', () => {
