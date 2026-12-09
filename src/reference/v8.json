@@ -1190,7 +1190,11 @@
       "doc": "How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values follow the geometry types that the `geometry-type` expression returns, `Point`, `LineString` and `Polygon`, but are lowercase, with `line` for `LineString`.",
       "example": "polygon",
       "sdk-support": {
-        "basic functionality": {}
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9282",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5243",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5243"
+        }
       },
       "property-type": "constant"
     },
