@@ -103,8 +103,14 @@ describe('evaluate expression', () => {
             v8.paint_fill['fill-outline-color'] as StylePropertySpecification
         ) as {value: StylePropertyExpression};
 
-        expect(value.evaluate({zoom: 0} as GlobalProperties, {properties: {}} as any as Feature, {})).toEqual(Color.transparent);
-        expect(value.evaluate({zoom: 0} as GlobalProperties, {properties: {}} as any as Feature, {'outline-color': 'blue'})).toEqual(Color.parse('blue'));
+        expect(
+            value.evaluate({zoom: 0} as GlobalProperties, {properties: {}} as any as Feature, {})
+        ).toEqual(Color.transparent);
+        expect(
+            value.evaluate({zoom: 0} as GlobalProperties, {properties: {}} as any as Feature, {
+                'outline-color': 'blue'
+            })
+        ).toEqual(Color.parse('blue'));
     });
 
     test('global state as expression property', () => {
