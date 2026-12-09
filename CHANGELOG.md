@@ -1,7 +1,6 @@
 ## main
 ### ✨ Features and improvements
 - Add `heatmap-geometry-mode`, so a heatmap can spread lines along their length, and polygons along their outlines or over their area, instead of only at their vertices
-- Add `fill-extrusion-roof-shape`, `fill-extrusion-roof-direction`, `fill-extrusion-roof-height`, and `fill-extrusion-roof-color` for LOD2 building roofs
 - Update the MapLibre Native SDK support of `fill-rounded-corner-distance` (Android 13.8.0, iOS 7.1.0), `semiliteral`, `interpolate-hcl`, `interpolate-lab`, SDF `fill-pattern` colorization and data-driven `text-variable-anchor-offset`, and fix the iOS tracking issue of `greenFactor` ([#2016](https://github.com/maplibre/maplibre-style-spec/pull/2016)) (by [@louwers](https://github.com/louwers))
 - _...Add new stuff here..._
 

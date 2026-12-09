@@ -1183,7 +1183,7 @@
           "doc": "Lines contribute along their whole length, spread by the same kernel as a point, so a long line adds `heatmap-weight` times `heatmap-intensity`. Polygons contribute along their outlines in the same way, as if each ring were a line. Points are drawn as with `point`."
         },
         "polygon": {
-          "doc": "Lines contribute as with `line`, and polygons over their whole area, spread by the same kernel as a point, so the inside of a large polygon adds `heatmap-weight` times `heatmap-intensity`. Points are drawn as with `point`. Polygons are blurred with the radius at the current zoom, so a `heatmap-radius` that depends on feature properties applies to points and lines only."
+          "doc": "Lines contribute as with `line`, and polygons over their whole area, spread by the same kernel as a point, so the inside of a large polygon adds `heatmap-weight` times `heatmap-intensity`. Points are drawn as with `point`. Polygons are all blurred with one radius, so with a `heatmap-radius` that depends on feature properties, they are blurred with the largest radius among them."
         }
       },
       "default": "point",
