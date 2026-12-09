@@ -1187,7 +1187,7 @@
         }
       },
       "default": "point",
-      "doc": "How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values correspond to the geometry types that the `geometry-type` expression returns.",
+      "doc": "How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values follow the geometry types that the `geometry-type` expression returns, `Point`, `LineString` and `Polygon`, but are lowercase, with `line` for `LineString`.",
       "example": "polygon",
       "sdk-support": {
         "basic functionality": {}
@@ -8466,7 +8466,7 @@
       "default": 1,
       "minimum": 0,
       "transition": false,
-      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering. With `heatmap-geometry-mode` set to `line` or `polygon`, it is the weight of each line and polygon as a whole.",
+      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering. With `heatmap-geometry-mode` set to `line` or `polygon`, the weight is spread along the length of each line and polygon outline, or over the area of each polygon, rather than given to each of their vertices: a longer line or a larger polygon covers more of the map, but no part of it is any denser.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
