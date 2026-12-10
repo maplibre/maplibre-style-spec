@@ -6537,7 +6537,7 @@
         ]
       },
       "transition": true,
-      "doc": "Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast.",
+      "doc": "Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast. Controls the directional light; ambient lighting can be overridden independently with `ambient-intensity`.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.27.0",
@@ -6548,6 +6548,48 @@
           "js": "6.1.0",
           "android": "13.7.1",
           "ios": "7.0.0"
+        }
+      }
+    },
+    "ambient-color": {
+      "type": "color",
+      "property-type": "data-constant",
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "transition": true,
+      "doc": "Color tint for ambient lighting. Defaults to `color` if unspecified.",
+      "example": "#3a4a7a",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9299",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5251",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5251"
+        }
+      }
+    },
+    "ambient-intensity": {
+      "type": "number",
+      "property-type": "data-constant",
+      "minimum": 0,
+      "maximum": 1,
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "transition": true,
+      "doc": "Intensity of ambient lighting (on a scale from 0 to 1). Defaults to `1 - intensity` if unspecified.",
+      "example": 0.3,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9299",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5251",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5251"
         }
       }
     }

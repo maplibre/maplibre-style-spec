@@ -1,6 +1,7 @@
 ## main
 ### ✨ Features and improvements
 - Update the MapLibre Native SDK support of `fill-rounded-corner-distance` (Android 13.8.0, iOS 7.1.0), `semiliteral`, `interpolate-hcl`, `interpolate-lab`, SDF `fill-pattern` colorization and data-driven `text-variable-anchor-offset`, and fix the iOS tracking issue of `greenFactor` ([#2016](https://github.com/maplibre/maplibre-style-spec/pull/2016)) (by [@louwers](https://github.com/louwers))
+- Add `light.ambient-color` and `light.ambient-intensity` properties to configure ambient lighting independently of the directional light ([#2053](https://github.com/maplibre/maplibre-style-spec/pull/2053)) (by [@Raphy177](https://github.com/Raphy177))
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
