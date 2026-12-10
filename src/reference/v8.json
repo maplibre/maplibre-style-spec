@@ -1187,7 +1187,7 @@
         }
       },
       "default": "point",
-      "doc": "How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values follow the geometry types that the `geometry-type` expression returns, `Point`, `LineString` and `Polygon`, but are lowercase, with `line` for `LineString`.",
+      "doc": "How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values follow the geometry types that the `geometry-type` expression returns, `Point`, `LineString` and `Polygon`, but are lowercase, with `line` for `LineString`.\n\nThe same two overlapping squares, line and pair of points, drawn with each value:\n\n![The same features drawn with heatmap-geometry-mode set to point, line and polygon](assets/heatmap-geometry-mode.png)",
       "example": "polygon",
       "sdk-support": {
         "basic functionality": {
