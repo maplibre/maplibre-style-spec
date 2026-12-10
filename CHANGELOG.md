@@ -4,6 +4,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Report a `NaN` haystack in the `in` expression as an invalid haystack type instead of silently returning `false` (by [@MSedgeMC](https://github.com/MSedgeMC))
 - _...Add new stuff here..._
 
 ## 27.2.0
