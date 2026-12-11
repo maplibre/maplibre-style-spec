@@ -508,6 +508,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#token-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Token strings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1101,6 +1112,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#token-strings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Token strings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1337,6 +1359,14 @@ The <a href="https://github.com/maplibre/maplibre-style-spec/blob/main/README.md
 </tr>
 </tbody>
 </table>
+<h2 id="token-strings">Token strings<a class="headerlink" href="#token-strings" title="Permanent link">&para;</a></h2>
+<p>Before expressions, <a href="../layers/#text-field"><code>text-field</code></a> and <a href="../layers/#icon-image"><code>icon-image</code></a> read feature properties through <em>token strings</em>: a property name in curly braces, such as <code>"{name}"</code> or <code>"{ref} km"</code>, is replaced with that property's value for each feature, or with an empty string when the feature doesn't have the property. Everything between the braces is the property name, so <code>"{name:latin}"</code> reads the <code>name:latin</code> property.</p>
+<p>Tokens are only replaced when the whole property value is a string. Inside an expression, <code>"{name}"</code> is used as written. Use <a href="../expressions/#get"><code>get</code></a> instead, combined with <a href="../expressions/#concat"><code>concat</code></a> when the token is part of a longer string. <code>gl-style-migrate</code> makes this conversion, for example from</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">"text-field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{name} ({ref})"</span>
+</span></code></pre></div>
+<p>to</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">"text-field"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"concat"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s2">"get"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="p">],</span><span class="w"> </span><span class="s2">" ("</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s2">"get"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ref"</span><span class="p">],</span><span class="w"> </span><span class="s2">")"</span><span class="p">]</span>
+</span></code></pre></div>
 
 
 

@@ -211,3 +211,19 @@ The combining filter "all" takes the three other filters that follow it and requ
 | --- | --- | --- | --- |
 | basic functionality | 0.10.0 | 2.0.1 | 2.0.0 |
 | `has` / `!has` | 0.19.0 | 4.1.0 | 3.3.0 |
+
+## Token strings
+
+Before expressions, [`text-field`](<https://maplibre.org/maplibre-style-spec/layers/index.md#text-field>) and [`icon-image`](<https://maplibre.org/maplibre-style-spec/layers/index.md#icon-image>) read feature properties through *token strings*: a property name in curly braces, such as `"{name}"` or `"{ref} km"`, is replaced with that property's value for each feature, or with an empty string when the feature doesn't have the property. Everything between the braces is the property name, so `"{name:latin}"` reads the `name:latin` property.
+
+Tokens are only replaced when the whole property value is a string. Inside an expression, `"{name}"` is used as written. Use [`get`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#get>) instead, combined with [`concat`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#concat>) when the token is part of a longer string. `gl-style-migrate` makes this conversion, for example from
+
+```json
+"text-field": "{name} ({ref})"
+```
+
+to
+
+```json
+"text-field": ["concat", ["get", "name"], " (", ["get", "ref"], ")"]
+```
