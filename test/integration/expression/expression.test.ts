@@ -185,7 +185,7 @@ function isFilterSpec(
 /**
  * Compiles the fixture's expression and evaluates it against each input. A filter spec compiles it the way
  * `featureFilter` compiles a layer filter, which allows what a property value does not: `zoom` outside a curve, and
- * `pitch` and `bearing`. Any other spec compiles it as the value of the property the spec describes.
+ * `pitch`, `bearing` and `distance-from-camera`. Any other spec compiles it as the value of the property the spec describes.
  */
 function evaluateFixture(
     fixture: ExpressionFixture,

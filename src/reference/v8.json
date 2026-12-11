@@ -989,7 +989,7 @@
     },
     "filter": {
       "type": "filter",
-      "doc": "A expression specifying conditions on source features. Only features that match the filter are displayed. Zoom expressions in filters are only evaluated at integer zoom levels. The [`feature-state`](expressions/#feature-state) expression is not supported in filter expressions. The [`pitch`](expressions/#pitch) and [`bearing`](expressions/#bearing) expressions are supported only in the filters of `symbol` layers."
+      "doc": "A expression specifying conditions on source features. Only features that match the filter are displayed. Zoom expressions in filters are only evaluated at integer zoom levels. The [`feature-state`](expressions/#feature-state) expression is not supported in filter expressions. The [`pitch`](expressions/#pitch), [`bearing`](expressions/#bearing) and [`distance-from-camera`](expressions/#distance-from-camera) expressions are supported only in the filters of `symbol` layers."
     },
     "layout": {
       "type": "layout",
@@ -3425,7 +3425,8 @@
         "zoom",
         "feature",
         "pitch",
-        "bearing"
+        "bearing",
+        "distance-from-camera"
       ]
     },
     "property-type": "data-driven"
@@ -5151,6 +5152,32 @@
         "sdk-support": {
           "basic functionality": {
             "js": "6.21.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4077",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
+          }
+        }
+      },
+      "distance-from-camera": {
+        "doc": "Returns the distance from the camera to the symbol's anchor, relative to the distance from the camera to the center of the map: `0` is where the camera stands, `1` is as far as the center of the map and `2` is twice as far. The distance is measured in 3D along the line of sight, so it takes pitch, terrain and the globe projection into account. Use it to hide symbols that are too far from the camera to be legible, such as those near the horizon of a pitched map, or too close to it. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.",
+        "syntax": {
+          "overloads": [
+            {
+              "parameters": [],
+              "output-type": "number"
+            }
+          ]
+        },
+        "example": [
+          "<",
+          [
+            "distance-from-camera"
+          ],
+          3
+        ],
+        "group": "Camera",
+        "sdk-support": {
+          "basic functionality": {
+            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9321",
             "android": "https://github.com/maplibre/maplibre-native/issues/4077",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
           }

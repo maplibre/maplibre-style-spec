@@ -1,0 +1,85 @@
+{
+  "propertySpec": {
+    "type": "filter"
+  },
+  "expression": [
+    "all",
+    [
+      ">",
+      [
+        "distance-from-camera"
+      ],
+      0.2
+    ],
+    [
+      "<",
+      [
+        "distance-from-camera"
+      ],
+      [
+        "get",
+        "max-distance"
+      ]
+    ]
+  ],
+  "inputs": [
+    [
+      {
+        "zoom": 10,
+        "distanceFromCamera": 0.1
+      },
+      {
+        "properties": {
+          "max-distance": 4
+        }
+      }
+    ],
+    [
+      {
+        "zoom": 10,
+        "distanceFromCamera": 1
+      },
+      {
+        "properties": {
+          "max-distance": 4
+        }
+      }
+    ],
+    [
+      {
+        "zoom": 10,
+        "distanceFromCamera": 5
+      },
+      {
+        "properties": {
+          "max-distance": 4
+        }
+      }
+    ],
+    [
+      {
+        "zoom": 10,
+        "distanceFromCamera": 5
+      },
+      {
+        "properties": {
+          "max-distance": 6
+        }
+      }
+    ]
+  ],
+  "expected": {
+    "compiled": {
+      "result": "success",
+      "isFeatureConstant": false,
+      "isZoomConstant": true,
+      "type": "boolean"
+    },
+    "outputs": [
+      false,
+      true,
+      false,
+      true
+    ]
+  }
+}

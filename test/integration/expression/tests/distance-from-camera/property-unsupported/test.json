@@ -1,0 +1,27 @@
+{
+  "expression": [
+    "interpolate",
+    [
+      "linear"
+    ],
+    [
+      "distance-from-camera"
+    ],
+    1,
+    1,
+    4,
+    0
+  ],
+  "inputs": [],
+  "expected": {
+    "compiled": {
+      "result": "error",
+      "errors": [
+        {
+          "key": "",
+          "error": "\"pitch\", \"bearing\" and \"distance-from-camera\" expressions are only supported in symbol layer filters."
+        }
+      ]
+    }
+  }
+}
