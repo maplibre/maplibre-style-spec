@@ -5177,9 +5177,9 @@
         "group": "Camera",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-style-spec/issues/161",
-            "android": "https://github.com/maplibre/maplibre-style-spec/issues/161",
-            "ios": "https://github.com/maplibre/maplibre-style-spec/issues/161"
+            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9321",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4077",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
           }
         }
       },
