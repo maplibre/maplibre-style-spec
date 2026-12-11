@@ -1,0 +1,119 @@
+{
+  "version": 8,
+  "sources": {
+    "vector": {
+      "type": "vector",
+      "url": "https://demotiles.maplibre.org/tiles/tiles.json"
+    }
+  },
+  "layers": [
+    {
+      "id": "valid-ambient-occlusion",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "paint": {
+        "fill-extrusion-height": 20,
+        "fill-extrusion-ambient-occlusion-wall-intensity": 0.5,
+        "fill-extrusion-ambient-occlusion-wall-intensity-transition": {
+          "duration": 300,
+          "delay": 0
+        },
+        "fill-extrusion-ambient-occlusion-wall-radius": 3,
+        "fill-extrusion-ambient-occlusion-wall-radius-transition": {
+          "duration": 300,
+          "delay": 0
+        },
+        "fill-extrusion-ambient-occlusion-ground-intensity": 0.8,
+        "fill-extrusion-ambient-occlusion-ground-intensity-transition": {
+          "duration": 300,
+          "delay": 0
+        },
+        "fill-extrusion-ambient-occlusion-ground-radius": 5,
+        "fill-extrusion-ambient-occlusion-ground-radius-transition": {
+          "duration": 300,
+          "delay": 0
+        }
+      }
+    },
+    {
+      "id": "valid-zoom-interpolated-ambient-occlusion",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "paint": {
+        "fill-extrusion-height": 20,
+        "fill-extrusion-ambient-occlusion-wall-intensity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          14,
+          0,
+          16,
+          0.6
+        ],
+        "fill-extrusion-ambient-occlusion-wall-radius": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          14,
+          0,
+          16,
+          4
+        ],
+        "fill-extrusion-ambient-occlusion-ground-intensity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          14,
+          0,
+          16,
+          0.8
+        ],
+        "fill-extrusion-ambient-occlusion-ground-radius": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          14,
+          0,
+          16,
+          6
+        ]
+      }
+    },
+    {
+      "id": "invalid-below-minimum",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "paint": {
+        "fill-extrusion-ambient-occlusion-wall-intensity": -0.1,
+        "fill-extrusion-ambient-occlusion-wall-radius": -1,
+        "fill-extrusion-ambient-occlusion-ground-intensity": -0.5,
+        "fill-extrusion-ambient-occlusion-ground-radius": -2
+      }
+    },
+    {
+      "id": "invalid-above-maximum",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "paint": {
+        "fill-extrusion-ambient-occlusion-wall-intensity": 1.5,
+        "fill-extrusion-ambient-occlusion-ground-intensity": 2
+      }
+    },
+    {
+      "id": "invalid-data-driven",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "paint": {
+        "fill-extrusion-ambient-occlusion-wall-intensity": ["get", "ao_wall_intensity"],
+        "fill-extrusion-ambient-occlusion-wall-radius": ["get", "ao_wall_radius"],
+        "fill-extrusion-ambient-occlusion-ground-intensity": ["get", "ao_ground_intensity"],
+        "fill-extrusion-ambient-occlusion-ground-radius": ["get", "ao_ground_radius"]
+      }
+    }
+  ]
+}

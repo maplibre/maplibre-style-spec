@@ -1,5 +1,4 @@
 import {Color, isSupportedInterpolationColorSpace} from '../expression/types/color';
-import {extendBy} from '../util/extend';
 import {getType} from '../util/get_type';
 import {Interpolate, interpolateFactory} from '../expression/definitions/interpolate';
 import {Formatted} from '../expression/types/formatted';
@@ -75,7 +74,7 @@ export function createFunction(parameters, propertySpec): StyleFunction {
 
     const parseFn = getParseFunction(propertySpec);
     if (parseFn) {
-        parameters = extendBy({}, parameters);
+        parameters = {...parameters};
 
         if (parameters.stops) {
             parameters.stops = parameters.stops.map((stop) => {
@@ -120,6 +119,7 @@ export function createFunction(parameters, propertySpec): StyleFunction {
                     type: parameters.type,
                     property: parameters.property,
                     default: parameters.default,
+                    colorSpace: parameters.colorSpace,
                     stops: []
                 };
                 zoomStops.push(zoom);
@@ -145,7 +145,8 @@ export function createFunction(parameters, propertySpec): StyleFunction {
                 return evaluateExponentialFunction(
                     {
                         stops: featureFunctionStops,
-                        base: parameters.base
+                        base: parameters.base,
+                        colorSpace: parameters.colorSpace
                     },
                     propertySpec,
                     zoom

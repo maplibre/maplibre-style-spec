@@ -53,7 +53,7 @@ export class NumberFormat implements Expression {
         if (!number) return null;
 
         const options = args[2] as any;
-        if (typeof options !== 'object' || Array.isArray(options))
+        if (typeof options !== 'object' || options === null || Array.isArray(options))
             return context.error('NumberFormat options argument must be an object.') as null;
 
         let locale = null;
@@ -81,13 +81,13 @@ export class NumberFormat implements Expression {
         }
 
         let minFractionDigits = null;
-        if (options['min-fraction-digits']) {
+        if (options['min-fraction-digits'] != null) {
             minFractionDigits = context.parse(options['min-fraction-digits'], 1, NumberType);
             if (!minFractionDigits) return null;
         }
 
         let maxFractionDigits = null;
-        if (options['max-fraction-digits']) {
+        if (options['max-fraction-digits'] != null) {
             maxFractionDigits = context.parse(options['max-fraction-digits'], 1, NumberType);
             if (!maxFractionDigits) return null;
         }

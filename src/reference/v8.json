@@ -101,7 +101,7 @@
     "state": {
       "type": "state",
       "default": {},
-      "doc": "An object used to define default values when using the [`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression.",
+      "doc": "An object used to define default values when using the [`global-state`](expressions/#global-state) expression.",
       "example": {
         "chargerType": {
           "default": ["CCS", "CHAdeMO", "Type2"]
@@ -113,8 +113,8 @@
       "sdk-support": {
         "basic functionality": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       }
     },
@@ -170,7 +170,7 @@
     "sources": {
       "required": true,
       "type": "sources",
-      "doc": "Sources state which data the map should display. Specify the type of source with the `type` property. Adding a source isn't enough to make data appear on the map because sources don't contain styling details like color or width. Layers refer to a source and give it a visual representation. This makes it possible to style the same source in different ways, like differentiating between types of roads in a highways layer.\n\nTiled sources (vector and raster) must specify their details according to the [TileJSON specification](https://github.com/mapbox/tilejson-spec).",
+      "doc": "Sources state which data the map should display. Specify the type of source with the `type` property. Adding a source isn't enough to make data appear on the map because sources don't contain styling details like color or width. Layers refer to a source and give it a visual representation. This makes it possible to style the same source in different ways, like differentiating between types of roads in a highways layer.\n\nTiled sources (vector and raster) must specify their details according to [TileJSON](tilejson.md).",
       "example": {
         "maplibre-demotiles": {
           "type": "vector",
@@ -204,7 +204,7 @@
     },
     "glyphs": {
       "type": "string",
-      "doc": "A URL template for loading signed-distance-field glyph sets in PBF format.\n\nIf this property is set, any text in the `text-field` layout property is displayed in the font stack named by the `text-font` layout property based on glyphs located at the URL specified by this property. Otherwise, font faces will be determined by the `text-font` property based on the local environment.\n\nThe URL must include:\n\n - `{fontstack}` - When requesting glyphs, this token is replaced with a comma separated list of fonts from a font stack specified in the `text-font` property of a symbol layer. \n\n - `{range}` - When requesting glyphs, this token is replaced with a range of 256 Unicode code points. For example, to load glyphs for the Unicode Basic Latin and Basic Latin-1 Supplement blocks, the range would be 0-255. The actual ranges that are loaded are determined at runtime based on what text needs to be displayed.\n\nThe URL must be absolute, containing the [scheme, authority and path components](https://en.wikipedia.org/wiki/URL#Syntax).",
+      "doc": "A URL template for loading signed-distance-field glyph sets in [PBF format](https://github.com/maplibre/maplibre-native/blob/b1232a79ddb6ce73eb022034cd69ed6ea1989397/misc/proto/glyphs.proto).\n\nIf this property is set, any text in the [`text-field`](layers/#text-field) layout property is displayed in the font stack named by the [`text-font`](layers/#text-font) layout property based on glyphs located at the URL specified by this property. Otherwise, font faces will be determined by the `text-font` property based on the local environment.\n\nThe URL must include:\n\n - `{fontstack}` - When requesting glyphs, this token is replaced with a comma separated list of fonts from a font stack specified in the `text-font` property of a symbol layer. \n\n - `{range}` - When requesting glyphs, this token is replaced with a range of 256 Unicode code points. For example, to load glyphs for the Unicode Basic Latin and Basic Latin-1 Supplement blocks, the range would be 0-255. The actual ranges that are loaded are determined at runtime based on what text needs to be displayed.\n\nThe URL must be absolute, containing the [scheme, authority and path components](https://en.wikipedia.org/wiki/URL#Syntax).",
       "example": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
       "sdk-support": {
         "basic functionality": {
@@ -243,7 +243,7 @@
       },
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6637",
+          "js": "6.7.0",
           "android": "11.13.0",
           "ios": "6.18.0"
         }
@@ -302,7 +302,19 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "supported",
+          "android": "supported",
+          "ios": "supported"
+        },
+        "source keys override TileJSON": {
+          "js": "supported",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4885",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4885"
+        }
+      }
     },
     "tiles": {
       "type": "array",
@@ -345,6 +357,18 @@
       },
       "default": "xyz",
       "doc": "Influences the y direction of the tile coordinates. The global-mercator (aka Spherical Mercator) profile is assumed."
+    },
+    "sparse": {
+      "type": "boolean",
+      "default": false,
+      "doc": "Experimental. Whether the tileset is sparse (leaves tiles out). When `true`, a tile the server answers with a 404 (Not Found) is drawn from the nearest ancestor tile that exists, up to 10 zoom levels up and no lower than `minzoom`, sliced. When no ancestor in reach exists, the tile is empty. When `false`, a tile the server answers with a 404 is empty. Either way, a response without content, such as a 204 (No Content), is a tile that exists and has nothing in it.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "6.17.0",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4767",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4767"
+        }
+      }
     },
     "minzoom": {
       "type": "number",
@@ -419,7 +443,19 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "supported",
+          "android": "supported",
+          "ios": "supported"
+        },
+        "source keys override TileJSON": {
+          "js": "supported",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4885",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4885"
+        }
+      }
     },
     "tiles": {
       "type": "array",
@@ -464,7 +500,7 @@
       "type": "number",
       "default": 512,
       "units": "pixels",
-      "doc": "The minimum visual size to display tiles for this layer. Only configurable for raster layers."
+      "doc": "The minimum visual size to display tiles for this source."
     },
     "scheme": {
       "type": "enum",
@@ -513,7 +549,19 @@
     },
     "url": {
       "type": "string",
-      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`."
+      "doc": "A URL to a TileJSON resource. Supported protocols are `http:` and `https:`. A key in the source definition overrides the same key in the TileJSON.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "supported",
+          "android": "supported",
+          "ios": "supported"
+        },
+        "source keys override TileJSON": {
+          "js": "supported",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4885",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4885"
+        }
+      }
     },
     "tiles": {
       "type": "array",
@@ -558,7 +606,7 @@
       "type": "number",
       "default": 512,
       "units": "pixels",
-      "doc": "The minimum visual size to display tiles for this layer. Only configurable for raster layers."
+      "doc": "The minimum visual size to display tiles for this source."
     },
     "attribution": {
       "type": "string",
@@ -623,7 +671,7 @@
       "sdk-support": {
         "basic functionality": {
           "js": "3.4.0",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/2358",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/2783",
           "android": "https://github.com/maplibre/maplibre-native/issues/2783"
         }
       }
@@ -724,7 +772,7 @@
     "lineMetrics": {
       "type": "boolean",
       "default": false,
-      "doc": "Whether to calculate line distance metrics. This is required for line layers that specify `line-gradient` values."
+      "doc": "Whether to calculate line distance metrics. This is required for line layers that specify [`line-gradient`](layers/#line-gradient) values."
     },
     "generateId": {
       "type": "boolean",
@@ -941,7 +989,7 @@
     },
     "filter": {
       "type": "filter",
-      "doc": "A expression specifying conditions on source features. Only features that match the filter are displayed. Zoom expressions in filters are only evaluated at integer zoom levels. The `feature-state` expression is not supported in filter expressions."
+      "doc": "A expression specifying conditions on source features. Only features that match the filter are displayed. Zoom expressions in filters are only evaluated at integer zoom levels. The [`feature-state`](expressions/#feature-state) expression is not supported in filter expressions. The [`pitch`](expressions/#pitch) and [`bearing`](expressions/#bearing) expressions are supported only in the filters of `symbol` layers."
     },
     "layout": {
       "type": "layout",
@@ -983,10 +1031,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1013,10 +1061,10 @@
           "android": "9.1.0",
           "ios": "5.8.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1046,10 +1094,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1076,10 +1124,10 @@
           "android": "9.2.0",
           "ios": "5.9.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1109,10 +1157,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1143,10 +1191,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1177,10 +1225,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1196,7 +1244,7 @@
       "default": 0,
       "minimum": 0,
       "units": "meters",
-      "doc": "The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners.",
+      "doc": "The distance from each fill extrusion corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners. Applies only when [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is `flat`.",
       "sdk-support": {
         "basic functionality": {
           "js": "6.2.0",
@@ -1205,6 +1253,93 @@
         }
       },
       "property-type": "constant"
+    },
+    "fill-extrusion-roof-shape": {
+      "type": "enum",
+      "values": {
+        "flat": {
+          "doc": "A flat roof matching the top of a simple extrusion."
+        },
+        "skillion": {
+          "doc": "A single-pitch shed roof."
+        },
+        "gabled": {
+          "doc": "A two-sided gabled roof with vertical gable walls."
+        },
+        "hipped": {
+          "doc": "A roof that slopes down to the eaves on all sides."
+        },
+        "half_hipped": {
+          "doc": "A gabled roof with hips on the short ends."
+        },
+        "pyramidal": {
+          "doc": "A roof that rises to a single apex."
+        },
+        "mansard": {
+          "doc": "A roof with a shallow upper slope and a steep lower slope on each side."
+        },
+        "gambrel": {
+          "doc": "A two-sided roof with a shallow upper slope and a steep lower slope."
+        },
+        "saltbox": {
+          "doc": "An asymmetrical two-sided roof with one long and one short slope."
+        },
+        "round": {
+          "doc": "A vaulted roof approximated by a sequence of planes."
+        },
+        "dome": {
+          "doc": "A dome profile extruded radially over the footprint."
+        }
+      },
+      "default": "flat",
+      "doc": "The LOD2 roof shape used when extruding the fill. Values are a subset of Overture Maps `roof_shape`. Unknown values fall back to `flat`.\n![fill-extrusion-roof-shape values](assets/fill-extrusion-roof-shape.png)",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": false,
+        "parameters": [
+          "zoom",
+          "feature"
+        ]
+      },
+      "property-type": "data-driven"
+    },
+    "fill-extrusion-roof-direction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360,
+      "units": "degrees",
+      "doc": "Bearing of the main roof slope face in degrees clockwise from north, matching OSM `roof:direction`. When unset, the direction is derived from the roof frame.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": false,
+        "parameters": [
+          "zoom",
+          "feature"
+        ]
+      },
+      "property-type": "data-driven"
     }
   },
   "layout_line": {
@@ -1234,10 +1369,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4194",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4194"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1275,10 +1410,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1310,10 +1445,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4194",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4194"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1345,10 +1480,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4194",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4194"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1374,10 +1509,10 @@
           "android": "9.1.0",
           "ios": "5.8.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1407,10 +1542,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1449,10 +1584,10 @@
           "android": "6.4.0",
           "ios": "4.3.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1480,10 +1615,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1504,10 +1639,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1520,7 +1655,7 @@
     },
     "symbol-sort-key": {
       "type": "number",
-      "doc": "Sorts features in ascending order based on this value. Features with lower sort keys are drawn and placed first.  When `icon-allow-overlap` or `text-allow-overlap` is `false`, features with a lower sort key will have priority during placement. When `icon-allow-overlap` or `text-allow-overlap` is set to `true`, features with a higher sort key will overlap over features with a lower sort key.",
+      "doc": "Sorts features in ascending order based on this value. Features with lower sort keys are drawn and placed first.  When [`icon-allow-overlap`](layers/#icon-allow-overlap) or [`text-allow-overlap`](layers/#text-allow-overlap) is `false`, features with a lower sort key will have priority during placement. When `icon-allow-overlap` or `text-allow-overlap` is set to `true`, features with a higher sort key will overlap over features with a lower sort key.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.53.0",
@@ -1532,10 +1667,10 @@
           "android": "7.4.0",
           "ios": "4.11.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1551,27 +1686,27 @@
       "type": "enum",
       "values": {
         "auto": {
-          "doc": "Sorts symbols by `symbol-sort-key` if set. Otherwise, sorts symbols by their y-position relative to the viewport if `icon-allow-overlap` or `text-allow-overlap` is set to `true` or `icon-ignore-placement` or `text-ignore-placement` is `false`."
+          "doc": "Sorts symbols by [`symbol-sort-key`](layers/#symbol-sort-key) if set. Otherwise, sorts symbols by their y-position relative to the viewport if [`icon-allow-overlap`](layers/#icon-allow-overlap) or [`text-allow-overlap`](layers/#text-allow-overlap) is set to `true` or [`icon-ignore-placement`](layers/#icon-ignore-placement) or [`text-ignore-placement`](layers/#text-ignore-placement) is `false`."
         },
         "viewport-y": {
-          "doc": "Sorts symbols by their y-position relative to the viewport if `icon-allow-overlap` or `text-allow-overlap` is set to `true` or `icon-ignore-placement` or `text-ignore-placement` is `false`."
+          "doc": "Sorts symbols by their y-position relative to the viewport if [`icon-allow-overlap`](layers/#icon-allow-overlap) or [`text-allow-overlap`](layers/#text-allow-overlap) is set to `true` or [`icon-ignore-placement`](layers/#icon-ignore-placement) or [`text-ignore-placement`](layers/#text-ignore-placement) is `false`."
         },
         "source": {
-          "doc": "Sorts symbols by `symbol-sort-key` if set. Otherwise, no sorting is applied; symbols are rendered in the same order as the source data."
+          "doc": "Sorts symbols by [`symbol-sort-key`](layers/#symbol-sort-key) if set. Otherwise, no sorting is applied; symbols are rendered in the same order as the source data."
         }
       },
       "default": "auto",
-      "doc": "Determines whether overlapping symbols in the same layer are rendered in the order that they appear in the data source or by their y-position relative to the viewport. To control the order and prioritization of symbols otherwise, use `symbol-sort-key`.",
+      "doc": "Determines whether overlapping symbols in the same layer are rendered in the order that they appear in the data source or by their y-position relative to the viewport. To control the order and prioritization of symbols otherwise, use [`symbol-sort-key`](layers/#symbol-sort-key).",
       "sdk-support": {
         "basic functionality": {
           "js": "0.49.0",
           "android": "6.6.0",
           "ios": "4.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1598,10 +1733,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1625,7 +1760,7 @@
           "doc": "If the icon collides with another previously drawn symbol, the overlap mode for that symbol is checked. If the previous symbol was placed using `never` overlap mode, the new icon is hidden. If the previous symbol was placed using `always` or `cooperative` overlap mode, the new icon is visible."
         }
       },
-      "doc": "Allows for control over whether to show an icon when it overlaps other symbols on the map. If `icon-overlap` is not set, `icon-allow-overlap` is used instead.",
+      "doc": "Allows for control over whether to show an icon when it overlaps other symbols on the map. If `icon-overlap` is not set, [`icon-allow-overlap`](layers/#icon-allow-overlap) is used instead.",
       "requires": [
         "icon-image"
       ],
@@ -1635,10 +1770,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/251",
           "ios": "https://github.com/maplibre/maplibre-native/issues/251"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/251",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/251"
         }
       },
       "expression": {
@@ -1662,10 +1797,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1690,10 +1825,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1708,17 +1843,17 @@
       "type": "enum",
       "values": {
         "map": {
-          "doc": "When `symbol-placement` is set to `point`, aligns icons east-west. When `symbol-placement` is set to `line` or `line-center`, aligns icon x-axes with the line."
+          "doc": "When [`symbol-placement`](layers/#symbol-placement) is set to `point`, aligns icons east-west. When `symbol-placement` is set to `line` or `line-center`, aligns icon x-axes with the line."
         },
         "viewport": {
-          "doc": "Produces icons whose x-axes are aligned with the x-axis of the viewport, regardless of the value of `symbol-placement`."
+          "doc": "Produces icons whose x-axes are aligned with the x-axis of the viewport, regardless of the value of [`symbol-placement`](layers/#symbol-placement)."
         },
         "auto": {
-          "doc": "When `symbol-placement` is set to `point`, this is equivalent to `viewport`. When `symbol-placement` is set to `line` or `line-center`, this is equivalent to `map`."
+          "doc": "When [`symbol-placement`](layers/#symbol-placement) is set to `point`, this is equivalent to `viewport`. When `symbol-placement` is set to `line` or `line-center`, this is equivalent to `map`."
         }
       },
       "default": "auto",
-      "doc": "In combination with `symbol-placement`, determines the rotation behavior of icons.",
+      "doc": "In combination with [`symbol-placement`](layers/#symbol-placement), determines the rotation behavior of icons.",
       "requires": [
         "icon-image"
       ],
@@ -1738,10 +1873,10 @@
           "android": "4.2.0",
           "ios": "3.4.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1773,10 +1908,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1821,10 +1956,10 @@
           "android": "9.2.0",
           "ios": "5.8.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1846,7 +1981,7 @@
         0
       ],
       "units": "pixels",
-      "doc": "Size of the additional area added to dimensions determined by `icon-text-fit`, in clockwise order: top, right, bottom, left.",
+      "doc": "Size of the additional area added to dimensions determined by [`icon-text-fit`](layers/#icon-text-fit), in clockwise order: top, right, bottom, left.",
       "requires": [
         "icon-image",
         "text-field",
@@ -1864,10 +1999,10 @@
           "android": "4.2.0",
           "ios": "3.4.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1893,10 +2028,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1928,10 +2063,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1962,10 +2097,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/2754",
           "ios": "https://github.com/maplibre/maplibre-native/issues/2754"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -1999,10 +2134,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2021,7 +2156,7 @@
         0,
         0
       ],
-      "doc": "Offset distance of icon from its anchor. Positive values indicate right and down, while negative values indicate left and up. Each component is multiplied by the value of `icon-size` to obtain the final offset in pixels. When combined with `icon-rotate` the offset will be as if the rotated direction was up.",
+      "doc": "Offset distance of icon from its anchor. Positive values indicate right and down, while negative values indicate left and up. Each component is multiplied by the value of [`icon-size`](layers/#icon-size) to obtain the final offset in pixels. When combined with [`icon-rotate`](layers/#icon-rotate) the offset will be as if the rotated direction was up.",
       "requires": [
         "icon-image"
       ],
@@ -2036,10 +2171,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2098,10 +2233,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2123,7 +2258,7 @@
           "doc": "The icon is aligned to the plane of the viewport."
         },
         "auto": {
-          "doc": "Automatically matches the value of `icon-rotation-alignment`."
+          "doc": "Automatically matches the value of [`icon-rotation-alignment`](layers/#icon-rotation-alignment)."
         }
       },
       "default": "auto",
@@ -2137,10 +2272,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2161,7 +2296,7 @@
           "doc": "The text is aligned to the plane of the viewport."
         },
         "auto": {
-          "doc": "Automatically matches the value of `text-rotation-alignment`."
+          "doc": "Automatically matches the value of [`text-rotation-alignment`](layers/#text-rotation-alignment)."
         }
       },
       "default": "auto",
@@ -2180,10 +2315,10 @@
           "android": "4.2.0",
           "ios": "3.4.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2198,20 +2333,20 @@
       "type": "enum",
       "values": {
         "map": {
-          "doc": "When `symbol-placement` is set to `point`, aligns text east-west. When `symbol-placement` is set to `line` or `line-center`, aligns text x-axes with the line."
+          "doc": "When [`symbol-placement`](layers/#symbol-placement) is set to `point`, aligns text east-west. When `symbol-placement` is set to `line` or `line-center`, aligns text x-axes with the line."
         },
         "viewport": {
-          "doc": "Produces glyphs whose x-axes are aligned with the x-axis of the viewport, regardless of the value of `symbol-placement`."
+          "doc": "Produces glyphs whose x-axes are aligned with the x-axis of the viewport, regardless of the value of [`symbol-placement`](layers/#symbol-placement)."
         },
         "viewport-glyph": {
-          "doc": "When `symbol-placement` is set to `point`, aligns text to the x-axis of the viewport. When `symbol-placement` is set to `line` or `line-center`, aligns glyphs to the x-axis of the viewport and places them along the line."
+          "doc": "When [`symbol-placement`](layers/#symbol-placement) is set to `point`, aligns text to the x-axis of the viewport. When `symbol-placement` is set to `line` or `line-center`, aligns glyphs to the x-axis of the viewport and places them along the line."
         },
         "auto": {
-          "doc": "When `symbol-placement` is set to `point`, this is equivalent to `viewport`. When `symbol-placement` is set to `line` or `line-center`, this is equivalent to `map`."
+          "doc": "When [`symbol-placement`](layers/#symbol-placement) is set to `point`, this is equivalent to `viewport`. When `symbol-placement` is set to `line` or `line-center`, this is equivalent to `map`."
         }
       },
       "default": "auto",
-      "doc": "In combination with `symbol-placement`, determines the rotation behavior of the individual glyphs forming the text.",
+      "doc": "In combination with [`symbol-placement`](layers/#symbol-placement), determines the rotation behavior of the individual glyphs forming the text.",
       "requires": [
         "text-field"
       ],
@@ -2231,10 +2366,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/250",
           "ios": "https://github.com/maplibre/maplibre-native/issues/250"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2261,10 +2396,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2299,14 +2434,14 @@
           "ios": "4.0.0"
         },
         "local fonts": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/3302",
+          "js": "5.11.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/165",
           "ios": "https://github.com/maplibre/maplibre-native/issues/165"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2338,10 +2473,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2373,10 +2508,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2402,10 +2537,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2435,10 +2570,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2487,10 +2622,10 @@
           "android": "7.4.0",
           "ios": "4.10.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2506,7 +2641,7 @@
       "type": "number",
       "units": "ems",
       "default": 0,
-      "doc": "Radial offset of text, in the direction of the symbol's anchor. Useful in combination with `text-variable-anchor`, which defaults to using the two-dimensional `text-offset` if present.",
+      "doc": "Radial offset of text, in the direction of the symbol's anchor. Useful in combination with [`text-variable-anchor`](layers/#text-variable-anchor), which defaults to using the two-dimensional [`text-offset`](layers/#text-offset) if present.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.54.0",
@@ -2518,10 +2653,10 @@
           "android": "7.4.0",
           "ios": "4.10.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "requires": [
@@ -2576,17 +2711,17 @@
           ]
         }
       ],
-      "doc": "To increase the chance of placing high-priority labels on the map, you can provide an array of `text-anchor` locations: the renderer will attempt to place the label at each location, in order, before moving onto the next label. Use `text-justify: auto` to choose justification based on anchor position. To apply an offset, use the `text-radial-offset` or the two-dimensional `text-offset`.",
+      "doc": "To increase the chance of placing high-priority labels on the map, you can provide an array of [`text-anchor`](layers/#text-anchor) locations: the renderer will attempt to place the label at each location, in order, before moving onto the next label. Use `text-justify: auto` to choose justification based on anchor position. To apply an offset, use the [`text-radial-offset`](layers/#text-radial-offset) or the two-dimensional [`text-offset`](layers/#text-offset).",
       "sdk-support": {
         "basic functionality": {
           "js": "0.54.0",
           "android": "7.4.0",
           "ios": "4.10.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2608,7 +2743,7 @@
           ]
         }
       ],
-      "doc": "To increase the chance of placing high-priority labels on the map, you can provide an array of `text-anchor` locations, each paired with an offset value. The renderer will attempt to place the label at each location, in order, before moving on to the next location+offset. Use `text-justify: auto` to choose justification based on anchor position. \n\n The length of the array must be even, and must alternate between enum and point entries. i.e., each anchor location must be accompanied by a point, and that point defines the offset when the corresponding anchor location is used. Positive offset values indicate right and down, while negative values indicate left and up. Anchor locations may repeat, allowing the renderer to try multiple offsets to try and place a label using the same anchor. \n\n When present, this property takes precedence over `text-anchor`, `text-variable-anchor`, `text-offset`, and `text-radial-offset`. \n\n ```json \n\n { \"text-variable-anchor-offset\": [\"top\", [0, 4], \"left\", [3,0], \"bottom\", [1, 1]] } \n\n ``` \n\n When the renderer chooses the `top` anchor, `[0, 4]` will be used for `text-offset`; the text will be shifted down by 4 ems. \n\n When the renderer chooses the `left` anchor, `[3, 0]` will be used for `text-offset`; the text will be shifted right by 3 ems.",
+      "doc": "To increase the chance of placing high-priority labels on the map, you can provide an array of [`text-anchor`](layers/#text-anchor) locations, each paired with an offset value. The renderer will attempt to place the label at each location, in order, before moving on to the next location+offset. Use `text-justify: auto` to choose justification based on anchor position. \n\n The length of the array must be even, and must alternate between enum and point entries. i.e., each anchor location must be accompanied by a point, and that point defines the offset when the corresponding anchor location is used. Positive offset values indicate right and down, while negative values indicate left and up. Anchor locations may repeat, allowing the renderer to try multiple offsets to try and place a label using the same anchor. \n\n When present, this property takes precedence over `text-anchor`, [`text-variable-anchor`](layers/#text-variable-anchor), [`text-offset`](layers/#text-offset), and [`text-radial-offset`](layers/#text-radial-offset). \n\n ```json \n\n { \"text-variable-anchor-offset\": [\"top\", [0, 4], \"left\", [3,0], \"bottom\", [1, 1]] } \n\n ``` \n\n When the renderer chooses the `top` anchor, `[0, 4]` will be used for `text-offset`; the text will be shifted down by 4 ems. \n\n When the renderer chooses the `left` anchor, `[3, 0]` will be used for `text-offset`; the text will be shifted right by 3 ems.",
       "sdk-support": {
         "basic functionality": {
           "js": "3.3.0",
@@ -2617,13 +2752,13 @@
         },
         "data-driven styling": {
           "js": "3.3.0",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/2358",
-          "android": "https://github.com/maplibre/maplibre-native/issues/2358"
+          "ios": "6.8.0",
+          "android": "11.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2686,10 +2821,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2721,10 +2856,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2761,10 +2896,10 @@
           "android": "8.3.0",
           "ios": "5.3.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2795,10 +2930,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2825,10 +2960,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2861,10 +2996,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2904,10 +3039,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2946,10 +3081,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -2977,10 +3112,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -3004,7 +3139,7 @@
           "doc": "If the text collides with another previously drawn symbol, the overlap mode for that symbol is checked. If the previous symbol was placed using `never` overlap mode, the new text is hidden. If the previous symbol was placed using `always` or `cooperative` overlap mode, the new text is visible."
         }
       },
-      "doc": "Allows for control over whether to show symbol text when it overlaps other symbols on the map. If `text-overlap` is not set, `text-allow-overlap` is used instead",
+      "doc": "Allows for control over whether to show symbol text when it overlaps other symbols on the map. If `text-overlap` is not set, [`text-allow-overlap`](layers/#text-allow-overlap) is used instead",
       "requires": [
         "text-field"
       ],
@@ -3014,10 +3149,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/251",
           "ios": "https://github.com/maplibre/maplibre-native/issues/251"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/251",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/251"
         }
       },
       "expression": {
@@ -3041,10 +3176,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -3069,10 +3204,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.7.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -3087,7 +3222,7 @@
       "type": "number",
       "default": 0,
       "units": "meters",
-      "doc": "The height above the anchor, in meters, at which the symbol is placed. Use `symbol-height-anchor` to control what this height is measured from.",
+      "doc": "The height above the anchor, in meters, at which the symbol is placed. Use [`symbol-height-anchor`](layers/#symbol-height-anchor) to control what this height is measured from.",
       "requires": [
         {
           "symbol-placement": [
@@ -3120,20 +3255,20 @@
       "type": "enum",
       "values": {
         "ground": {
-          "doc": "`symbol-height-offset` is measured from the ground below the symbol, i.e. the terrain elevation at the symbol's location, or zero when terrain is not enabled."
+          "doc": "[`symbol-height-offset`](layers/#symbol-height-offset) is measured from the ground below the symbol, i.e. the terrain elevation at the symbol's location, or zero when terrain is not enabled."
         },
         "absolute": {
-          "doc": "`symbol-height-offset` is measured from sea level, ignoring the terrain elevation at the symbol's location."
+          "doc": "[`symbol-height-offset`](layers/#symbol-height-offset) is measured from sea level, ignoring the terrain elevation at the symbol's location."
         }
       },
       "default": "ground",
-      "doc": "Defines what `symbol-height-offset` is measured from.",
+      "doc": "Defines what [`symbol-height-offset`](layers/#symbol-height-offset) is measured from.",
       "requires": [
         "symbol-height-offset"
       ],
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/644",
+          "js": "6.6.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/1929",
           "ios": "https://github.com/maplibre/maplibre-native/issues/1929"
         }
@@ -3164,10 +3299,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -3198,10 +3333,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -3232,10 +3367,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -3266,10 +3401,10 @@
           "android": "13.0.0",
           "ios": "6.24.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.16.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -3288,7 +3423,9 @@
       "interpolated": false,
       "parameters": [
         "zoom",
-        "feature"
+        "feature",
+        "pitch",
+        "bearing"
       ]
     },
     "property-type": "data-driven"
@@ -3404,6 +3541,12 @@
         },
         "hcl": {
           "doc": "Use the HCL color space to interpolate color values, interpolating the Hue, Chroma, and Luminance channels individually."
+        },
+        "oklch": {
+          "doc": "Use the OKLCH color space to interpolate color values, interpolating the Lightness, Chroma, and Hue channels individually."
+        },
+        "oklab": {
+          "doc": "Use the OKLAB color space to interpolate color values, interpolating the Lightness, a, and b channels individually."
         }
       },
       "doc": "The color space in which colors interpolated. Interpolating colors in perceptual color spaces like LAB and HCL tend to produce color ramps that look more consistent and produce colors that can be differentiated more easily than those interpolated in RGB space.",
@@ -3412,7 +3555,7 @@
     "default": {
       "type": "*",
       "required": false,
-      "doc": "A value to serve as a fallback function result when a value isn't otherwise available. It is used in the following circumstances:\n\n* In categorical functions, when the feature value does not match any of the stop domain values.\n\n* In property and zoom-and-property functions, when a feature does not contain a value for the specified property.\n\n* In identity functions, when the feature value is not valid for the style property (for example, if the function is being used for a `circle-color` property but the feature property value is not a string or not a valid color).\n\n* In interval or exponential property and zoom-and-property functions, when the feature value is not numeric.\n\nIf no default is provided, the style property's default is used in these circumstances."
+      "doc": "A value to serve as a fallback function result when a value isn't otherwise available. It is used in the following circumstances:\n\n* In categorical functions, when the feature value does not match any of the stop domain values.\n\n* In property and zoom-and-property functions, when a feature does not contain a value for the specified property.\n\n* In identity functions, when the feature value is not valid for the style property (for example, if the function is being used for a [`circle-color`](layers/#circle-color) property but the feature property value is not a string or not a valid color).\n\n* In interval or exponential property and zoom-and-property functions, when the feature value is not numeric.\n\nIf no default is provided, the style property's default is used in these circumstances."
     }
   },
   "function_stop": {
@@ -3474,7 +3617,7 @@
         }
       },
       "var": {
-        "doc": "References variable bound using `let`.\n\n - [Visualize population density](https://maplibre.org/maplibre-gl-js/docs/examples/visualize-population-density/)",
+        "doc": "References variable bound using [`let`](expressions/#let).\n\n - [Visualize population density](https://maplibre.org/maplibre-gl-js/docs/examples/visualize-population-density/)",
         "syntax": {
           "overloads": [
             {
@@ -3486,7 +3629,7 @@
             {
               "name": "var_name",
               "type": "string literal",
-              "doc": "The name of the variable bound using `let`."
+              "doc": "The name of the variable bound using [`let`](expressions/#let)."
             }
           ]
         },
@@ -3555,8 +3698,8 @@
         "sdk-support": {
           "basic functionality": {
             "js": "6.6.0",
-            "android": "https://github.com/maplibre/maplibre-native/issues/4401",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/4401"
+            "android": "13.7.1",
+            "ios": "6.31.0"
           }
         }
       },
@@ -3637,7 +3780,7 @@
         }
       },
       "in": {
-        "doc": "Determines whether an item exists in an array or a substring exists in a string.\n\n - [Measure distances](https://maplibre.org/maplibre-gl-js/docs/examples/measure-distances/)",
+        "doc": "Determines whether an item exists in an array or a substring exists in a string.\n\n - [Select features with boxZoomEnd callback](https://maplibre.org/maplibre-gl-js/docs/examples/select-features-with-boxzoomend-callback/)",
         "syntax": {
           "overloads": [
             {
@@ -3925,7 +4068,7 @@
         }
       },
       "interpolate": {
-        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). The `input` may be any numeric expression (e.g., `[\"get\", \"population\"]`). Stop inputs must be numeric literals in strictly ascending order. The output type must be `number`, `array<number>`, `color`, `array<color>`, or `projection`.\n\n - [Animate map camera around a point](https://maplibre.org/maplibre-gl-js/docs/examples/animate-camera-around-point/)\n\n - [Change building color based on zoom level](https://maplibre.org/maplibre-gl-js/docs/examples/change-building-color-based-on-zoom-level/)\n\n - [Create a heatmap layer](https://maplibre.org/maplibre-gl-js/docs/examples/heatmap-layer/)\n\n - [Visualize population density](https://maplibre.org/maplibre-gl-js/docs/examples/visualize-population-density/)",
+        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). The `input` may be any numeric expression (e.g., `[\"get\", \"population\"]`). Stop inputs must be numeric literals in strictly ascending order. The output type must be `number`, `array<number>`, `color`, `array<color>`, or `projection`.\n\n - [Animate map camera around a point](https://maplibre.org/maplibre-gl-js/docs/examples/animate-map-camera-around-a-point/)\n\n - [Change building color based on zoom level](https://maplibre.org/maplibre-gl-js/docs/examples/change-building-color-based-on-zoom-level/)\n\n - [Create a heatmap layer](https://maplibre.org/maplibre-gl-js/docs/examples/create-a-heatmap-layer/)\n\n - [Visualize population density](https://maplibre.org/maplibre-gl-js/docs/examples/visualize-population-density/)",
         "syntax": {
           "overloads": [
             {
@@ -3967,7 +4110,7 @@
         }
       },
       "interpolate-hcl": {
-        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). Works like `interpolate`, but the output type must be `color` or `array<color>`, and the interpolation is performed in the Hue-Chroma-Luminance color space.",
+        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). Works like [`interpolate`](expressions/#interpolate), but the output type must be `color` or `array<color>`, and the interpolation is performed in the Hue-Chroma-Luminance color space.",
         "syntax": {
           "overloads": [
             {
@@ -4000,13 +4143,13 @@
         "sdk-support": {
           "basic functionality": {
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
           }
         }
       },
       "interpolate-lab": {
-        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). Works like `interpolate`, but the output type must be `color` or `array<color>`, and the interpolation is performed in the CIELAB color space.",
+        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). Works like [`interpolate`](expressions/#interpolate), but the output type must be `color` or `array<color>`, and the interpolation is performed in the CIELAB color space.",
         "syntax": {
           "overloads": [
             {
@@ -4039,8 +4182,86 @@
         "sdk-support": {
           "basic functionality": {
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
+          }
+        }
+      },
+      "interpolate-oklch": {
+        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). Works like [`interpolate`](expressions/#interpolate), but the output type must be `color` or `array<color>`, and the interpolation is performed in the OKLCH color space as [CSS Color 4](https://www.w3.org/TR/css-color-4/#interpolation) does it: hue takes the shorter way around, a gray stop takes the other stop's hue, and lightness and chroma are premultiplied by alpha. A result outside sRGB is clipped like an `oklch()` color.",
+        "syntax": {
+          "overloads": [
+            {
+              "parameters": ["interpolation_type", "input", "stop_input_1", "stop_output_1", "...", "stop_input_n", "stop_output_n"],
+              "output-type": ["color", "array<color>"]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "interpolation_type",
+              "type": "interpolation",
+              "doc": "The interpolation type."
+            },
+            {
+              "name": "input",
+              "type": "number"
+            },
+            {
+              "name": "stop_input_i",
+              "type": "number literal"
+            },
+            {
+              "name": "stop_output_i",
+              "type": ["color", "array<color>"]
+            }
+          ]
+        },
+        "example": ["interpolate-oklch", ["linear"], ["zoom"], 15, "#f00", 15.05, "#00f"],
+        "group": "Ramps, scales, curves",
+        "sdk-support": {
+          "basic functionality": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4970",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
+          }
+        }
+      },
+      "interpolate-oklab": {
+        "doc": "Produces continuous, smooth results by interpolating between pairs of input and output values (\"stops\"). Works like [`interpolate`](expressions/#interpolate), but the output type must be `color` or `array<color>`, and the interpolation is performed in the OKLAB color space as [CSS Color 4](https://www.w3.org/TR/css-color-4/#interpolation) does it: lightness, a and b are premultiplied by alpha. A result outside sRGB is clipped like an `oklab()` color.",
+        "syntax": {
+          "overloads": [
+            {
+              "parameters": ["interpolation_type", "input", "stop_input_1", "stop_output_1", "...", "stop_input_n", "stop_output_n"],
+              "output-type": ["color", "array<color>"]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "interpolation_type",
+              "type": "interpolation",
+              "doc": "The interpolation type."
+            },
+            {
+              "name": "input",
+              "type": "number"
+            },
+            {
+              "name": "stop_input_i",
+              "type": "number literal"
+            },
+            {
+              "name": "stop_output_i",
+              "type": ["color", "array<color>"]
+            }
+          ]
+        },
+        "example": ["interpolate-oklab", ["linear"], ["zoom"], 15, "#f00", 15.05, "#00f"],
+        "group": "Ramps, scales, curves",
+        "sdk-support": {
+          "basic functionality": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/5000",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
         }
       },
@@ -4235,7 +4456,7 @@
         }
       },
       "collator": {
-        "doc": "Returns a `collator` for use in locale-dependent comparison operations. Use `resolved-locale` to test the results of locale fallback behavior.",
+        "doc": "Returns a `collator` for use in locale-dependent comparison operations. Use [`resolved-locale`](expressions/#resolved-locale) to test the results of locale fallback behavior.",
         "syntax": {
           "overloads": [
             {
@@ -4279,7 +4500,7 @@
         }
       },
       "format": {
-        "doc": "Returns a `formatted` string for displaying mixed-format text in the `text-field` property. The input may contain a string literal or expression, including an [`'image'`](#image) expression. Strings may be followed by a style override object.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-case-of-labels/)\n\n - [Display and style rich text labels](https://maplibre.org/maplibre-gl-js/docs/examples/display-and-style-rich-text-labels/)",
+        "doc": "Returns a `formatted` string for displaying mixed-format text in the [`text-field`](layers/#text-field) property. The input may contain a string literal or expression, including an [`'image'`](#image) expression. Strings may be followed by a style override object.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-the-case-of-labels/)\n\n - [Display and style rich text labels](https://maplibre.org/maplibre-gl-js/docs/examples/display-and-style-rich-text-labels/)",
         "syntax": {
           "overloads": [
             {
@@ -4307,7 +4528,7 @@
                 },
                 "font-scale": {
                   "type": "number",
-                  "doc":"Applies a scaling factor on `text-size` as specified by the root layout property.",
+                  "doc":"Applies a scaling factor on [`text-size`](layers/#text-size) as specified by the root layout property.",
                   "example": 1.2
                 },
                 "vertical-align": {
@@ -4367,7 +4588,7 @@
         }
       },
       "image": {
-        "doc": "Returns an `image` type for use in `icon-image`, `*-pattern` entries and as a section in the `format` expression. If set, the `image` argument will check that the requested image exists in the style and will return either the resolved image name or `null`, depending on whether or not the image is currently in the style. This validation process is synchronous and requires the image to have been added to the style before requesting it in the `image` argument.\n\n - [Use a fallback image](https://maplibre.org/maplibre-gl-js/docs/examples/use-a-fallback-image/)",
+        "doc": "Returns an `image` type for use in [`icon-image`](layers/#icon-image), `*-pattern` entries and as a section in the [`format`](expressions/#format) expression. If set, the `image` argument will check that the requested image exists in the style and will return either the resolved image name or `null`, depending on whether or not the image is currently in the style. This validation process is synchronous and requires the image to have been added to the style before requesting it in the `image` argument.\n\n - [Use a fallback image](https://maplibre.org/maplibre-gl-js/docs/examples/use-a-fallback-image/)",
         "syntax": {
           "overloads": [
             {
@@ -4393,7 +4614,7 @@
         }
       },
       "global-state": {
-        "doc": "Retrieves a property value from global state that can be set with platform-specific APIs. Defaults can be provided using the [`state`](https://maplibre.org/maplibre-style-spec/root/#state) root property. Returns `null` if no value nor default value is set for the retrieved property.",
+        "doc": "Retrieves a property value from global state that can be set with platform-specific APIs. Defaults can be provided using the [`state`](root/#state) root property. Returns `null` if no value nor default value is set for the retrieved property.",
         "group": "Lookup",
         "syntax": {
           "overloads": [
@@ -4414,8 +4635,8 @@
         "sdk-support": {
           "basic functionality": {
             "js": "5.6.0",
-            "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+            "android": "13.7.1",
+            "ios": "7.0.0"
           }
         }
       },
@@ -4685,7 +4906,7 @@
         }
       },
       "get": {
-        "doc": "Retrieves a property value from the current feature's properties, or from another object if a second argument is provided. Returns null if the requested property is missing.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-case-of-labels/)\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)\n\n - [Extrude polygons for 3D indoor mapping](https://maplibre.org/maplibre-gl-js/docs/examples/extrude-polygons-for-3d-indoor-mapping/)",
+        "doc": "Retrieves a property value from the current feature's properties, or from another object if a second argument is provided. Returns null if the requested property is missing.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-the-case-of-labels/)\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)\n\n - [Extrude polygons for 3D indoor mapping](https://maplibre.org/maplibre-gl-js/docs/examples/extrude-polygons-for-3d-indoor-mapping/)",
         "syntax": {
           "overloads": [
             {
@@ -4880,8 +5101,63 @@
           }
         }
       },
+      "pitch": {
+        "doc": "Returns the current pitch of the map in degrees. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.",
+        "syntax": {
+          "overloads": [
+            {
+              "parameters": [],
+              "output-type": "number"
+            }
+          ]
+        },
+        "example": [
+          ">",
+          [
+            "pitch"
+          ],
+          45
+        ],
+        "group": "Camera",
+        "sdk-support": {
+          "basic functionality": {
+            "js": "6.21.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4077",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
+          }
+        }
+      },
+      "bearing": {
+        "doc": "Returns the current bearing of the map in degrees. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.",
+        "syntax": {
+          "overloads": [
+            {
+              "parameters": [],
+              "output-type": "number"
+            }
+          ]
+        },
+        "example": [
+          "<",
+          [
+            "abs",
+            [
+              "bearing"
+            ]
+          ],
+          90
+        ],
+        "group": "Camera",
+        "sdk-support": {
+          "basic functionality": {
+            "js": "6.21.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4077",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
+          }
+        }
+      },
       "heatmap-density": {
-        "doc": "Gets the kernel density estimation of a pixel in a heatmap layer, which is a relative measure of how many data points are crowded around a particular pixel. Can only be used in the `heatmap-color` property.",
+        "doc": "Gets the kernel density estimation of a pixel in a heatmap layer, which is a relative measure of how many data points are crowded around a particular pixel. Can only be used in the [`heatmap-color`](layers/#heatmap-color) property.",
         "syntax": {
           "overloads": [
             {
@@ -4901,7 +5177,7 @@
         }
       },
       "elevation": {
-        "doc": "Gets the elevation of a pixel (in meters above the vertical datum reference of the `raster-dem` tiles) from a `raster-dem` source. Can only be used in the `color-relief-color` property of a `color-relief` layer.",
+        "doc": "Gets the elevation in meters at the current point. For a `raster-dem` source this is the elevation of a pixel above the vertical datum reference of the tiles; for a fill extrusion it is the height above the ground.",
         "syntax": {
           "overloads": [
             {
@@ -4917,11 +5193,16 @@
             "js": "5.6.0",
             "android": "13.0.0",
             "ios": "6.24.0"
+          },
+          "[`fill-extrusion-color`](layers/#fill-extrusion-color)": {
+            "js": "https://github.com/maplibre/maplibre-gl-js/issues/8799",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4787",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4787"
           }
         }
       },
       "line-progress": {
-        "doc": "Gets the progress along a gradient line. Can only be used in the `line-gradient` property.",
+        "doc": "Gets the progress along a gradient line. Can only be used in the [`line-gradient`](layers/#line-gradient) property.",
         "syntax": {
           "overloads": [
             {
@@ -5593,7 +5874,7 @@
         }
       },
       "==": {
-        "doc": "Returns `true` if the input values are equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional `collator` argument to control locale-dependent string comparisons.\n\n - [Add multiple geometries from one GeoJSON source](https://maplibre.org/maplibre-gl-js/docs/examples/multiple-geometries/)\n\n - [Create a time slider](https://maplibre.org/maplibre-gl-js/docs/examples/timeline-animation/)\n\n - [Display buildings in 3D](https://maplibre.org/maplibre-gl-js/docs/examples/display-buildings-in-3d/)\n\n - [Filter symbols by toggling a list](https://maplibre.org/maplibre-gl-js/docs/examples/filter-symbols-by-toggling-a-list/)",
+        "doc": "Returns `true` if the input values are equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional [`collator`](expressions/#collator) argument to control locale-dependent string comparisons.\n\n - [Add multiple geometries from one GeoJSON source](https://maplibre.org/maplibre-gl-js/docs/examples/add-multiple-geometries-from-one-geojson-source/)\n\n - [Create a time slider](https://maplibre.org/maplibre-gl-js/docs/examples/create-a-time-slider/)\n\n - [Display buildings in 3D](https://maplibre.org/maplibre-gl-js/docs/examples/display-buildings-in-3d/)\n\n - [Filter symbols by toggling a list](https://maplibre.org/maplibre-gl-js/docs/examples/filter-symbols-by-toggling-a-list/)",
         "syntax": {
           "overloads": [
             {
@@ -5633,7 +5914,7 @@
         }
       },
       "!=": {
-        "doc": "Returns `true` if the input values are not equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional `collator` argument to control locale-dependent string comparisons.\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)",
+        "doc": "Returns `true` if the input values are not equal, `false` otherwise. The comparison is strictly typed: values of different runtime types are always considered unequal. Cases where the types are known to be different at parse time are considered invalid and will produce a parse error. Accepts an optional [`collator`](expressions/#collator) argument to control locale-dependent string comparisons.\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)",
         "syntax": {
           "overloads": [
             {
@@ -5673,7 +5954,7 @@
         }
       },
       ">": {
-        "doc": "Returns `true` if the first input is strictly greater than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional `collator` argument to control locale-dependent string comparisons.",
+        "doc": "Returns `true` if the first input is strictly greater than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](expressions/#collator) argument to control locale-dependent string comparisons.",
         "syntax": {
           "overloads": [
             {
@@ -5717,7 +5998,7 @@
         }
       },
       "<": {
-        "doc": "Returns `true` if the first input is strictly less than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional `collator` argument to control locale-dependent string comparisons.\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)",
+        "doc": "Returns `true` if the first input is strictly less than the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](expressions/#collator) argument to control locale-dependent string comparisons.\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)",
         "syntax": {
           "overloads": [
             {
@@ -5761,7 +6042,7 @@
         }
       },
       ">=": {
-        "doc": "Returns `true` if the first input is greater than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional `collator` argument to control locale-dependent string comparisons.\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)",
+        "doc": "Returns `true` if the first input is greater than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](expressions/#collator) argument to control locale-dependent string comparisons.\n\n - [Display HTML clusters with custom properties](https://maplibre.org/maplibre-gl-js/docs/examples/display-html-clusters-with-custom-properties/)",
         "syntax": {
           "overloads": [
             {
@@ -5805,7 +6086,7 @@
         }
       },
       "<=": {
-        "doc": "Returns `true` if the first input is less than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional `collator` argument to control locale-dependent string comparisons.",
+        "doc": "Returns `true` if the first input is less than or equal to the second, `false` otherwise. The arguments are required to be either both strings or both numbers; if during evaluation they are not, expression evaluation produces an error. Cases where this constraint is known not to hold at parse time are considered in valid and will produce a parse error. Accepts an optional [`collator`](expressions/#collator) argument to control locale-dependent string comparisons.",
         "syntax": {
           "overloads": [
             {
@@ -5979,7 +6260,7 @@
         }
       },
       "upcase": {
-        "doc": "Returns the input string converted to uppercase. Follows the Unicode Default Case Conversion algorithm and the locale-insensitive case mappings in the Unicode Character Database.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-case-of-labels/)",
+        "doc": "Returns the input string converted to uppercase. Follows the Unicode Default Case Conversion algorithm and the locale-insensitive case mappings in the Unicode Character Database.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-the-case-of-labels/)",
         "syntax": {
           "overloads": [
             {
@@ -6005,7 +6286,7 @@
         }
       },
       "downcase": {
-        "doc": "Returns the input string converted to lowercase. Follows the Unicode Default Case Conversion algorithm and the locale-insensitive case mappings in the Unicode Character Database.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-case-of-labels/)",
+        "doc": "Returns the input string converted to lowercase. Follows the Unicode Default Case Conversion algorithm and the locale-insensitive case mappings in the Unicode Character Database.\n\n - [Change the case of labels](https://maplibre.org/maplibre-gl-js/docs/examples/change-the-case-of-labels/)",
         "syntax": {
           "overloads": [
             {
@@ -6031,7 +6312,7 @@
         }
       },
       "concat": {
-        "doc": "Returns a `string` consisting of the concatenation of the inputs. Each input is converted to a string as if by `to-string`.\n\n - [Add a generated icon to the map](https://maplibre.org/maplibre-gl-js/docs/examples/add-a-generated-icon-to-the-map/)\n\n - [Create a time slider](https://maplibre.org/maplibre-gl-js/docs/examples/create-a-time-slider/)\n\n - [Use a fallback image](https://maplibre.org/maplibre-gl-js/docs/examples/fallback-image/)\n\n - [Variable label placement](https://maplibre.org/maplibre-gl-js/docs/examples/variable-label-placement/)",
+        "doc": "Returns a `string` consisting of the concatenation of the inputs. Each input is converted to a string as if by [`to-string`](expressions/#to-string).\n\n - [Add a generated icon to the map](https://maplibre.org/maplibre-gl-js/docs/examples/add-a-generated-icon-to-the-map/)\n\n - [Create a time slider](https://maplibre.org/maplibre-gl-js/docs/examples/create-a-time-slider/)\n\n - [Use a fallback image](https://maplibre.org/maplibre-gl-js/docs/examples/use-a-fallback-image/)\n\n - [Variable label placement](https://maplibre.org/maplibre-gl-js/docs/examples/variable-label-placement/)",
         "syntax": {
           "overloads": [
             {
@@ -6057,7 +6338,7 @@
         }
       },
       "resolved-locale": {
-        "doc": "Returns the IETF language tag of the locale being used by the provided `collator`. This can be used to determine the default system locale, or to determine if a requested locale was successfully loaded.",
+        "doc": "Returns the IETF language tag of the locale being used by the provided [`collator`](expressions/#collator). This can be used to determine the default system locale, or to determine if a requested locale was successfully loaded.",
         "syntax": {
           "overloads": [
             {
@@ -6175,10 +6456,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       }
     },
@@ -6211,10 +6492,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       }
     },
@@ -6236,10 +6517,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       }
     },
@@ -6263,10 +6544,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       }
     },
@@ -6313,10 +6594,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         }
       }
     },
@@ -6338,10 +6619,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         }
       }
     },
@@ -6363,10 +6644,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         }
       }
     },
@@ -6390,10 +6671,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         }
       }
     },
@@ -6417,10 +6698,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         }
       }
     },
@@ -6444,10 +6725,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         }
       }
     },
@@ -6471,10 +6752,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.1.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         }
       }
     }
@@ -6544,10 +6825,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6563,7 +6844,7 @@
       "default": 1,
       "minimum": 0,
       "maximum": 1,
-      "doc": "The opacity of the entire fill layer. In contrast to the `fill-color`, this value will also affect the 1px stroke around the fill, if the stroke is used.",
+      "doc": "The opacity of the entire fill layer. In contrast to the [`fill-color`](layers/#fill-color), this value will also affect the 1px stroke around the fill, if the stroke is used.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -6576,10 +6857,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6597,7 +6878,7 @@
       "default": 1,
       "minimum": 0,
       "maximum": 1,
-      "doc": "Opacity applied to the layer as a whole. Unlike `fill-opacity` and alpha values in `fill-color`, which are applied per feature and accumulate where fills overlap, `fill-layer-opacity` is applied once so overlapping fills appear as a single surface at the given opacity. When both `fill-opacity` and `fill-layer-opacity` are set, the per-feature, overlap accumulation is preserved, then `fill-layer-opacity` composites the result. This property affects only the layer it is set on and cannot be used to composite multiple layers together or control how this layer blends with layers above or below it.\n\n![fill-opacity vs. fill-layer-opacity](assets/fill-layer-opacity.svg)",
+      "doc": "Opacity applied to the layer as a whole. Unlike [`fill-opacity`](layers/#fill-opacity) and alpha values in [`fill-color`](layers/#fill-color), which are applied per feature and accumulate where fills overlap, `fill-layer-opacity` is applied once so overlapping fills appear as a single surface at the given opacity. When both `fill-opacity` and `fill-layer-opacity` are set, the per-feature, overlap accumulation is preserved, then `fill-layer-opacity` composites the result. This property affects only the layer it is set on and cannot be used to composite multiple layers together or control how this layer blends with layers above or below it.\n\n![fill-opacity vs. fill-layer-opacity](assets/fill-layer-opacity.svg)",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -6605,10 +6886,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4298",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4298"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.0.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4298",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4298"
         }
       },
       "expression": {
@@ -6619,6 +6900,73 @@
         ]
       },
       "property-type": "data-constant"
+    },
+    "fill-layer-blend": {
+      "type": "enum",
+      "values": {
+        "normal": {
+          "doc": "[Normal](https://www.w3.org/TR/compositing-1/#blendingnormal) blending. The layer is drawn on top of existing content using standard alpha compositing."
+        },
+        "multiply": {
+          "doc": "[Multiply](https://www.w3.org/TR/compositing-1/#blendingmultiply) blending. The layer color is multiplied with the colors underneath, producing darker results. Useful for textures, hillshades, and combining raster and vector content."
+        },
+        "color": {
+          "doc": "[Color](https://www.w3.org/TR/compositing-1/#blendingcolor) blending. Creates a color with the hue and saturation of the layer and the luminosity of the content underneath, preserving its gray levels. Useful for tinting monochrome content such as a hillshade."
+        },
+        "luminosity": {
+          "doc": "[Luminosity](https://www.w3.org/TR/compositing-1/#blendingluminosity) blending. Creates a color with the luminosity of the layer and the hue and saturation of the content underneath. The inverse of `color`."
+        },
+        "plus-lighter": {
+          "doc": "[Plus-lighter](https://www.w3.org/TR/compositing-1/#porterduffcompositingoperators_plus) blending. Additive blending. The layer color is added to the colors underneath, producing brighter results. Useful for glow and heat accumulation effects."
+        },
+        "screen": {
+          "doc": "[Screen](https://www.w3.org/TR/compositing-1/#blendingscreen) blending. The inverse of the colors is multiplied, producing lighter results. Useful for glow, heatmap, and light-based effects."
+        },
+        "overlay": {
+          "doc": "[Overlay](https://www.w3.org/TR/compositing-1/#blendingoverlay) blending. Multiplies or screens colors depending on the colors underneath, preserving highlights and shadows while adding contrast."
+        },
+        "difference": {
+          "doc": "[Difference](https://www.w3.org/TR/compositing-1/#blendingdifference) blending. Subtracts the darker of the layer color and the color underneath from the lighter one. Identical colors give black. Useful for spotting changes between two images of the same place."
+        },
+        "exclusion": {
+          "doc": "[Exclusion](https://www.w3.org/TR/compositing-1/#blendingexclusion) blending. Similar to `difference`, with lower contrast in the mid-tones."
+        },
+        "soft-light": {
+          "doc": "[Soft-light](https://www.w3.org/TR/compositing-1/#blendingsoftlight) blending. Darkens or lightens the colors underneath depending on the layer color, like a diffused spotlight. A gentler `hard-light`. Useful for shading imagery with a hillshade."
+        },
+        "hard-light": {
+          "doc": "[Hard-light](https://www.w3.org/TR/compositing-1/#blendinghardlight) blending. Multiplies or screens colors depending on the layer color, like a harsh spotlight. The same as `overlay` with the layer and the content underneath swapped."
+        },
+        "darken": {
+          "doc": "[Darken](https://www.w3.org/TR/compositing-1/#blendingdarken) blending. Keeps the darker of the layer color and the color underneath, per channel. Useful for combining two images so that bright areas such as clouds drop out."
+        },
+        "lighten": {
+          "doc": "[Lighten](https://www.w3.org/TR/compositing-1/#blendinglighten) blending. Keeps the lighter of the layer color and the color underneath, per channel. Useful for combining two images so that dark areas such as shadows drop out."
+        },
+        "color-dodge": {
+          "doc": "[Color-dodge](https://www.w3.org/TR/compositing-1/#blendingcolordodge) blending. Brightens the colors underneath to reflect the layer color. Black in the layer leaves them unchanged."
+        },
+        "color-burn": {
+          "doc": "[Color-burn](https://www.w3.org/TR/compositing-1/#blendingcolorburn) blending. Darkens the colors underneath to reflect the layer color. White in the layer leaves them unchanged."
+        },
+        "hue": {
+          "doc": "[Hue](https://www.w3.org/TR/compositing-1/#blendinghue) blending. Creates a color with the hue of the layer and the saturation and luminosity of the content underneath. Gray content underneath stays gray."
+        },
+        "saturation": {
+          "doc": "[Saturation](https://www.w3.org/TR/compositing-1/#blendingsaturation) blending. Creates a color with the saturation of the layer and the hue and luminosity of the content underneath. A gray layer turns the content underneath gray."
+        }
+      },
+      "default": "normal",
+      "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike per-feature opacity properties such as `fill-opacity`, this property affects the final composited layer output and determines how it interacts with the existing map contents.\n\n![fill-layer-blend examples](assets/fill-layer-blend.svg)",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "6.20.0",
+          "android": "https://github.com/maplibre/maplibre-native/issues/2963",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
+        }
+      },
+      "property-type": "constant",
+      "transition": false
     },
     "fill-color": {
       "type": "color",
@@ -6637,14 +6985,14 @@
           "ios": "3.5.0"
         },
         "SDF fill pattern colorization": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/8342",
-          "android": "https://github.com/maplibre/maplibre-native/issues/4526",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/4526"
+          "js": "6.8.0",
+          "android": "13.7.1",
+          "ios": "7.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6659,7 +7007,7 @@
     },
     "fill-outline-color": {
       "type": "color",
-      "doc": "The outline color of the fill. Matches the value of `fill-color` if unspecified.",
+      "doc": "The outline color of the fill. Matches the value of [`fill-color`](layers/#fill-color) if unspecified.",
       "transition": true,
       "requires": [
         {
@@ -6680,10 +7028,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6713,10 +7061,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6737,7 +7085,7 @@
           "doc": "The fill is translated relative to the viewport."
         }
       },
-      "doc": "Controls the frame of reference for `fill-translate`.",
+      "doc": "Controls the frame of reference for [`fill-translate`](layers/#fill-translate).",
       "default": "map",
       "requires": [
         "fill-translate"
@@ -6748,10 +7096,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6777,10 +7125,10 @@
           "android": "6.5.0",
           "ios": "4.4.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6791,26 +7139,18 @@
         ]
       },
       "property-type": "cross-faded-data-driven"
-    }
-  },
-  "paint_fill-extrusion": {
-    "fill-extrusion-opacity": {
+    },
+    "fill-rounded-corner-distance": {
       "type": "number",
-      "default": 1,
+      "default": 0,
       "minimum": 0,
-      "maximum": 1,
-      "doc": "The opacity of the entire fill extrusion layer. This is rendered on a per-layer, not per-feature, basis, and data-driven styling is not available.",
-      "transition": true,
+      "units": "meters",
+      "doc": "The distance from each fill corner, measured along the adjacent edges, that is replaced by a rounded corner. A value of `0` disables rounded corners.",
       "sdk-support": {
         "basic functionality": {
-          "js": "0.27.0",
-          "android": "5.1.0",
-          "ios": "3.6.0"
-        },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
-          "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "js": "6.21.0",
+          "android": "13.8.0",
+          "ios": "7.1.0"
         }
       },
       "expression": {
@@ -6820,11 +7160,47 @@
         ]
       },
       "property-type": "data-constant"
+    }
+  },
+  "paint_fill-extrusion": {
+    "fill-extrusion-opacity": {
+      "type": "number",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 1,
+      "doc": "The opacity of each extrusion. Where several extrusions overlap on screen, only the surface closest to the camera is drawn, so they don't show through each other.\n\n![fill-extrusion-opacity](assets/fill-extrusion-opacity.svg)",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "0.27.0",
+          "android": "5.1.0",
+          "ios": "3.6.0"
+        },
+        "[`global-state`](expressions/#global-state) expression": {
+          "js": "5.6.0",
+          "android": "13.7.1",
+          "ios": "7.0.0"
+        },
+        "data-driven styling": {
+          "js": "6.20.0",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5047",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5047"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom",
+          "feature",
+          "feature-state"
+        ]
+      },
+      "property-type": "data-driven"
     },
     "fill-extrusion-color": {
       "type": "color",
       "default": "#000000",
-      "doc": "The base color of the extruded fill. The extrusion's surfaces will be shaded differently based on this color in combination with the root `light` settings. If this color is specified as `rgba` with an alpha component, the alpha component will be ignored; use `fill-extrusion-opacity` to set layer opacity.",
+      "doc": "The base color of the extruded fill. The extrusion's surfaces will be shaded differently based on this color in combination with the root `light` settings. If this color is specified as `rgba` with an alpha component, the alpha component will be ignored; use [`fill-extrusion-opacity`](layers/#fill-extrusion-opacity) to set the opacity.",
       "transition": true,
       "requires": [
         {
@@ -6842,10 +7218,75 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
+        },
+        "[`elevation`](expressions/#elevation) expression": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/8799",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4787",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4787"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom",
+          "feature",
+          "feature-state",
+          "elevation"
+        ]
+      },
+      "property-type": "data-driven"
+    },
+    "fill-extrusion-roof-color": {
+      "type": "color",
+      "doc": "The color of roof surfaces. Matches [`fill-extrusion-color`](layers/#fill-extrusion-color) if unspecified. Wall surfaces keep using `fill-extrusion-color`.",
+      "transition": true,
+      "requires": [
+        {
+          "!": "fill-extrusion-pattern"
+        }
+      ],
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom",
+          "feature",
+          "feature-state"
+        ]
+      },
+      "property-type": "data-driven"
+    },
+    "fill-extrusion-roof-height": {
+      "type": "number",
+      "minimum": 0,
+      "units": "meters",
+      "doc": "Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of `0` means a zero-height roof.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
         }
       },
       "expression": {
@@ -6875,10 +7316,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6899,7 +7340,7 @@
           "doc": "The fill extrusion is translated relative to the viewport."
         }
       },
-      "doc": "Controls the frame of reference for `fill-extrusion-translate`.",
+      "doc": "Controls the frame of reference for [`fill-extrusion-translate`](layers/#fill-extrusion-translate).",
       "default": "map",
       "requires": [
         "fill-extrusion-translate"
@@ -6910,10 +7351,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6927,7 +7368,7 @@
     "fill-extrusion-pattern": {
       "type": "resolvedImage",
       "transition": true,
-      "doc": "Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.",
+      "doc": "Name of image in sprite to use for drawing images on extruded fills. Projected from above onto roof surfaces. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.27.0",
@@ -6939,10 +7380,10 @@
           "android": "6.5.0",
           "ios": "4.4.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -6958,7 +7399,7 @@
       "type": "number",
       "default": 0,
       "units": "meters",
-      "doc": "The height with which to extrude this layer. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
+      "doc": "The height with which to extrude this layer. When [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is not `flat`, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -6971,10 +7412,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         },
         "negative values": {
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/8051",
@@ -6996,7 +7437,7 @@
       "type": "number",
       "default": 0,
       "units": "meters",
-      "doc": "The height with which to extrude the base of this layer. Must be less than or equal to `fill-extrusion-height`. Negative values extrude below ground level, e.g. underground floors.",
+      "doc": "The height with which to extrude the base of this layer. Must be less than or equal to [`fill-extrusion-height`](layers/#fill-extrusion-height). Negative values extrude below ground level, e.g. underground floors.",
       "transition": true,
       "requires": [
         "fill-extrusion-height"
@@ -7012,10 +7453,10 @@
           "android": "5.1.0",
           "ios": "3.6.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         },
         "negative values": {
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/8051",
@@ -7036,7 +7477,7 @@
     "fill-extrusion-vertical-gradient": {
       "type": "boolean",
       "default": true,
-      "doc": "Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, sides will be shaded slightly darker farther down.",
+      "doc": "Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, wall sides will be shaded slightly darker farther down; roof surfaces are not affected.",
       "transition": false,
       "sdk-support": {
         "basic functionality": {
@@ -7044,14 +7485,102 @@
           "ios": "4.7.0",
           "android": "7.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
         "interpolated": false,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-wall-intensity": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "doc": "Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-wall-radius": {
+      "type": "number",
+      "default": 3,
+      "minimum": 0,
+      "units": "meters",
+      "doc": "Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-ground-intensity": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "doc": "Intensity of the ambient occlusion darkening applied to the ground around the base of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
+    "fill-extrusion-ambient-occlusion-ground-radius": {
+      "type": "number",
+      "default": 3,
+      "minimum": 0,
+      "units": "meters",
+      "doc": "Radius of the ambient occlusion effect applied to the ground around the base of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-ground-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "transition": true,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4856",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
+        }
+      },
+      "expression": {
+        "interpolated": true,
         "parameters": [
           "zoom"
         ]
@@ -7078,10 +7607,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7099,7 +7628,7 @@
       "default": 1,
       "minimum": 0,
       "maximum": 1,
-      "doc": "Opacity applied to the layer as a whole. Unlike `line-opacity` and alpha values in `line-color`, which are applied per feature and accumulate where lines overlap, `line-layer-opacity` is applied once so overlapping lines appear as a single surface at the given opacity. When both `line-opacity` and `line-layer-opacity` are set, the per-feature, overlap accumulation is preserved, then layer-opacity composites the result. This property affects only the layer it is set on and cannot be used to composite multiple layers together or control how this layer blends with layers above or below it.\n\n![line-opacity vs. line-layer-opacity](assets/line-layer-opacity.svg)",
+      "doc": "Opacity applied to the layer as a whole. Unlike [`line-opacity`](layers/#line-opacity) and alpha values in [`line-color`](layers/#line-color), which are applied per feature and accumulate where lines overlap, `line-layer-opacity` is applied once so overlapping lines appear as a single surface at the given opacity. When both `line-opacity` and `line-layer-opacity` are set, the per-feature, overlap accumulation is preserved, then layer-opacity composites the result. This property affects only the layer it is set on and cannot be used to composite multiple layers together or control how this layer blends with layers above or below it.\n\n![line-opacity vs. line-layer-opacity](assets/line-layer-opacity.svg)",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -7107,10 +7636,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4298",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4298"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "6.0.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4298",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4298"
         }
       },
       "expression": {
@@ -7121,6 +7650,73 @@
         ]
       },
       "property-type": "data-constant"
+    },
+    "line-layer-blend": {
+      "type": "enum",
+      "values": {
+        "normal": {
+          "doc": "[Normal](https://www.w3.org/TR/compositing-1/#blendingnormal) blending. The layer is drawn on top of existing content using standard alpha compositing."
+        },
+        "multiply": {
+          "doc": "[Multiply](https://www.w3.org/TR/compositing-1/#blendingmultiply) blending. The layer color is multiplied with the colors underneath, producing darker results. Useful for textures, hillshades, and combining raster and vector content."
+        },
+        "color": {
+          "doc": "[Color](https://www.w3.org/TR/compositing-1/#blendingcolor) blending. Creates a color with the hue and saturation of the layer and the luminosity of the content underneath, preserving its gray levels. Useful for tinting monochrome content such as a hillshade."
+        },
+        "luminosity": {
+          "doc": "[Luminosity](https://www.w3.org/TR/compositing-1/#blendingluminosity) blending. Creates a color with the luminosity of the layer and the hue and saturation of the content underneath. The inverse of `color`."
+        },
+        "plus-lighter": {
+          "doc": "[Plus-lighter](https://www.w3.org/TR/compositing-1/#porterduffcompositingoperators_plus) blending. Additive blending. The layer color is added to the colors underneath, producing brighter results. Useful for glow and heat accumulation effects."
+        },
+        "screen": {
+          "doc": "[Screen](https://www.w3.org/TR/compositing-1/#blendingscreen) blending. The inverse of the colors is multiplied, producing lighter results. Useful for glow, heatmap, and light-based effects."
+        },
+        "overlay": {
+          "doc": "[Overlay](https://www.w3.org/TR/compositing-1/#blendingoverlay) blending. Multiplies or screens colors depending on the colors underneath, preserving highlights and shadows while adding contrast."
+        },
+        "difference": {
+          "doc": "[Difference](https://www.w3.org/TR/compositing-1/#blendingdifference) blending. Subtracts the darker of the layer color and the color underneath from the lighter one. Identical colors give black. Useful for spotting changes between two images of the same place."
+        },
+        "exclusion": {
+          "doc": "[Exclusion](https://www.w3.org/TR/compositing-1/#blendingexclusion) blending. Similar to `difference`, with lower contrast in the mid-tones."
+        },
+        "soft-light": {
+          "doc": "[Soft-light](https://www.w3.org/TR/compositing-1/#blendingsoftlight) blending. Darkens or lightens the colors underneath depending on the layer color, like a diffused spotlight. A gentler `hard-light`. Useful for shading imagery with a hillshade."
+        },
+        "hard-light": {
+          "doc": "[Hard-light](https://www.w3.org/TR/compositing-1/#blendinghardlight) blending. Multiplies or screens colors depending on the layer color, like a harsh spotlight. The same as `overlay` with the layer and the content underneath swapped."
+        },
+        "darken": {
+          "doc": "[Darken](https://www.w3.org/TR/compositing-1/#blendingdarken) blending. Keeps the darker of the layer color and the color underneath, per channel. Useful for combining two images so that bright areas such as clouds drop out."
+        },
+        "lighten": {
+          "doc": "[Lighten](https://www.w3.org/TR/compositing-1/#blendinglighten) blending. Keeps the lighter of the layer color and the color underneath, per channel. Useful for combining two images so that dark areas such as shadows drop out."
+        },
+        "color-dodge": {
+          "doc": "[Color-dodge](https://www.w3.org/TR/compositing-1/#blendingcolordodge) blending. Brightens the colors underneath to reflect the layer color. Black in the layer leaves them unchanged."
+        },
+        "color-burn": {
+          "doc": "[Color-burn](https://www.w3.org/TR/compositing-1/#blendingcolorburn) blending. Darkens the colors underneath to reflect the layer color. White in the layer leaves them unchanged."
+        },
+        "hue": {
+          "doc": "[Hue](https://www.w3.org/TR/compositing-1/#blendinghue) blending. Creates a color with the hue of the layer and the saturation and luminosity of the content underneath. Gray content underneath stays gray."
+        },
+        "saturation": {
+          "doc": "[Saturation](https://www.w3.org/TR/compositing-1/#blendingsaturation) blending. Creates a color with the saturation of the layer and the hue and luminosity of the content underneath. A gray layer turns the content underneath gray."
+        }
+      },
+      "default": "normal",
+      "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike per-feature opacity properties such as [`line-opacity`](#line-opacity), this property affects the final composited layer output and determines how it interacts with the existing map contents.\n\n![line-layer-blend examples](assets/line-layer-blend.svg)",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "6.20.0",
+          "android": "https://github.com/maplibre/maplibre-native/issues/2963",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
+        }
+      },
+      "property-type": "constant",
+      "transition": false
     },
     "line-color": {
       "type": "color",
@@ -7143,10 +7739,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7176,10 +7772,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7200,7 +7796,7 @@
           "doc": "The line is translated relative to the viewport."
         }
       },
-      "doc": "Controls the frame of reference for `line-translate`.",
+      "doc": "Controls the frame of reference for [`line-translate`](layers/#line-translate).",
       "default": "map",
       "requires": [
         "line-translate"
@@ -7211,10 +7807,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7243,10 +7839,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7277,10 +7873,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7310,10 +7906,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7344,10 +7940,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7383,10 +7979,10 @@
           "ios": "https://github.com/maplibre/maplibre-native/issues/744",
           "android": "https://github.com/maplibre/maplibre-native/issues/744"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7413,10 +8009,10 @@
           "android": "6.5.0",
           "ios": "4.4.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7453,10 +8049,10 @@
           "ios": "4.4.0"
         },
         "data-driven styling": {},
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7487,10 +8083,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7519,10 +8115,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7551,10 +8147,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7585,10 +8181,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7618,10 +8214,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7642,7 +8238,7 @@
           "doc": "The circle is translated relative to the viewport."
         }
       },
-      "doc": "Controls the frame of reference for `circle-translate`.",
+      "doc": "Controls the frame of reference for [`circle-translate`](layers/#circle-translate).",
       "default": "map",
       "requires": [
         "circle-translate"
@@ -7653,10 +8249,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7685,10 +8281,10 @@
           "android": "4.2.0",
           "ios": "3.4.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7717,10 +8313,10 @@
           "android": "5.2.0",
           "ios": "3.7.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7737,7 +8333,7 @@
       "minimum": 0,
       "transition": true,
       "units": "pixels",
-      "doc": "The width of the circle's stroke. Strokes are placed outside of the `circle-radius`.",
+      "doc": "The width of the circle's stroke. Strokes are placed outside of the [`circle-radius`](layers/#circle-radius).",
       "sdk-support": {
         "basic functionality": {
           "js": "0.29.0",
@@ -7749,10 +8345,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7781,10 +8377,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7815,10 +8411,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7851,10 +8447,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7884,10 +8480,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7905,17 +8501,17 @@
       "default": 1,
       "minimum": 0,
       "transition": true,
-      "doc": "Similar to `heatmap-weight` but controls the intensity of the heatmap globally. Primarily used for adjusting the heatmap based on zoom level.",
+      "doc": "Similar to [`heatmap-weight`](layers/#heatmap-weight) but controls the intensity of the heatmap globally. Primarily used for adjusting the heatmap based on zoom level.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7958,10 +8554,10 @@
           "ios": "4.0.0"
         },
         "data-driven styling": {},
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -7985,10 +8581,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8022,10 +8618,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8057,10 +8653,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8092,10 +8688,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8129,10 +8725,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8166,10 +8762,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8202,10 +8798,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8226,7 +8822,7 @@
           "doc": "Icons are translated relative to the viewport."
         }
       },
-      "doc": "Controls the frame of reference for `icon-translate`.",
+      "doc": "Controls the frame of reference for [`icon-translate`](layers/#icon-translate).",
       "default": "map",
       "requires": [
         "icon-image",
@@ -8238,10 +8834,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8273,10 +8869,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8309,10 +8905,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8344,10 +8940,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8381,10 +8977,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8418,10 +9014,10 @@
           "android": "5.0.0",
           "ios": "3.5.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8454,10 +9050,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8478,7 +9074,7 @@
           "doc": "The text is translated relative to the viewport."
         }
       },
-      "doc": "Controls the frame of reference for `text-translate`.",
+      "doc": "Controls the frame of reference for [`text-translate`](layers/#text-translate).",
       "default": "map",
       "requires": [
         "text-field",
@@ -8490,10 +9086,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8519,10 +9115,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8532,6 +9128,73 @@
         ]
       },
       "property-type": "data-constant"
+    },
+    "raster-layer-blend": {
+      "type": "enum",
+      "values": {
+        "normal": {
+          "doc": "[Normal](https://www.w3.org/TR/compositing-1/#blendingnormal) blending. The layer is drawn on top of existing content using standard alpha compositing."
+        },
+        "multiply": {
+          "doc": "[Multiply](https://www.w3.org/TR/compositing-1/#blendingmultiply) blending. The layer color is multiplied with the colors underneath, producing darker results. Useful for textures, hillshades, and combining raster and vector content."
+        },
+        "color": {
+          "doc": "[Color](https://www.w3.org/TR/compositing-1/#blendingcolor) blending. Creates a color with the hue and saturation of the layer and the luminosity of the content underneath, preserving its gray levels. Useful for tinting monochrome content such as a hillshade."
+        },
+        "luminosity": {
+          "doc": "[Luminosity](https://www.w3.org/TR/compositing-1/#blendingluminosity) blending. Creates a color with the luminosity of the layer and the hue and saturation of the content underneath. The inverse of `color`."
+        },
+        "plus-lighter": {
+          "doc": "[Plus-lighter](https://www.w3.org/TR/compositing-1/#porterduffcompositingoperators_plus) blending. Additive blending. The layer color is added to the colors underneath, producing brighter results. Useful for glow and heat accumulation effects."
+        },
+        "screen": {
+          "doc": "[Screen](https://www.w3.org/TR/compositing-1/#blendingscreen) blending. The inverse of the colors is multiplied, producing lighter results. Useful for glow, heatmap, and light-based effects."
+        },
+        "overlay": {
+          "doc": "[Overlay](https://www.w3.org/TR/compositing-1/#blendingoverlay) blending. Multiplies or screens colors depending on the colors underneath, preserving highlights and shadows while adding contrast."
+        },
+        "difference": {
+          "doc": "[Difference](https://www.w3.org/TR/compositing-1/#blendingdifference) blending. Subtracts the darker of the layer color and the color underneath from the lighter one. Identical colors give black. Useful for spotting changes between two images of the same place."
+        },
+        "exclusion": {
+          "doc": "[Exclusion](https://www.w3.org/TR/compositing-1/#blendingexclusion) blending. Similar to `difference`, with lower contrast in the mid-tones."
+        },
+        "soft-light": {
+          "doc": "[Soft-light](https://www.w3.org/TR/compositing-1/#blendingsoftlight) blending. Darkens or lightens the colors underneath depending on the layer color, like a diffused spotlight. A gentler `hard-light`. Useful for shading imagery with a hillshade."
+        },
+        "hard-light": {
+          "doc": "[Hard-light](https://www.w3.org/TR/compositing-1/#blendinghardlight) blending. Multiplies or screens colors depending on the layer color, like a harsh spotlight. The same as `overlay` with the layer and the content underneath swapped."
+        },
+        "darken": {
+          "doc": "[Darken](https://www.w3.org/TR/compositing-1/#blendingdarken) blending. Keeps the darker of the layer color and the color underneath, per channel. Useful for combining two images so that bright areas such as clouds drop out."
+        },
+        "lighten": {
+          "doc": "[Lighten](https://www.w3.org/TR/compositing-1/#blendinglighten) blending. Keeps the lighter of the layer color and the color underneath, per channel. Useful for combining two images so that dark areas such as shadows drop out."
+        },
+        "color-dodge": {
+          "doc": "[Color-dodge](https://www.w3.org/TR/compositing-1/#blendingcolordodge) blending. Brightens the colors underneath to reflect the layer color. Black in the layer leaves them unchanged."
+        },
+        "color-burn": {
+          "doc": "[Color-burn](https://www.w3.org/TR/compositing-1/#blendingcolorburn) blending. Darkens the colors underneath to reflect the layer color. White in the layer leaves them unchanged."
+        },
+        "hue": {
+          "doc": "[Hue](https://www.w3.org/TR/compositing-1/#blendinghue) blending. Creates a color with the hue of the layer and the saturation and luminosity of the content underneath. Gray content underneath stays gray."
+        },
+        "saturation": {
+          "doc": "[Saturation](https://www.w3.org/TR/compositing-1/#blendingsaturation) blending. Creates a color with the saturation of the layer and the hue and luminosity of the content underneath. A gray layer turns the content underneath gray."
+        }
+      },
+      "default": "normal",
+      "doc": "Controls how the layer is composited with the content already rendered beneath it. Unlike [`raster-opacity`](#raster-opacity), which only fades the layer, this property determines how its colors interact with the existing map contents.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "6.20.0",
+          "android": "https://github.com/maplibre/maplibre-native/issues/2963",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/2963"
+        }
+      },
+      "property-type": "constant",
+      "transition": false
     },
     "raster-hue-rotate": {
       "type": "number",
@@ -8546,10 +9209,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8573,10 +9236,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8600,10 +9263,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8627,10 +9290,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8654,10 +9317,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8686,10 +9349,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4117",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4117"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4117",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4117"
         }
       },
       "expression": {
@@ -8718,10 +9381,10 @@
           "android": "6.3.0",
           "ios": "4.2.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8745,10 +9408,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8765,8 +9428,8 @@
       "type": "numberArray",
       "default": 335,
       "minimum": 0,
-      "maximum": 359,
-      "doc": "The direction of the light source(s) used to generate the hillshading with 0 as the top of the viewport if `hillshade-illumination-anchor` is set to `viewport` and due north if `hillshade-illumination-anchor` is set to `map`. Only when `hillshade-method` is set to `multidirectional` can you specify multiple light sources.",
+      "maximum": 360,
+      "doc": "The direction of the light source(s) used to generate the hillshading with 0 as the top of the viewport if [`hillshade-illumination-anchor`](layers/#hillshade-illumination-anchor) is set to `viewport` and due north if `hillshade-illumination-anchor` is set to `map`. Only when [`hillshade-method`](layers/#hillshade-method) is set to `multidirectional` can you specify multiple light sources.",
       "transition": false,
       "sdk-support": {
         "basic functionality": {
@@ -8779,10 +9442,10 @@
           "android": "13.0.0",
           "ios": "6.24.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8798,7 +9461,7 @@
       "default": 45,
       "minimum": 0,
       "maximum": 90,
-      "doc": "The altitude of the light source(s) used to generate the hillshading with 0 as sunset and 90 as noon. Only when `hillshade-method` is set to `multidirectional` can you specify multiple light sources.",
+      "doc": "The altitude of the light source(s) used to generate the hillshading with 0 as sunset and 90 as noon. Only when [`hillshade-method`](layers/#hillshade-method) is set to `multidirectional` can you specify multiple light sources.",
       "transition": false,
       "sdk-support": {
         "basic functionality": {
@@ -8811,10 +9474,10 @@
           "android": "13.0.0",
           "ios": "6.24.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8843,10 +9506,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8870,10 +9533,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8887,7 +9550,7 @@
     "hillshade-shadow-color": {
       "type": "colorArray",
       "default": "#000000",
-      "doc": "The shading color of areas that face away from the light source(s). Only when `hillshade-method` is set to `multidirectional` can you specify multiple light sources.",
+      "doc": "The shading color of areas that face away from the light source(s). Only when [`hillshade-method`](layers/#hillshade-method) is set to `multidirectional` can you specify multiple light sources.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -8900,10 +9563,10 @@
           "android": "13.0.0",
           "ios": "6.24.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8917,7 +9580,7 @@
     "hillshade-highlight-color": {
       "type": "colorArray",
       "default": "#FFFFFF",
-      "doc": "The shading color of areas that faces towards the light source(s). Only when `hillshade-method` is set to `multidirectional` can you specify multiple light sources.",
+      "doc": "The shading color of areas that faces towards the light source(s). Only when [`hillshade-method`](layers/#hillshade-method) is set to `multidirectional` can you specify multiple light sources.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -8930,10 +9593,10 @@
           "android": "13.0.0",
           "ios": "6.24.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8955,10 +9618,10 @@
           "android": "6.0.0",
           "ios": "4.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -8996,10 +9659,10 @@
           "android": "13.0.0",
           "ios": "6.24.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -9028,10 +9691,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4117",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4117"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4117",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4117"
         }
       },
       "expression": {
@@ -9057,10 +9720,10 @@
           "android": "13.0.0",
           "ios": "6.24.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -9073,7 +9736,7 @@
     },
     "color-relief-color": {
       "type": "color",
-      "doc": "Defines the color of each pixel based on its elevation. Should be an expression that uses `[\"elevation\"]` as input.",
+      "doc": "Defines the color of each pixel based on its elevation. Should be an expression that uses the [`elevation`](expressions/#elevation) expression as input.",
       "example": [
         "interpolate",
         ["linear"],
@@ -9089,10 +9752,10 @@
           "ios": "6.24.0"
         },
         "data-driven styling": {},
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -9121,10 +9784,10 @@
           "android": "https://github.com/maplibre/maplibre-native/issues/4117",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4117"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "https://github.com/maplibre/maplibre-native/issues/4117",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4117"
         }
       },
       "expression": {
@@ -9153,10 +9816,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -9178,10 +9841,10 @@
           "ios": "2.0.0"
         },
         "data-driven styling": {},
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -9205,10 +9868,10 @@
           "android": "2.0.1",
           "ios": "2.0.0"
         },
-        "[`global-state`](https://maplibre.org/maplibre-style-spec/expressions/#global-state) expression": {
+        "[`global-state`](expressions/#global-state) expression": {
           "js": "5.6.0",
-          "android": "https://github.com/maplibre/maplibre-native/issues/3302",
-          "ios": "https://github.com/maplibre/maplibre-native/issues/3302"
+          "android": "13.7.1",
+          "ios": "7.0.0"
         }
       },
       "expression": {
@@ -9298,13 +9961,23 @@
           },
           "interpolate-hcl": {
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
           },
           "interpolate-lab":{
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
+          },
+          "interpolate-oklch": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4970",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
+          },
+          "interpolate-oklab": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/5000",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
         }
       },
@@ -9339,13 +10012,23 @@
           },
           "interpolate-hcl": {
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
           },
           "interpolate-lab":{
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
+          },
+          "interpolate-oklch": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4970",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
+          },
+          "interpolate-oklab": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/5000",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
         }
       },
@@ -9401,13 +10084,23 @@
           },
           "interpolate-hcl": {
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
           },
           "interpolate-lab":{
             "js": "0.49.0",
-            "ios": "https://github.com/maplibre/maplibre-native/issues/2784",
-            "android": "https://github.com/maplibre/maplibre-native/issues/2784"
+            "ios": "7.0.0",
+            "android": "13.7.1"
+          },
+          "interpolate-oklch": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/4970",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/4970"
+          },
+          "interpolate-oklab": {
+            "js": "6.19.0",
+            "android": "https://github.com/maplibre/maplibre-native/issues/5000",
+            "ios": "https://github.com/maplibre/maplibre-native/issues/5000"
           }
         }
       }

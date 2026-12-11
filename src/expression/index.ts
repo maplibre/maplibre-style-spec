@@ -22,6 +22,7 @@ import {ProjectionDefinition} from './types/projection_definition';
 import {GlobalState} from './definitions/global_state';
 import {RuntimeError} from './runtime_error';
 import {success, error} from '../util/result';
+import {getOwn} from '../util/get_own';
 import {
     supportsPropertyExpression,
     supportsZoomExpression,
@@ -99,6 +100,10 @@ export type FeatureState = {[_: string]: any};
 
 export type GlobalProperties = Readonly<{
     zoom: number;
+    /** The pitch of the camera in degrees, supplied while symbols are placed. */
+    pitch?: number;
+    /** The bearing of the camera in degrees, supplied while symbols are placed. */
+    bearing?: number;
     heatmapDensity?: number;
     elevation?: number;
     lineProgress?: number;
@@ -243,7 +248,7 @@ export function isExpression(expression: unknown) {
         Array.isArray(expression) &&
         expression.length > 0 &&
         typeof expression[0] === 'string' &&
-        expression[0] in expressions
+        getOwn(expressions, expression[0]) !== undefined
     );
 }
 
@@ -519,6 +524,15 @@ export function createPropertyExpression(
         return error([new ExpressionParsingError('', 'zoom expressions not supported')]);
     }
 
+    if (!isGlobalPropertyConstant(parsed, ['pitch', 'bearing'])) {
+        return error([
+            new ExpressionParsingError(
+                '',
+                '"pitch" and "bearing" expressions are only supported in symbol layer filters.'
+            )
+        ]);
+    }
+
     const zoomCurve = findZoomCurve(parsed);
     if (!zoomCurve && !isZoomConstant) {
         return error([
@@ -715,16 +729,26 @@ export function normalizePropertyExpression<T>(
     }
 }
 
+type ZoomCurveResult = Step | Interpolate | ExpressionParsingError | null;
+
 // Zoom-dependent expressions may only use ["zoom"] as the input to a top-level "step" or "interpolate"
 // expression (collectively referred to as a "curve"). The curve may be wrapped in one or more "let" or
 // "coalesce" expressions.
-function findZoomCurve(expression: Expression): Step | Interpolate | ExpressionParsingError | null {
+// A `Let`'s result and a `Coalesce`'s arguments are searched twice: directly, and again through `eachChild`.
+// `seen` lets the second search reuse the first result, which keeps nested `let` and `coalesce` expressions linear.
+function findZoomCurve(
+    expression: Expression,
+    seen: Map<Expression, ZoomCurveResult> = new Map()
+): ZoomCurveResult {
+    if (seen.has(expression)) {
+        return seen.get(expression);
+    }
     let result = null;
     if (expression instanceof Let) {
-        result = findZoomCurve(expression.result);
+        result = findZoomCurve(expression.result, seen);
     } else if (expression instanceof Coalesce) {
         for (const arg of expression.args) {
-            result = findZoomCurve(arg);
+            result = findZoomCurve(arg, seen);
             if (result) {
                 break;
             }
@@ -738,11 +762,12 @@ function findZoomCurve(expression: Expression): Step | Interpolate | ExpressionP
     }
 
     if (result instanceof ExpressionParsingError) {
+        seen.set(expression, result);
         return result;
     }
 
     expression.eachChild((child) => {
-        const childResult = findZoomCurve(child);
+        const childResult = findZoomCurve(child, seen);
         if (childResult instanceof ExpressionParsingError) {
             result = childResult;
         } else if (!result && childResult) {
@@ -758,6 +783,7 @@ function findZoomCurve(expression: Expression): Step | Interpolate | ExpressionP
         }
     });
 
+    seen.set(expression, result);
     return result;
 }
 
@@ -827,10 +853,20 @@ function addGlobalState(
     globals: GlobalProperties,
     globalState: Record<string, any>
 ): GlobalProperties {
-    const {zoom, heatmapDensity, elevation, lineProgress, isSupportedScript, accumulated} =
-        globals ?? {};
+    const {
+        zoom,
+        pitch,
+        bearing,
+        heatmapDensity,
+        elevation,
+        lineProgress,
+        isSupportedScript,
+        accumulated
+    } = globals ?? {};
     return {
         zoom,
+        pitch,
+        bearing,
         heatmapDensity,
         elevation,
         lineProgress,

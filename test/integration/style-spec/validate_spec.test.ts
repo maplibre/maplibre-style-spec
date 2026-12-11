@@ -2,6 +2,7 @@ import {globSync} from 'glob';
 import fs from 'fs';
 import path from 'path';
 import {validateStyle as validate} from '../../../src/validate_style';
+import {validateStyleMin} from '../../../src/validate_style.min';
 import {latest} from '../../../src/reference/latest';
 import {describe, expect, test} from 'vitest';
 const UPDATE = !!process.env.UPDATE;
@@ -23,6 +24,9 @@ describe('validate_spec', () => {
             if (UPDATE) fs.writeFileSync(outputfile, JSON.stringify(result, null, 2));
             const expectedOutput = JSON.parse(fs.readFileSync(outputfile).toString());
             expect(result).toEqual(expectedOutput);
+
+            // jsonlint, used above, parses primitives and "__proto__" differently than JSON.parse
+            expect(() => validateStyleMin(JSON.parse(style.toString()))).not.toThrow();
         });
     });
 
@@ -100,4 +104,27 @@ describe('Validate sdk-support in spec', () => {
     }
 
     checkRoot(latest, []);
+});
+
+describe('Validate layer-blend values in spec', () => {
+    const blendValues = Object.entries(latest)
+        .filter(([section]) => section.startsWith('paint_') || section.startsWith('layout_'))
+        .flatMap(([, props]) => Object.entries(props as Record<string, any>))
+        .filter(([name]) => name.endsWith('-layer-blend'))
+        .map(([name, spec]) => [name, Object.keys(spec.values)] as const);
+
+    test('finds the layer-blend properties', () => {
+        expect(blendValues.map(([name]) => name)).toEqual([
+            'fill-layer-blend',
+            'line-layer-blend',
+            'raster-layer-blend'
+        ]);
+    });
+
+    test('all layer-blend properties have the same values', () => {
+        const [firstName, firstValues] = blendValues[0];
+        for (const [name, values] of blendValues) {
+            expect(values, `${name} differs from ${firstName}`).toEqual(firstValues);
+        }
+    });
 });

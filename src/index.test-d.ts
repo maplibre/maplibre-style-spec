@@ -148,6 +148,12 @@ describe('style-spec', () => {
         expectTypeOf<{'fill-extrusion-color-transition': {duration: 100}}>().toExtend<
             FillExtrusionLayerSpecification['paint']
         >();
+        expectTypeOf<{'fill-extrusion-roof-color-transition': {duration: 100}}>().toExtend<
+            FillExtrusionLayerSpecification['paint']
+        >();
+        expectTypeOf<{'fill-extrusion-roof-height-transition': {duration: 100}}>().toExtend<
+            FillExtrusionLayerSpecification['paint']
+        >();
         expectTypeOf<{'fill-extrusion-translate-transition': {duration: 100}}>().toExtend<
             FillExtrusionLayerSpecification['paint']
         >();
@@ -160,6 +166,18 @@ describe('style-spec', () => {
         expectTypeOf<{'fill-extrusion-base-transition': {duration: 100}}>().toExtend<
             FillExtrusionLayerSpecification['paint']
         >();
+        expectTypeOf<{
+            'fill-extrusion-ambient-occlusion-wall-intensity-transition': {duration: 100};
+        }>().toExtend<FillExtrusionLayerSpecification['paint']>();
+        expectTypeOf<{
+            'fill-extrusion-ambient-occlusion-wall-radius-transition': {duration: 100};
+        }>().toExtend<FillExtrusionLayerSpecification['paint']>();
+        expectTypeOf<{
+            'fill-extrusion-ambient-occlusion-ground-intensity-transition': {duration: 100};
+        }>().toExtend<FillExtrusionLayerSpecification['paint']>();
+        expectTypeOf<{
+            'fill-extrusion-ambient-occlusion-ground-radius-transition': {duration: 100};
+        }>().toExtend<FillExtrusionLayerSpecification['paint']>();
     });
     test('FillExtrusionLayerSpecification does not contain *-transition keys for untransitionable paint properties', () => {
         expectTypeOf<{

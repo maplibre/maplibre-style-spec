@@ -114,6 +114,11 @@
     },
     "image-missing-coordinates": {
       "type": "image"
+    },
+    "vector-sparse-invalid": {
+      "type": "vector",
+      "url": "https://demotiles.maplibre.org/tiles/tiles.json",
+      "sparse": "yes"
     }
   },
   "layers": []

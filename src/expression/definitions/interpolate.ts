@@ -27,6 +27,7 @@ import {ColorArray} from '../types/color_array';
 import {NumberArray} from '../types/number_array';
 import {VariableAnchorOffsetCollection} from '../types/variable_anchor_offset_collection';
 import {ProjectionDefinition} from '../types/projection_definition';
+import {toDisplayString} from '../../util/to_display_string';
 
 import type {Stops} from '../stops';
 import type {Expression} from '../expression';
@@ -61,7 +62,12 @@ export class Interpolate implements Expression {
 
     constructor(
         public type: InterpolatedValueType,
-        public operator: 'interpolate' | 'interpolate-hcl' | 'interpolate-lab',
+        public operator:
+            | 'interpolate'
+            | 'interpolate-hcl'
+            | 'interpolate-lab'
+            | 'interpolate-oklch'
+            | 'interpolate-oklab',
         public interpolation: InterpolationType,
         public input: Expression,
         stops: Stops,
@@ -131,7 +137,7 @@ export class Interpolate implements Expression {
             };
         } else {
             return context.error(
-                `Unknown interpolation type ${String(interpolation[0])}`,
+                `Unknown interpolation type ${toDisplayString(interpolation[0])}`,
                 1,
                 0
             ) as null;
@@ -154,7 +160,10 @@ export class Interpolate implements Expression {
 
         let outputType: Type = null;
         if (
-            (operator === 'interpolate-hcl' || operator === 'interpolate-lab') &&
+            (operator === 'interpolate-hcl' ||
+                operator === 'interpolate-lab' ||
+                operator === 'interpolate-oklch' ||
+                operator === 'interpolate-oklab') &&
             context.expectedType != ColorArrayType
         ) {
             outputType = ColorType;
@@ -275,6 +284,20 @@ export class Interpolate implements Expression {
                         return Color.interpolate(outputLower, outputUpper, t, 'lab');
                     case 'colorArray':
                         return ColorArray.interpolate(outputLower, outputUpper, t, 'lab');
+                }
+            case 'interpolate-oklch':
+                switch (this.type.kind) {
+                    case 'color':
+                        return Color.interpolate(outputLower, outputUpper, t, 'oklch');
+                    case 'colorArray':
+                        return ColorArray.interpolate(outputLower, outputUpper, t, 'oklch');
+                }
+            case 'interpolate-oklab':
+                switch (this.type.kind) {
+                    case 'color':
+                        return Color.interpolate(outputLower, outputUpper, t, 'oklab');
+                    case 'colorArray':
+                        return ColorArray.interpolate(outputLower, outputUpper, t, 'oklab');
                 }
         }
     }

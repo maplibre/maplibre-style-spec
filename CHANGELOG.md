@@ -1,10 +1,114 @@
 ## main
 ### ✨ Features and improvements
 - Add experimental `light.shadow-intensity` property to support casting shadows from extruded geometries, with direction derived from `light` ([#1797](https://github.com/maplibre/maplibre-style-spec/issues/1797))
+- Update the MapLibre Native SDK support of `fill-rounded-corner-distance` (Android 13.8.0, iOS 7.1.0), `semiliteral`, `interpolate-hcl`, `interpolate-lab`, SDF `fill-pattern` colorization and data-driven `text-variable-anchor-offset`, and fix the iOS tracking issue of `greenFactor` ([#2016](https://github.com/maplibre/maplibre-style-spec/pull/2016)) (by [@louwers](https://github.com/louwers))
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- _...Add new stuff here..._
+- Fix `number-format` ignoring a literal `0` option value, so `max-fraction-digits: 0` now rounds to an integer (by [@MSedgeMC](https://github.com/MSedgeMC))
+- Document the legacy token strings of `text-field` and `icon-image` on the deprecations page ([#772](https://github.com/maplibre/maplibre-style-spec/issues/772)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+
+## 27.2.0
+### ✨ Features and improvements
+- Add experimental `fill-extrusion-ambient-occlusion-wall-intensity`, `fill-extrusion-ambient-occlusion-wall-radius`, `fill-extrusion-ambient-occlusion-ground-intensity` and `fill-extrusion-ambient-occlusion-ground-radius` paint properties to support ambient occlusion on extruded geometries. These properties are experimental and may change or be removed in a future minor release ([#1796](https://github.com/maplibre/maplibre-style-spec/issues/1796))
+- Add fill-extrusion ambient occlusion properties ([#1944](https://github.com/maplibre/maplibre-style-spec/pull/1944)) (by [@zarechnyy](https://github.com/zarechnyy))
+- chore: update with version releases ([#2038](https://github.com/maplibre/maplibre-style-spec/pull/2038)) (by [@HarelM](https://github.com/HarelM))
+
+## 27.1.0
+### ✨ Features and improvements
+- Add `fill-extrusion-roof-shape`, `fill-extrusion-roof-direction`, `fill-extrusion-roof-height`, and `fill-extrusion-roof-color` for LOD2 building roofs ([#2014](https://github.com/maplibre/maplibre-style-spec/pull/2014)) (by [@etnav](https://github.com/etnav))
+
+### 🐞 Bug fixes
+
+- Document `hillshade-illumination-direction` can support up to 360 degrees ([#2032](https://github.com/maplibre/maplibre-style-spec/pull/2032)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Document that a key in a source overrides the same key in the TileJSON loaded from its `url` ([#2006](https://github.com/maplibre/maplibre-style-spec/issues/2006)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Document `hillshade-illumination-direction` as accepting values up to 360 instead of 359, since it takes fractional degrees ([#939](https://github.com/maplibre/maplibre-style-spec/issues/939)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Link the `in` expression to an example that uses it, instead of one with a legacy `in` filter ([#665](https://github.com/maplibre/maplibre-style-spec/issues/665)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+
+## 27.0.0
+### ✨ Features and improvements
+- Remove the unused `fill-extrusion-layer-opacity` ([#2022](https://github.com/maplibre/maplibre-style-spec/pull/2022)) (by [@birkskyum](https://github.com/birkskyum))
+
+### 🐞 Bug fixes
+
+## 26.11.0
+### ✨ Features and improvements
+- Add the `difference`, `exclusion`, `soft-light`, `hard-light`, `darken`, `lighten`, `color-dodge`, `color-burn`, `hue` and `saturation` blend modes to `fill-layer-blend`, `line-layer-blend` and `raster-layer-blend` ([#2017](https://github.com/maplibre/maplibre-style-spec/pull/2017)) (by [@jo-chemla](https://github.com/jo-chemla))
+
+
+### 🐞 Bug fixes
+
+
+## 26.10.0
+
+### ✨ Features and improvements
+
+- Add `fill-rounded-corner-distance` for rounded polygon corners in fill layers ([#2007](https://github.com/maplibre/maplibre-style-spec/pull/2007)) (by [@louwers](https://github.com/louwers))
+- Add the `pitch` and `bearing` expressions for symbol layer filters ([#346](https://github.com/maplibre/maplibre-style-spec/issues/346)) (by [@HarelM](https://github.com/HarelM))
+- Add `--max-line-length` to `gl-style-format` and a `maxLength` argument to `format()` for an adjustable maximum line length ([#2011](https://github.com/maplibre/maplibre-style-spec/pull/2011)) (by [@zstadler](https://github.com/zstadler))
+- Read standard input in `gl-style-format` and `gl-style-validate` when no path is given ([#2015](https://github.com/maplibre/maplibre-style-spec/pull/2015)) (by [@zstadler](https://github.com/zstadler))
+
+### 🐞 Bug fixes
+
+- Report validation errors instead of throwing when validating malformed styles ([#1025](https://github.com/maplibre/maplibre-style-spec/issues/1025)) (by [@HarelM](https://github.com/HarelM))
+- Improve error handling ([#2008](https://github.com/maplibre/maplibre-style-spec/pull/2008)) (by [@HarelM](https://github.com/HarelM))
+
+## 26.9.0
+
+### ✨ Features and improvements
+
+- Make `fill-extrusion-opacity` data-driven and add `fill-extrusion-layer-opacity` for the opacity of the layer as a whole ([#1994](https://github.com/maplibre/maplibre-style-spec/pull/1994)) (by [@birkskyum](https://github.com/birkskyum))
+
+### 🐞 Bug fixes
+
+## 26.8.0
+
+### ✨ Features and improvements
+
+- Add `oklab()` colors, the `interpolate-oklab` expression and an `oklab` `colorSpace` for functions ([#1980](https://github.com/maplibre/maplibre-style-spec/pull/1980)) (by [@johncarmack1984](https://github.com/johncarmack1984))
+- Add `color(display-p3 r g b)` colors, and keep a color outside sRGB for renderers that draw in Display P3 ([#1981](https://github.com/maplibre/maplibre-style-spec/pull/1981)) (by [@johncarmack1984](https://github.com/johncarmack1984))
+
+## 26.7.0
+
+### ✨ Features and improvements
+
+- Replace the experimental `emptyResponse` property of vector, raster and raster-dem sources with an experimental `sparse` boolean on vector sources only ([#1976](https://github.com/maplibre/maplibre-style-spec/pull/1976)) (by [@HarelM](https://github.com/HarelM))
+- Add `oklch()` colors ([#852](https://github.com/maplibre/maplibre-style-spec/issues/852)) (by [@johncarmack1984](https://github.com/johncarmack1984))
+- Add the `interpolate-oklch` expression and an `oklch` `colorSpace` for functions ([#852](https://github.com/maplibre/maplibre-style-spec/issues/852)) (by [@johncarmack1984](https://github.com/johncarmack1984))
+
+### 🐞 Bug fixes
+
+- Fix zoom-and-property functions ignoring their `colorSpace` ([#1978](https://github.com/maplibre/maplibre-style-spec/pull/1978)) (by [@johncarmack1984](https://github.com/johncarmack1984))
+
+## 26.6.0
+
+### ✨ Features and improvements
+
+- Add `raster-layer-blend`, so a raster layer can blend with the map below it like `fill-layer-blend` ([#1964](https://github.com/maplibre/maplibre-style-spec/pull/1964)) (by [@birkskyum](https://github.com/birkskyum))
+
+### 🐞 Bug fixes
+
+- Fix `migrate()` converting single-stop `interval` functions to a `step` expression whose stop output is `0` instead of the function's output ([#1962](https://github.com/maplibre/maplibre-style-spec/issues/1962)) (by [@stoneshell](https://github.com/stoneshell))
+
+## 26.5.1
+
+### ✨ Features and improvements
+
+- Add the experimental `emptyResponse` property to vector, raster and raster-dem sources, and the same key for the TileJSON they load ([#1869](https://github.com/maplibre/maplibre-style-spec/issues/1869)) (by [@johncarmack1984](https://github.com/johncarmack1984))
+
+### 🐞 Bug fixes
+
+## 26.5.0
+
+### ✨ Features and improvements
+
+- Allow the `elevation` expression in `fill-extrusion-color` to color extrusions by height above the ground ([#1851](https://github.com/maplibre/maplibre-style-spec/pull/1851))
+- feat: intial `{fill,line}-layer-blend` support ([#1798](https://github.com/maplibre/maplibre-style-spec/pull/1798), [#1950](https://github.com/maplibre/maplibre-style-spec/pull/1950)) (by [@CommanderStorm](https://github.com/CommanderStorm))
+
+### 🐞 Bug fixes
+
+- Make `createPropertyExpression` take linear time on nested `let` and `coalesce`. Each level used to double the time: 20 levels took about 300 ms and 22 about a second ([#1933](https://github.com/maplibre/maplibre-style-spec/issues/1933)) (by [@essejmclean](https://github.com/essejmclean))
+- Fix dead links to renamed maplibre-gl-js examples in the expression docs ([#1948](https://github.com/maplibre/maplibre-style-spec/pull/1948))
 
 ## 26.4.4
 
