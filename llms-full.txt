@@ -5099,6 +5099,20 @@ Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as m
 | basic functionality | 0.27.0 | 5.1.0 | 3.6.0 |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 6.1.0 | 13.7.1 | 7.0.0 |
 
+## shadow-intensity
+
+*Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, 1]`. Defaults to `0`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
+
+Intensity of shadows cast by the light (on a scale from 0 to 1). Higher numbers produce darker shadows; `0` disables shadows. **Note:** this property is experimental and not yet implemented in any SDK.
+
+```json
+"shadow-intensity": 0.5
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#8830](<https://github.com/maplibre/maplibre-gl-js/issues/8830>)) | ❌ ([\#4802](<https://github.com/maplibre/maplibre-native/issues/4802>)) | ❌ ([\#4802](<https://github.com/maplibre/maplibre-native/issues/4802>)) |
+
 # Projection
 
 The projection configuration
