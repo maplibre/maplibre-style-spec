@@ -4,7 +4,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- _...Add new stuff here..._
+- Count a UTF-16 surrogate pair as a single position for the start index of the `index-of` expression ([#2055](https://github.com/maplibre/maplibre-style-spec/pull/2055)) (by [@MSedgeMC](https://github.com/MSedgeMC))
 
 ## 27.2.0
 ### ✨ Features and improvements

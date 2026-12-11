@@ -1,0 +1,94 @@
+{
+    "expression": ["index-of", ["get", "needle"], ["get", "hay"], ["get", "i"]],
+    "inputs": [
+        [
+            {},
+            {
+                "properties": {
+                    "needle": "a",
+                    "hay": "😀a",
+                    "i": 2
+                }
+            }
+        ],
+        [
+            {},
+            {
+                "properties": {
+                    "needle": "b",
+                    "hay": "😀abc",
+                    "i": 3
+                }
+            }
+        ],
+        [
+            {},
+            {
+                "properties": {
+                    "needle": "a",
+                    "hay": "😀a",
+                    "i": 1
+                }
+            }
+        ],
+        [
+            {},
+            {
+                "properties": {
+                    "needle": "a",
+                    "hay": "😀a",
+                    "i": 0
+                }
+            }
+        ],
+        [
+            {},
+            {
+                "properties": {
+                    "needle": "b",
+                    "hay": "😀ab",
+                    "i": 2
+                }
+            }
+        ],
+        [
+            {},
+            {
+                "properties": {
+                    "needle": "a",
+                    "hay": "😀a",
+                    "i": -1
+                }
+            }
+        ],
+        [
+            {},
+            {
+                "properties": {
+                    "needle": "a",
+                    "hay": "😀a",
+                    "i": 5
+                }
+            }
+        ],
+        [
+            {},
+            {
+                "properties": {
+                    "needle": 2,
+                    "hay": [0, 1, 2, 0, 1, 2],
+                    "i": 3
+                }
+            }
+        ]
+    ],
+    "expected": {
+        "compiled": {
+            "result": "success",
+            "isFeatureConstant": false,
+            "isZoomConstant": true,
+            "type": "number"
+        },
+        "outputs": [-1, -1, 1, 1, 2, 1, -1, 5]
+    }
+}
