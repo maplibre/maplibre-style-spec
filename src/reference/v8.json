@@ -6550,6 +6550,29 @@
           "ios": "7.0.0"
         }
       }
+    },
+    "shadow-intensity": {
+      "type": "number",
+      "property-type": "data-constant",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "transition": true,
+      "doc": "Intensity of shadows cast by the light (on a scale from 0 to 1). Higher numbers produce darker shadows; `0` disables shadows. **Note:** this property is experimental and not yet implemented in any SDK.",
+      "example": 0.5,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/8830",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4802",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4802"
+        }
+      }
     }
   },
   "sky": {

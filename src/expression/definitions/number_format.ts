@@ -81,13 +81,13 @@ export class NumberFormat implements Expression {
         }
 
         let minFractionDigits = null;
-        if (options['min-fraction-digits']) {
+        if (options['min-fraction-digits'] != null) {
             minFractionDigits = context.parse(options['min-fraction-digits'], 1, NumberType);
             if (!minFractionDigits) return null;
         }
 
         let maxFractionDigits = null;
-        if (options['max-fraction-digits']) {
+        if (options['max-fraction-digits'] != null) {
             maxFractionDigits = context.parse(options['max-fraction-digits'], 1, NumberType);
             if (!maxFractionDigits) return null;
         }
