@@ -1173,6 +1173,31 @@
     }
   },
   "layout_heatmap": {
+    "heatmap-geometry-mode": {
+      "type": "enum",
+      "values": {
+        "point": {
+          "doc": "Every vertex of every feature is drawn as a point, so lines and polygon outlines contribute only at their vertices and the inside of a polygon contributes nothing."
+        },
+        "line": {
+          "doc": "Lines contribute along their whole length, spread by the same kernel as a point, so a long line adds `heatmap-weight` times `heatmap-intensity`. Polygons contribute along their outlines in the same way, as if each ring were a line. Points are drawn as with `point`."
+        },
+        "polygon": {
+          "doc": "Lines contribute as with `line`, and polygons over their whole area, spread by the same kernel as a point, so the inside of a large polygon adds `heatmap-weight` times `heatmap-intensity`. Points are drawn as with `point`. Polygons are all blurred with one radius, so with a `heatmap-radius` that depends on feature properties, they are blurred with the largest radius among them."
+        }
+      },
+      "default": "point",
+      "doc": "How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values follow the geometry types that the `geometry-type` expression returns, `Point`, `LineString` and `Polygon`, but are lowercase, with `line` for `LineString`.\n\nThe same two overlapping squares, line and pair of points, drawn with each value:\n\n![The same features drawn with heatmap-geometry-mode set to point, line and polygon](assets/heatmap-geometry-mode.png)",
+      "example": "polygon",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9282",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5243",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5243"
+        }
+      },
+      "property-type": "constant"
+    },
     "visibility": {
       "type": "enum",
       "values": {
@@ -8412,7 +8437,7 @@
       "minimum": 1,
       "transition": true,
       "units": "pixels",
-      "doc": "Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed.",
+      "doc": "Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed. With `heatmap-geometry-mode` set to `line` or `polygon`, it is also the distance over which lines and the edges of polygons fade out.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
@@ -8445,7 +8470,7 @@
       "default": 1,
       "minimum": 0,
       "transition": false,
-      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering.",
+      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering. With `heatmap-geometry-mode` set to `line` or `polygon`, the weight is spread along the length of each line and polygon outline, or over the area of each polygon, rather than given to each of their vertices: a longer line or a larger polygon covers more of the map, but no part of it is any denser.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
