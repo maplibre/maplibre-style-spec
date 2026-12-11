@@ -4,7 +4,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- _...Add new stuff here..._
+- Fix `number-format` ignoring a literal `0` option value, so `max-fraction-digits: 0` now rounds to an integer (by [@MSedgeMC](https://github.com/MSedgeMC))
 
 ## 27.2.0
 ### ✨ Features and improvements

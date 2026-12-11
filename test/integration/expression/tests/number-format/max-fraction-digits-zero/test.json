@@ -1,0 +1,51 @@
+{
+  "expression": [
+    "number-format",
+    [
+      "get",
+      "value"
+    ],
+    {
+      "max-fraction-digits": 0
+    }
+  ],
+  "inputs": [
+    [
+      {},
+      {
+        "properties": {
+          "value": 1.23456
+        }
+      }
+    ],
+    [
+      {},
+      {
+        "properties": {
+          "value": 1.5
+        }
+      }
+    ],
+    [
+      {},
+      {
+        "properties": {
+          "value": 42
+        }
+      }
+    ]
+  ],
+  "expected": {
+    "compiled": {
+      "result": "success",
+      "isFeatureConstant": false,
+      "isZoomConstant": true,
+      "type": "string"
+    },
+    "outputs": [
+      "1",
+      "2",
+      "42"
+    ]
+  }
+}
