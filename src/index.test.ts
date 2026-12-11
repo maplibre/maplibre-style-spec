@@ -200,7 +200,8 @@ function validSchema(k, v, obj, ref, version, kind) {
                             k === 'global-state' ||
                             k === 'elevation' ||
                             k === 'pitch' ||
-                            k === 'bearing'
+                            k === 'bearing' ||
+                            k === 'distance-from-camera'
                     )
                 );
         }

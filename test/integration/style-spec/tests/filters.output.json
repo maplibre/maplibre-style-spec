@@ -135,7 +135,7 @@
     "line": 251
   },
   {
-    "message": "layers[29].filter: \"pitch\" and \"bearing\" expressions are only supported in symbol layer filters.",
+    "message": "layers[29].filter: \"pitch\", \"bearing\" and \"distance-from-camera\" expressions are only supported in symbol layer filters.",
     "severity": "error",
     "line": 265
   }

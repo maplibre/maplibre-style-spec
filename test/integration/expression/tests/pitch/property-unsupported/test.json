@@ -19,7 +19,7 @@
       "errors": [
         {
           "key": "",
-          "error": "\"pitch\" and \"bearing\" expressions are only supported in symbol layer filters."
+          "error": "\"pitch\", \"bearing\" and \"distance-from-camera\" expressions are only supported in symbol layer filters."
         }
       ]
     }

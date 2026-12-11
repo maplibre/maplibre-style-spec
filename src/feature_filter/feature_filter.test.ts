@@ -23,9 +23,12 @@ describe('filter', () => {
         expect(featureFilter(['>=', ['zoom'], 5], 'layers[0].filter').needGeometry).toBe(false);
     });
 
-    test('needCamera is true for a filter that reads pitch or bearing', () => {
+    test('needCamera is true for a filter that reads pitch, bearing or distance-from-camera', () => {
         expect(featureFilter(['>', ['pitch'], 30], 'layers[0].filter').needCamera).toBe(true);
         expect(featureFilter(['<', ['bearing'], 90], 'layers[0].filter').needCamera).toBe(true);
+        expect(
+            featureFilter(['<', ['distance-from-camera'], 3], 'layers[0].filter').needCamera
+        ).toBe(true);
         expect(featureFilter(['>=', ['zoom'], 5], 'layers[0].filter').needCamera).toBe(false);
         expect(featureFilter(undefined, 'layers[0].filter').needCamera).toBe(false);
     });
