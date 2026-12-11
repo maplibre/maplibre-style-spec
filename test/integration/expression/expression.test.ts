@@ -287,16 +287,16 @@ function evaluateExpression(
         }
 
         try {
-            let value = (
-                useDefault ? expression.evaluate : expression.evaluateWithoutErrorHandling
-            ).call(
-                expression,
+            const args = [
                 input[0] as GlobalProperties,
                 feature as Feature,
                 featureState ?? {},
                 canonical as ICanonicalTileID,
                 availableImages ?? []
-            );
+            ] as const;
+            let value = useDefault
+                ? expression.evaluate(...args)
+                : expression.evaluateWithoutErrorHandling(...args);
             if (type.kind === 'color') {
                 value = [value.r, value.g, value.b, value.a];
             }
