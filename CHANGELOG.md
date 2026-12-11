@@ -7,6 +7,7 @@
 ### 🐞 Bug fixes
 - Fix `number-format` ignoring a literal `0` option value, so `max-fraction-digits: 0` now rounds to an integer (by [@MSedgeMC](https://github.com/MSedgeMC))
 - Document the legacy token strings of `text-field` and `icon-image` on the deprecations page ([#772](https://github.com/maplibre/maplibre-style-spec/issues/772)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Fall back to transparent when a color property without a default, such as data-driven `fill-outline-color`, evaluates to no value, instead of returning `null` ([maplibre-gl-js#4234](https://github.com/maplibre/maplibre-gl-js/issues/4234))
 
 ## 27.2.0
 ### ✨ Features and improvements
