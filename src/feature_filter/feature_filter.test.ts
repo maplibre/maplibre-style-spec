@@ -43,33 +43,37 @@ describe('getCameraIndependentFilter', () => {
 
     test('keeps the conditions of a top-level all that do not read the camera', () => {
         expect(
-            getCameraIndependentFilter([
-                'all',
-                ['==', ['get', 'class'], 'primary'],
-                ['<', ['pitch'], 60],
-                ['<', ['distance-from-camera'], 2]
-            ], 'layers[0].filter')
+            getCameraIndependentFilter(
+                [
+                    'all',
+                    ['==', ['get', 'class'], 'primary'],
+                    ['<', ['pitch'], 60],
+                    ['<', ['distance-from-camera'], 2]
+                ],
+                'layers[0].filter'
+            )
         ).toEqual(['all', ['==', ['get', 'class'], 'primary']]);
     });
 
     test('leaves out a condition that reads both the camera and the feature', () => {
         expect(
-            getCameraIndependentFilter([
-                'all',
-                ['==', ['get', 'class'], 'primary'],
-                ['>', ['pitch'], ['get', 'min-pitch']]
-            ], 'layers[0].filter')
+            getCameraIndependentFilter(
+                [
+                    'all',
+                    ['==', ['get', 'class'], 'primary'],
+                    ['>', ['pitch'], ['get', 'min-pitch']]
+                ],
+                'layers[0].filter'
+            )
         ).toEqual(['all', ['==', ['get', 'class'], 'primary']]);
     });
 
     test('returns undefined when every condition reads the camera', () => {
         expect(
-            getCameraIndependentFilter([
-                'case',
-                ['>', ['pitch'], 60],
-                ['==', ['get', 'class'], 'primary'],
-                true
-            ], 'layers[0].filter')
+            getCameraIndependentFilter(
+                ['case', ['>', ['pitch'], 60], ['==', ['get', 'class'], 'primary'], true],
+                'layers[0].filter'
+            )
         ).toBeUndefined();
     });
 });
