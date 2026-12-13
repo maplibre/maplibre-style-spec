@@ -5,6 +5,8 @@ import {
     CompoundExpression,
     isFeatureConstant,
     isGlobalPropertyConstant,
+    cameraExpressions,
+    cameraExpressionsError,
     isStateConstant,
     isExpressionConstant
 } from './compound_expression';
@@ -104,6 +106,11 @@ export type GlobalProperties = Readonly<{
     pitch?: number;
     /** The bearing of the camera in degrees, supplied while symbols are placed. */
     bearing?: number;
+    /**
+     * The distance from the camera to the symbol being placed, relative to the distance from the camera to the center
+     * of the map, supplied while symbols are placed.
+     */
+    distanceFromCamera?: number;
     heatmapDensity?: number;
     elevation?: number;
     lineProgress?: number;
@@ -524,13 +531,8 @@ export function createPropertyExpression(
         return error([new ExpressionParsingError('', 'zoom expressions not supported')]);
     }
 
-    if (!isGlobalPropertyConstant(parsed, ['pitch', 'bearing'])) {
-        return error([
-            new ExpressionParsingError(
-                '',
-                '"pitch" and "bearing" expressions are only supported in symbol layer filters.'
-            )
-        ]);
+    if (!isGlobalPropertyConstant(parsed, cameraExpressions)) {
+        return error([new ExpressionParsingError('', cameraExpressionsError)]);
     }
 
     const zoomCurve = findZoomCurve(parsed);
@@ -857,6 +859,7 @@ function addGlobalState(
         zoom,
         pitch,
         bearing,
+        distanceFromCamera,
         heatmapDensity,
         elevation,
         lineProgress,
@@ -867,6 +870,7 @@ function addGlobalState(
         zoom,
         pitch,
         bearing,
+        distanceFromCamera,
         heatmapDensity,
         elevation,
         lineProgress,

@@ -20,7 +20,12 @@ import {
     CompositeExpression,
     StylePropertyExpression
 } from './expression';
-import {type FeatureFilter, featureFilter, isExpressionFilter} from './feature_filter';
+import {
+    type FeatureFilter,
+    featureFilter,
+    getCameraIndependentFilter,
+    isExpressionFilter
+} from './feature_filter';
 
 import {convertFilter} from './feature_filter/convert';
 import {Color} from './expression/types/color';
@@ -89,6 +94,7 @@ type ExpressionParameters = Array<
     | 'zoom'
     | 'pitch'
     | 'bearing'
+    | 'distance-from-camera'
     | 'feature'
     | 'feature-state'
     | 'heatmap-density'
@@ -281,6 +287,7 @@ export {
     createVisibilityExpression,
     convertFilter,
     featureFilter,
+    getCameraIndependentFilter,
     typeOf,
     typeToString as toString,
     format,
