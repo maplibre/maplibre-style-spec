@@ -5,6 +5,12 @@
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
 
+## 27.4.0
+### ✨ Features and improvements
+- feat: add ability to get a filter without a camera ([#2060](https://github.com/maplibre/maplibre-style-spec/pull/2060)) (by [@HarelM](https://github.com/HarelM))
+
+### 🐞 Bug fixes
+
 ## 27.3.0
 
 ### ✨ Features and improvements
