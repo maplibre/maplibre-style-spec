@@ -326,6 +326,7 @@ export type ExpressionSpecification =
     // Camera
     | ['pitch'] // number
     | ['bearing'] // number
+    | ['distance-from-camera'] // number
     // Heatmap
     | ['heatmap-density'] // number
     // Elevation

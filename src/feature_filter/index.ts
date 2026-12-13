@@ -1,5 +1,5 @@
 import {createExpression, findGlobalStateRefs} from '../expression';
-import {isGlobalPropertyConstant} from '../expression/compound_expression';
+import {cameraExpressions, isGlobalPropertyConstant} from '../expression/compound_expression';
 import type {GlobalProperties, Feature} from '../expression';
 import {ICanonicalTileID} from '../tiles_and_coordinates';
 import {StylePropertySpecification} from '..';
@@ -15,8 +15,8 @@ export type FeatureFilter = {
     filter: FilterExpression;
     needGeometry: boolean;
     /**
-     * Whether the filter reads `pitch` or `bearing`, which only symbol placement can supply, so the
-     * filter has to be evaluated again whenever symbols are placed.
+     * Whether the filter reads `pitch`, `bearing` or `distance-from-camera`, which only symbol placement can
+     * supply, so the filter has to be evaluated again whenever symbols are placed.
      */
     needCamera: boolean;
     getGlobalStateRefs: () => Set<string>;
@@ -232,7 +232,7 @@ const filterSpec = {
     'property-type': 'data-driven',
     expression: {
         interpolated: false,
-        parameters: ['zoom', 'feature', 'pitch', 'bearing']
+        parameters: ['zoom', 'feature', 'pitch', 'bearing', 'distance-from-camera']
     }
 };
 
@@ -285,7 +285,7 @@ export function featureFilter(
                 canonical?: ICanonicalTileID
             ) => compiled.value.evaluate(globalProperties, feature, {}, canonical),
             needGeometry,
-            needCamera: !isGlobalPropertyConstant(compiled.value.expression, ['pitch', 'bearing']),
+            needCamera: !isGlobalPropertyConstant(compiled.value.expression, cameraExpressions),
             getGlobalStateRefs: () => findGlobalStateRefs(compiled.value.expression)
         };
     }

@@ -2,6 +2,7 @@
 ### ✨ Features and improvements
 - Add experimental `light.shadow-intensity` property to support casting shadows from extruded geometries, with direction derived from `light` ([#1797](https://github.com/maplibre/maplibre-style-spec/issues/1797))
 - Update the MapLibre Native SDK support of `fill-rounded-corner-distance` (Android 13.8.0, iOS 7.1.0), `semiliteral`, `interpolate-hcl`, `interpolate-lab`, SDF `fill-pattern` colorization and data-driven `text-variable-anchor-offset`, and fix the iOS tracking issue of `greenFactor` ([#2016](https://github.com/maplibre/maplibre-style-spec/pull/2016)) (by [@louwers](https://github.com/louwers))
+- Add the `distance-from-camera` expression for symbol layer filters ([#161](https://github.com/maplibre/maplibre-style-spec/issues/161))
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
