@@ -1,4 +1,4 @@
-import {featureFilter, isExpressionFilter} from '.';
+import {featureFilter, getCameraIndependentFilter, isExpressionFilter} from '.';
 
 import {convertFilter} from './convert';
 import {ExpressionFilterSpecification, FilterSpecification} from '../types.g';
@@ -32,66 +32,45 @@ describe('filter', () => {
         expect(featureFilter(['>=', ['zoom'], 5], 'layers[0].filter').needCamera).toBe(false);
         expect(featureFilter(undefined, 'layers[0].filter').needCamera).toBe(false);
     });
+});
 
-    test('getCameraIndependentFilter returns the filter itself when it does not read the camera', () => {
-        const filter = featureFilter(['==', ['get', 'class'], 'primary'], 'layers[0].filter');
+describe('getCameraIndependentFilter', () => {
+    test('returns the filter itself when it does not read the camera', () => {
+        const filter: FilterSpecification = ['==', ['get', 'class'], 'primary'];
 
-        expect(filter.getCameraIndependentFilter()).toBe(filter);
+        expect(getCameraIndependentFilter(filter, 'layers[0].filter')).toBe(filter);
     });
 
-    test('getCameraIndependentFilter keeps the conditions of a top-level all that do not read the camera', () => {
-        const filter = featureFilter(
-            [
+    test('keeps the conditions of a top-level all that do not read the camera', () => {
+        expect(
+            getCameraIndependentFilter([
                 'all',
                 ['==', ['get', 'class'], 'primary'],
                 ['<', ['pitch'], 60],
                 ['<', ['distance-from-camera'], 2]
-            ],
-            'layers[0].filter'
-        );
-
-        const cameraIndependent = filter.getCameraIndependentFilter();
-
-        expect(cameraIndependent.needCamera).toBe(false);
-        expect(
-            cameraIndependent.filter({zoom: 0}, {properties: {class: 'primary'}} as any as Feature)
-        ).toBe(true);
-        expect(
-            cameraIndependent.filter({zoom: 0}, {
-                properties: {class: 'residential'}
-            } as any as Feature)
-        ).toBe(false);
+            ], 'layers[0].filter')
+        ).toEqual(['all', ['==', ['get', 'class'], 'primary']]);
     });
 
-    test('getCameraIndependentFilter leaves out a condition that reads both the camera and the feature', () => {
-        const filter = featureFilter(
-            ['all', ['==', ['get', 'class'], 'primary'], ['>', ['pitch'], ['get', 'min-pitch']]],
-            'layers[0].filter'
-        );
-
-        const cameraIndependent = filter.getCameraIndependentFilter();
-
+    test('leaves out a condition that reads both the camera and the feature', () => {
         expect(
-            cameraIndependent.filter({zoom: 0}, {
-                properties: {class: 'primary', 'min-pitch': 90}
-            } as any as Feature)
-        ).toBe(true);
+            getCameraIndependentFilter([
+                'all',
+                ['==', ['get', 'class'], 'primary'],
+                ['>', ['pitch'], ['get', 'min-pitch']]
+            ], 'layers[0].filter')
+        ).toEqual(['all', ['==', ['get', 'class'], 'primary']]);
     });
 
-    test('getCameraIndependentFilter passes every feature when the filter is not an all', () => {
-        const filter = featureFilter(
-            ['case', ['>', ['pitch'], 60], ['==', ['get', 'class'], 'primary'], true],
-            'layers[0].filter'
-        );
-
-        const cameraIndependent = filter.getCameraIndependentFilter();
-
-        expect(cameraIndependent.needCamera).toBe(false);
+    test('returns undefined when every condition reads the camera', () => {
         expect(
-            cameraIndependent.filter({zoom: 0}, {
-                properties: {class: 'residential'}
-            } as any as Feature)
-        ).toBe(true);
+            getCameraIndependentFilter([
+                'case',
+                ['>', ['pitch'], 60],
+                ['==', ['get', 'class'], 'primary'],
+                true
+            ], 'layers[0].filter')
+        ).toBeUndefined();
     });
 });
 

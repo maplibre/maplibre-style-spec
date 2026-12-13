@@ -5,7 +5,6 @@ import {
     isGlobalPropertyConstant
 } from '../expression/compound_expression';
 import type {GlobalProperties, Feature} from '../expression';
-import type {Expression} from '../expression/expression';
 import {ICanonicalTileID} from '../tiles_and_coordinates';
 import {StylePropertySpecification} from '..';
 import {ExpressionFilterSpecification, type FilterSpecification} from '../types.g';
@@ -25,13 +24,6 @@ export type FeatureFilter = {
      */
     needCamera: boolean;
     getGlobalStateRefs: () => Set<string>;
-    /**
-     * The part of the filter that can be applied before the camera is known: the conditions of its top-level `all`
-     * that don't read the camera. A feature that fails it fails the whole filter, so a renderer can drop it when it
-     * builds a tile and leave the rest of the filter to symbol placement. The filter itself when it doesn't read the
-     * camera.
-     */
-    getCameraIndependentFilter: () => FeatureFilter;
 };
 
 type MixedFilterDiagnostic = {
@@ -266,14 +258,12 @@ export function featureFilter(
     globalState?: Record<string, any>
 ): FeatureFilter {
     if (filter === null || filter === undefined) {
-        const passAll: FeatureFilter = {
+        return {
             filter: () => true,
             needGeometry: false,
             needCamera: false,
-            getGlobalStateRefs: () => new Set(),
-            getCameraIndependentFilter: () => passAll
+            getGlobalStateRefs: () => new Set()
         };
-        return passAll;
     }
 
     if (!isExpressionFilter(filter)) {
@@ -291,54 +281,49 @@ export function featureFilter(
     if (compiled.result === 'error') {
         throw new Error(compiled.value.map((err) => `${err.key}: ${err.message}`).join(', '));
     } else {
-        const expression = compiled.value.expression;
-        const needCamera = !isGlobalPropertyConstant(expression, cameraExpressions);
-        const result: FeatureFilter = {
+        const needGeometry = geometryNeeded(filter);
+        return {
             filter: (
                 globalProperties: GlobalProperties,
                 feature: Feature,
                 canonical?: ICanonicalTileID
             ) => compiled.value.evaluate(globalProperties, feature, {}, canonical),
-            needGeometry: geometryNeeded(filter),
-            needCamera,
-            getGlobalStateRefs: () => findGlobalStateRefs(expression),
-            getCameraIndependentFilter: () => cameraIndependentFilter
+            needGeometry,
+            needCamera: !isGlobalPropertyConstant(compiled.value.expression, cameraExpressions),
+            getGlobalStateRefs: () => findGlobalStateRefs(compiled.value.expression)
         };
-        const cameraIndependentFilter = needCamera
-            ? createCameraIndependentFilter(
-                  filter as ExpressionFilterSpecification,
-                  expression,
-                  rootKey,
-                  globalState
-              )
-            : result;
-        return result;
     }
 }
 
 /**
- * Compiles {@link FeatureFilter.getCameraIndependentFilter} for a filter that reads the camera.
- * @param filter - the filter, in expression syntax
- * @param expression - the filter, compiled
- * @param rootKey - where the filter is in the style, for runtime warnings
- * @param globalState - the global state the filter reads
- * @returns the conditions of the filter's top-level `all` that don't read the camera, or a filter that passes every
- * feature when the filter is not an `all`
+ * Returns the part of a filter that can be applied before the camera is known: the conditions of its top-level `all`
+ * that don't read the camera. A feature that fails it fails the whole filter, so a renderer can drop the feature when
+ * it builds a tile and leave the rest of the filter to symbol placement. Two filters with the same camera-independent
+ * part build the same tiles.
+ * @param filter - the filter, in either syntax
+ * @param rootKey - where the filter is in the style, e.g. `layers[3].filter`
+ * @returns the filter itself when it doesn't read the camera or doesn't compile, the conditions of its top-level `all`
+ * that don't read the camera, or `undefined` when no condition is left
  */
-function createCameraIndependentFilter(
-    filter: ExpressionFilterSpecification,
-    expression: Expression,
-    rootKey: string,
-    globalState?: Record<string, any>
-): FeatureFilter {
-    if (!(expression instanceof CompoundExpression && expression.name === 'all')) {
-        return featureFilter(undefined, rootKey, globalState);
-    }
+export function getCameraIndependentFilter(
+    filter: FilterSpecification | void,
+    rootKey: string
+): FilterSpecification | undefined {
+    if (filter === null || filter === undefined) return undefined;
+    if (!isExpressionFilter(filter)) return filter as FilterSpecification;
+
+    const compiled = createExpression(filter, rootKey, filterSpec as StylePropertySpecification);
+    if (compiled.result === 'error') return filter;
+
+    const expression = compiled.value.expression;
+    if (isGlobalPropertyConstant(expression, cameraExpressions)) return filter;
+    if (!(expression instanceof CompoundExpression && expression.name === 'all')) return undefined;
+
     const conditions = (filter as unknown[]).slice(1) as ExpressionFilterSpecification[];
     const cameraIndependent = conditions.filter((_, index) =>
         isGlobalPropertyConstant(expression.args[index], cameraExpressions)
     );
-    return featureFilter(['all', ...cameraIndependent], rootKey, globalState);
+    return cameraIndependent.length > 0 ? ['all', ...cameraIndependent] : undefined;
 }
 
 // Comparison function to sort numbers and strings
