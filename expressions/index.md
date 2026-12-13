@@ -2303,6 +2303,28 @@ Example:
 | --- | --- | --- | --- |
 | basic functionality | 6.21.0 | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
 
+### distance-from-camera
+
+Returns how far the symbol is from the camera, measured along the camera's view and relative to the center of the map: `1` at the center and everywhere on a map without pitch, `2` twice as far as the center and `0.5` half as far. Use it to hide symbols that are too far from the camera, such as those near the horizon of a pitched map, or too close to it. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.
+
+![Side view of a camera pitched 60° and the matching screen: the map center is at 1, the bottom of the screen at 0.63 and the top at 2.37](<https://maplibre.org/maplibre-style-spec/assets/distance-from-camera.svg>)
+
+Syntax:
+
+```js
+["distance-from-camera"]: number
+```
+
+Example:
+
+```json
+"some-property": ["<", ["distance-from-camera"], 3]
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9321](<https://github.com/maplibre/maplibre-gl-js/issues/9321>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
+
 ## Heatmap
 
 ### heatmap-density
