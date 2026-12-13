@@ -5158,7 +5158,7 @@
         }
       },
       "distance-from-camera": {
-        "doc": "Returns the distance from the camera to the symbol's anchor, relative to the distance from the camera to the center of the map: `0` is where the camera stands, `1` is as far as the center of the map and `2` is twice as far. The distance is measured in 3D along the line of sight, so it takes pitch, terrain and the globe projection into account. Use it to hide symbols that are too far from the camera to be legible, such as those near the horizon of a pitched map, or too close to it. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.",
+        "doc": "Returns how far the symbol is from the camera, measured along the camera's view and relative to the center of the map: `1` at the center and everywhere on a map without pitch, `2` twice as far as the center and `0.5` half as far. Use it to hide symbols that are too far from the camera, such as those near the horizon of a pitched map, or too close to it. It can be used only in the filter of a symbol layer, where it is evaluated each time symbols are placed.\n\n![Side view of a camera pitched 60° and the matching screen: the map center is at 1, the bottom of the screen at 0.63 and the top at 2.37](assets/distance-from-camera.svg)",
         "syntax": {
           "overloads": [
             {

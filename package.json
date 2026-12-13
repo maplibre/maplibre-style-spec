@@ -22,7 +22,7 @@
     "generate-style-spec": "node build/generate-style-spec.ts",
     "generate-typings": "cross-env BUILD=types rolldown -c rolldown.config.ts",
     "generate-docs": "node ${WATCH+--watch} build/generate-docs.ts",
-    "start-docs": "docker run --rm -v ${PWD}:/docs zensical/zensical serve --open",
+    "start-docs": "docker run --rm -it -p 8000:8000 -v ${PWD}:/docs zensical/zensical serve -a 0.0.0.0:8000",
     "docs": "npm run generate-docs && docker run --rm -v ${PWD}:/docs zensical/zensical build",
     "test": "npm run test-unit && npm run test-integration && npm run test-build",
     "test-unit": "vitest run --config vitest.config.unit.ts",
