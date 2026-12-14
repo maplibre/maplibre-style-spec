@@ -3,6 +3,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Fall back to transparent when a color property without a default, such as data-driven `fill-outline-color`, evaluates to no value, instead of returning `null` ([#2049](https://github.com/maplibre/maplibre-style-spec/pull/2049))
 - _...Add new stuff here..._
 
 ## 27.4.0
@@ -18,7 +19,6 @@
 - Add experimental `light.shadow-intensity` property to support casting shadows from extruded geometries, with direction derived from `light` ([#1797](https://github.com/maplibre/maplibre-style-spec/issues/1797)) (by [@zarechnyy](https://github.com/zarechnyy))
 - Add support for `distance-from-camera` ([#2057](https://github.com/maplibre/maplibre-style-spec/pull/2057)) (by [@HarelM](https://github.com/HarelM))
 - Document the legacy token strings of `text-field` and `icon-image` on the deprecations page ([#772](https://github.com/maplibre/maplibre-style-spec/issues/772)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
-- Fall back to transparent when a color property without a default, such as data-driven `fill-outline-color`, evaluates to no value, instead of returning `null` ([maplibre-gl-js#4234](https://github.com/maplibre/maplibre-gl-js/issues/4234))
 
 ### 🐞 Bug fixes
 
