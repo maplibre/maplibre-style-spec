@@ -63,7 +63,9 @@
       },
       "a",
       "b",
-      "c"
+      {
+        "error": "layers[0].paint.some-property: Expected value to be one of \"a\", \"b\", but found \"c\" instead."
+      }
     ]
   }
 }

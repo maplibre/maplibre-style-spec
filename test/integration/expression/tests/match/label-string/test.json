@@ -79,9 +79,7 @@
       {
         "error": "layers[0].paint.some-property[1]: Expected value to be of type string, but found null instead."
       },
-      {
-        "error": "layers[0].paint.some-property[1]: Expected value to be of type string, but found null instead."
-      }
+      null
     ]
   }
 }

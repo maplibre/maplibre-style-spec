@@ -20,12 +20,11 @@ import {
     isGlobalPropertyConstant
 } from '../../../src/expression/compound_expression';
 import v8 from '../../../src/reference/v8.json' with {type: 'json'};
-import {RuntimeError} from '../../../src/expression/runtime_error';
 import type {Type} from '../../../src/expression/types';
 import type {Expression} from '../../../src/expression/expression';
 import {getGeometry} from '../../lib/geometry';
 import {deepEqual, stripPrecision} from '../../lib/json-diff';
-import {describe, expect, test} from 'vitest';
+import {describe, expect, test, vi} from 'vitest';
 
 const DECIMAL_SIGNIFICANT_FIGURES = 6;
 
@@ -226,9 +225,8 @@ function evaluateFixture(
                 ? []
                 : evaluateExpression(
                       fixture.inputs,
-                      expression.value as Pick<StyleExpression, 'evaluateWithoutErrorHandling'>,
-                      parsed.type,
-                      isFilter ? FILTER_ROOT_KEY : ROOT_KEY
+                      expression.value as Pick<StyleExpression, 'evaluate'>,
+                      parsed.type
                   )
     };
 }
@@ -254,9 +252,8 @@ function getCompilationErrorResult(
 
 function evaluateExpression(
     inputs: FixtureInput[],
-    expression: Pick<StyleExpression, 'evaluateWithoutErrorHandling'>,
-    type: Type,
-    rootKey: string
+    expression: Pick<StyleExpression, 'evaluate'>,
+    type: Type
 ): EvaluationOutput[] {
     const outputs: EvaluationOutput[] = [];
 
@@ -279,24 +276,25 @@ function evaluateExpression(
             }
         }
 
+        // Capture runtime errors because evaluate warns and returns the property default.
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         try {
-            let value = expression.evaluateWithoutErrorHandling(
+            const value = expression.evaluate(
                 input[0] as GlobalProperties,
                 feature as Feature,
                 featureState ?? {},
                 canonical as ICanonicalTileID,
                 availableImages ?? []
             );
-            if (type.kind === 'color') {
-                value = [value.r, value.g, value.b, value.a];
+            if (warn.mock.calls.length) {
+                outputs.push({error: warn.mock.calls[0][0]});
+            } else if (type.kind === 'color' && value !== null) {
+                outputs.push([value.r, value.g, value.b, value.a]);
+            } else {
+                outputs.push(value);
             }
-            outputs.push(value);
-        } catch (error) {
-            const path = error instanceof RuntimeError ? error.path : '';
-            const message = error instanceof RuntimeError ? error.toJSON() : error.message;
-            outputs.push({
-                error: `${rootKey}${path}: ${message}`
-            });
+        } finally {
+            warn.mockRestore();
         }
     }
     return outputs;
