@@ -6133,7 +6133,7 @@
 </table>
 <h3 id="fill-extrusion-roof-direction">fill-extrusion-roof-direction<a class="headerlink" href="#fill-extrusion-roof-direction" title="Permanent link">&para;</a></h3>
 <p><em><a href="#layout">Layout</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, 360]</code>. Units in degrees.</em></p>
-<p>Bearing of the main roof slope face in degrees clockwise from north, matching OSM <code>roof:direction</code>. When unset, the direction is derived from the roof frame.</p>
+<p>The direction in which the main roof slope descends, measured in degrees clockwise from north, matching OSM <code>roof:direction</code>. For example, <code>90</code> means the slope faces east. If omitted, the roof orientation is inferred from the building footprint, typically aligning the ridge with its longest axis.</p>
 <table>
 <thead>
 <tr>
@@ -6233,7 +6233,7 @@
 </table>
 <h3 id="fill-extrusion-roof-color">fill-extrusion-roof-color<a class="headerlink" href="#fill-extrusion-roof-color" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#color">color</a>. Disabled by <a href="#fill-extrusion-pattern"><code>fill-extrusion-pattern</code></a>. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
-<p>The color of roof surfaces. Matches <a href="../layers/#fill-extrusion-color"><code>fill-extrusion-color</code></a> if unspecified. Wall surfaces keep using <code>fill-extrusion-color</code>.</p>
+<p>The color of roof surfaces. Defaults to <a href="../layers/#fill-extrusion-color"><code>fill-extrusion-color</code></a>. Wall surfaces, including gable ends, keep their original color. The alpha component of the roof color is ignored. Use <a href="../layers/#fill-extrusion-opacity"><code>fill-extrusion-opacity</code></a> to set the opacity of both the roof and the walls.</p>
 <table>
 <thead>
 <tr>
@@ -6260,7 +6260,7 @@
 </table>
 <h3 id="fill-extrusion-roof-height">fill-extrusion-roof-height<a class="headerlink" href="#fill-extrusion-roof-height" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, ∞)</code>. Units in meters. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
-<p>Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of <code>0</code> means a zero-height roof.</p>
+<p>The vertical distance in meters from the eaves to the highest point of the roof. Increasing this value lowers the eaves without changing <a href="../layers/#fill-extrusion-height"><code>fill-extrusion-height</code></a>. The eaves cannot fall below <a href="../layers/#fill-extrusion-base"><code>fill-extrusion-base</code></a>. When omitted, the roof height is derived from the building footprint and roof shape. The exact calculation is implementation-defined. A value of <code>0</code> produces a flat roof. This property has no effect when <a href="../layers/#fill-extrusion-roof-shape"><code>fill-extrusion-roof-shape</code></a> is <code>flat</code>.</p>
 <table>
 <thead>
 <tr>
@@ -6378,7 +6378,7 @@
 </table>
 <h3 id="fill-extrusion-height">fill-extrusion-height<a class="headerlink" href="#fill-extrusion-height" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a>. Units in meters. Defaults to <code>0</code>. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
-<p>The height with which to extrude this layer. When <a href="../layers/#fill-extrusion-roof-shape"><code>fill-extrusion-roof-shape</code></a> is not <code>flat</code>, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.</p>
+<p>The height of the top of the extrusion, including the roof. For example, with a height of <code>12</code> meters and a <a href="../layers/#fill-extrusion-roof-height"><code>fill-extrusion-roof-height</code></a> of <code>3</code> meters, a gabled roof has eaves at <code>9</code> meters and a ridge at <code>12</code> meters. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.</p>
 <table>
 <thead>
 <tr>

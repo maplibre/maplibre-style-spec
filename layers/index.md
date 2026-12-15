@@ -601,7 +601,7 @@ The LOD2 roof shape used when extruding the fill. Values are a subset of Overtur
 
 *[Layout](<#layout>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, 360]`. Units in degrees.*
 
-Bearing of the main roof slope face in degrees clockwise from north, matching OSM `roof:direction`. When unset, the direction is derived from the roof frame.
+The direction in which the main roof slope descends, measured in degrees clockwise from north, matching OSM `roof:direction`. For example, `90` means the slope faces east. If omitted, the roof orientation is inferred from the building footprint, typically aligning the ridge with its longest axis.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
@@ -639,7 +639,7 @@ The base color of the extruded fill. The extrusion's surfaces will be shaded dif
 
 *[Paint](<#paint>) property. Optional [color](<https://maplibre.org/maplibre-style-spec/types/index.md#color>). Disabled by [`fill-extrusion-pattern`](<#fill-extrusion-pattern>). Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-The color of roof surfaces. Matches [`fill-extrusion-color`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-color>) if unspecified. Wall surfaces keep using `fill-extrusion-color`.
+The color of roof surfaces. Defaults to [`fill-extrusion-color`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-color>). Wall surfaces, including gable ends, keep their original color. The alpha component of the roof color is ignored. Use [`fill-extrusion-opacity`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-opacity>) to set the opacity of both the roof and the walls.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
@@ -650,7 +650,7 @@ The color of roof surfaces. Matches [`fill-extrusion-color`](<https://maplibre.o
 
 *[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, ∞)`. Units in meters. Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of `0` means a zero-height roof.
+The vertical distance in meters from the eaves to the highest point of the roof. Increasing this value lowers the eaves without changing [`fill-extrusion-height`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-height>). The eaves cannot fall below [`fill-extrusion-base`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-base>). When omitted, the roof height is derived from the building footprint and roof shape. The exact calculation is implementation-defined. A value of `0` produces a flat roof. This property has no effect when [`fill-extrusion-roof-shape`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-roof-shape>) is `flat`.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
@@ -698,7 +698,7 @@ Name of image in sprite to use for drawing images on extruded fills. Projected f
 
 *[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>). Units in meters. Defaults to `0`. Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-The height with which to extrude this layer. When [`fill-extrusion-roof-shape`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-roof-shape>) is not `flat`, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.
+The height of the top of the extrusion, including the roof. For example, with a height of `12` meters and a [`fill-extrusion-roof-height`](<https://maplibre.org/maplibre-style-spec/layers/index.md#fill-extrusion-roof-height>) of `3` meters, a gabled roof has eaves at `9` meters and a ridge at `12` meters. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
