@@ -3,6 +3,7 @@
 - Document how `fill-extrusion` roof height, direction, and color work and enlarge the labels in the roof shape illustration ([#2013](https://github.com/maplibre/maplibre-style-spec/issues/2013)) (by [@etnav](https://github.com/etnav))
 
 ### 🐞 Bug fixes
+- Report a `NaN` haystack in the `in` expression as an invalid haystack type instead of silently returning `false` (by [@MSedgeMC](https://github.com/MSedgeMC))
 - _...Add new stuff here..._
 
 ## 27.4.0

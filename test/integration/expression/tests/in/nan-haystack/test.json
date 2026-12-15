@@ -1,0 +1,39 @@
+{
+  "expression": [
+    "boolean",
+    [
+      "in",
+      "a",
+      [
+        "sqrt",
+        [
+          "get",
+          "x"
+        ]
+      ]
+    ]
+  ],
+  "inputs": [
+    [
+      {},
+      {
+        "properties": {
+          "x": -1
+        }
+      }
+    ]
+  ],
+  "expected": {
+    "compiled": {
+      "result": "success",
+      "isFeatureConstant": false,
+      "isZoomConstant": true,
+      "type": "boolean"
+    },
+    "outputs": [
+      {
+        "error": "layers[0].paint.some-property[1]: Expected second argument to be of type array or string, but found number instead."
+      }
+    ]
+  }
+}
