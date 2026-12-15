@@ -1,6 +1,6 @@
 ## main
 ### ✨ Features and improvements
-- _...Add new stuff here..._
+- Document how `fill-extrusion` roof height, direction, and color work and enlarge the labels in the roof shape illustration ([#2013](https://github.com/maplibre/maplibre-style-spec/issues/2013)) (by [@etnav](https://github.com/etnav))
 
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
