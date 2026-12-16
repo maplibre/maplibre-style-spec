@@ -1,5 +1,7 @@
 ## main
 ### ✨ Features and improvements
+- Add `heatmap-geometry-mode`, so a heatmap can spread lines along their length, and polygons along their outlines or over their area, instead of only at their vertices
+- _...Add new stuff here..._
 - Document how `fill-extrusion` roof height, direction, and color work and enlarge the labels in the roof shape illustration ([#2013](https://github.com/maplibre/maplibre-style-spec/issues/2013)) (by [@etnav](https://github.com/etnav))
 
 ### 🐞 Bug fixes
