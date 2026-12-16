@@ -1344,7 +1344,7 @@
       "minimum": 0,
       "maximum": 360,
       "units": "degrees",
-      "doc": "Bearing of the main roof slope face in degrees clockwise from north, matching OSM `roof:direction`. When unset, the direction is derived from the roof frame.",
+      "doc": "The direction in which the main roof slope descends, measured in degrees clockwise from north, matching OSM `roof:direction`. For example, `90` means the slope faces east. If omitted, the roof orientation is inferred from the building footprint, typically aligning the ridge with its longest axis.",
       "sdk-support": {
         "basic functionality": {
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
@@ -7294,7 +7294,7 @@
     },
     "fill-extrusion-roof-color": {
       "type": "color",
-      "doc": "The color of roof surfaces. Matches [`fill-extrusion-color`](layers/#fill-extrusion-color) if unspecified. Wall surfaces keep using `fill-extrusion-color`.",
+      "doc": "The color of roof surfaces. Defaults to [`fill-extrusion-color`](layers/#fill-extrusion-color). Wall surfaces, including gable ends, keep their original color. The alpha component of the roof color is ignored. Use [`fill-extrusion-opacity`](layers/#fill-extrusion-opacity) to set the opacity of both the roof and the walls.",
       "transition": true,
       "requires": [
         {
@@ -7327,7 +7327,7 @@
       "type": "number",
       "minimum": 0,
       "units": "meters",
-      "doc": "Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of `0` means a zero-height roof.",
+      "doc": "The vertical distance in meters from the eaves to the highest point of the roof. Increasing this value lowers the eaves without changing [`fill-extrusion-height`](layers/#fill-extrusion-height). The eaves cannot fall below [`fill-extrusion-base`](layers/#fill-extrusion-base). When omitted, the roof height is derived from the building footprint and roof shape. The exact calculation is implementation-defined. A value of `0` produces a flat roof. This property has no effect when [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is `flat`.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -7451,7 +7451,7 @@
       "type": "number",
       "default": 0,
       "units": "meters",
-      "doc": "The height with which to extrude this layer. When [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is not `flat`, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
+      "doc": "The height of the top of the extrusion, including the roof. For example, with a height of `12` meters and a [`fill-extrusion-roof-height`](layers/#fill-extrusion-roof-height) of `3` meters, a gabled roof has eaves at `9` meters and a ridge at `12` meters. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
