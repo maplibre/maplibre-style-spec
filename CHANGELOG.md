@@ -8,8 +8,9 @@
 ## 27.5.0
 
 ### ✨ Features and improvements
-- Add heatmap-geometry-mode for heatmaps of lines and polygons ([#2050](https://github.com/maplibre/maplibre-style-spec/pull/2050)) (by [@lemmingapex](https://github.com/lemmingapex))
-- Add `heatmap-geometry-mode`, so a heatmap can spread lines along their length, and polygons along their outlines or over their area, instead of only at their vertices ([#2071](https://github.com/maplibre/maplibre-style-spec/pull/2071)) (by [@etnav](https://github.com/etnav))
+
+- Add `heatmap-geometry-mode`, so a heatmap can spread lines along their length, and polygons along their outlines or over their area, instead of only at their vertices ([#2050](https://github.com/maplibre/maplibre-style-spec/pull/2050)) (by [@lemmingapex](https://github.com/lemmingapex))
+- Document how `fill-extrusion` roof height, direction, and color work and enlarge the labels in the roof shape illustration ([#2071](https://github.com/maplibre/maplibre-style-spec/pull/2071)) (by [@etnav](https://github.com/etnav))
 
 ## 27.4.0
 
