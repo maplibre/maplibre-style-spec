@@ -476,6 +476,28 @@ The opacity of the circle's stroke.
 
 ## Heatmap
 
+### heatmap-geometry-mode
+
+*[Layout](<#layout>) property. Optional [enum](<https://maplibre.org/maplibre-style-spec/types/index.md#enum>). Possible values: `point`, `line`, `polygon`. Defaults to `"point"`.*
+
+How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values follow the geometry types that the `geometry-type` expression returns, `Point`, `LineString` and `Polygon`, but are lowercase, with `line` for `LineString`.
+
+The same two overlapping squares, line and pair of points, drawn with each value:
+
+![The same features drawn with heatmap-geometry-mode set to point, line and polygon](<https://maplibre.org/maplibre-style-spec/assets/heatmap-geometry-mode.png>)
+
+- `point`: Every vertex of every feature is drawn as a point, so lines and polygon outlines contribute only at their vertices and the inside of a polygon contributes nothing.
+- `line`: Lines contribute along their whole length, spread by the same kernel as a point, so a long line adds `heatmap-weight` times `heatmap-intensity`. Polygons contribute along their outlines in the same way, as if each ring were a line. Points are drawn as with `point`.
+- `polygon`: Lines contribute as with `line`, and polygons over their whole area, spread by the same kernel as a point, so the inside of a large polygon adds `heatmap-weight` times `heatmap-intensity`. Points are drawn as with `point`.
+
+  ```json
+  "heatmap-geometry-mode": "polygon"
+  ```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9282](<https://github.com/maplibre/maplibre-gl-js/issues/9282>)) | ❌ ([\#5243](<https://github.com/maplibre/maplibre-native/issues/5243>)) | ❌ ([\#5243](<https://github.com/maplibre/maplibre-native/issues/5243>)) |
+
 ### visibility
 
 *[Layout](<#layout>) property. Optional [enum](<https://maplibre.org/maplibre-style-spec/types/index.md#enum>). Possible values: `visible`, `none`. Defaults to `"visible"`.*
@@ -494,7 +516,7 @@ Whether this layer is displayed.
 
 *[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[1, ∞)`. Units in pixels. Defaults to `30`. Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed.
+Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed. With `heatmap-geometry-mode` set to `line` or `polygon`, it is also the distance over which lines and the edges of polygons fade out.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
@@ -506,7 +528,7 @@ Radius of influence of one heatmap point in pixels. Increasing the value makes t
 
 *[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, ∞)`. Defaults to `1`. Supports [feature-state](<https://maplibre.org/maplibre-style-spec/expressions/index.md#feature-state>) and [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions.*
 
-A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering.
+A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering. With `heatmap-geometry-mode` set to `line` or `polygon`, the weight is spread along the length of each line and polygon outline, or over the area of each polygon, rather than given to each of their vertices: a longer line or a larger polygon covers more of the map, but no part of it is any denser.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |

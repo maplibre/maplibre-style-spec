@@ -967,6 +967,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#heatmap-geometry-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        heatmap-geometry-mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#visibility_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3334,6 +3345,17 @@
   
     <nav class="md-nav" aria-label="Heatmap">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#heatmap-geometry-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        heatmap-geometry-mode
+      </span>
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#visibility_3" class="md-nav__link">
@@ -5853,6 +5875,36 @@
 </tbody>
 </table>
 <h2 id="heatmap">Heatmap<a class="headerlink" href="#heatmap" title="Permanent link">&para;</a></h2>
+<h3 id="heatmap-geometry-mode">heatmap-geometry-mode<a class="headerlink" href="#heatmap-geometry-mode" title="Permanent link">&para;</a></h3>
+<p><em><a href="#layout">Layout</a> property. Optional <a href="../types/#enum">enum</a>. Possible values: <code>point</code>, <code>line</code>, <code>polygon</code>. Defaults to <code>"point"</code>.</em></p>
+<p>How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with <code>polygon</code>, along its outlines with <code>line</code>, and at its vertices with <code>point</code>. The values follow the geometry types that the <code>geometry-type</code> expression returns, <code>Point</code>, <code>LineString</code> and <code>Polygon</code>, but are lowercase, with <code>line</code> for <code>LineString</code>.</p>
+<p>The same two overlapping squares, line and pair of points, drawn with each value:</p>
+<p><img alt="The same features drawn with heatmap-geometry-mode set to point, line and polygon" src="../assets/heatmap-geometry-mode.png" /></p>
+<ul>
+<li><code>point</code>: Every vertex of every feature is drawn as a point, so lines and polygon outlines contribute only at their vertices and the inside of a polygon contributes nothing.</li>
+<li><code>line</code>: Lines contribute along their whole length, spread by the same kernel as a point, so a long line adds <code>heatmap-weight</code> times <code>heatmap-intensity</code>. Polygons contribute along their outlines in the same way, as if each ring were a line. Points are drawn as with <code>point</code>.</li>
+<li><code>polygon</code>: Lines contribute as with <code>line</code>, and polygons over their whole area, spread by the same kernel as a point, so the inside of a large polygon adds <code>heatmap-weight</code> times <code>heatmap-intensity</code>. Points are drawn as with <code>point</code>.
+<div class="language-json highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">"heatmap-geometry-mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"polygon"</span>
+</span></code></pre></div></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9282">#9282</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5243">#5243</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5243">#5243</a>)</td>
+</tr>
+</tbody>
+</table>
 <h3 id="visibility_3">visibility<a class="headerlink" href="#visibility_3" title="Permanent link">&para;</a></h3>
 <p><em><a href="#layout">Layout</a> property. Optional <a href="../types/#enum">enum</a>. Possible values: <code>visible</code>, <code>none</code>. Defaults to <code>"visible"</code>.</em></p>
 <p>Whether this layer is displayed.</p>
@@ -5886,7 +5938,7 @@
 </table>
 <h3 id="heatmap-radius">heatmap-radius<a class="headerlink" href="#heatmap-radius" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[1, ∞)</code>. Units in pixels. Defaults to <code>30</code>. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
-<p>Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed.</p>
+<p>Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed. With <code>heatmap-geometry-mode</code> set to <code>line</code> or <code>polygon</code>, it is also the distance over which lines and the edges of polygons fade out.</p>
 <table>
 <thead>
 <tr>
@@ -5919,7 +5971,7 @@
 </table>
 <h3 id="heatmap-weight">heatmap-weight<a class="headerlink" href="#heatmap-weight" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#number">number</a> in range <code>[0, ∞)</code>. Defaults to <code>1</code>. Supports <a href="../expressions/#feature-state">feature-state</a> and <a href="../expressions/#interpolate">interpolate</a> expressions.</em></p>
-<p>A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering.</p>
+<p>A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering. With <code>heatmap-geometry-mode</code> set to <code>line</code> or <code>polygon</code>, the weight is spread along the length of each line and polygon outline, or over the area of each polygon, rather than given to each of their vertices: a longer line or a larger polygon covers more of the map, but no part of it is any denser.</p>
 <table>
 <thead>
 <tr>
@@ -8207,7 +8259,7 @@
 <h3 id="text-variable-anchor">text-variable-anchor<a class="headerlink" href="#text-variable-anchor" title="Permanent link">&para;</a></h3>
 <p><em><a href="#layout">Layout</a> property. Optional <a href="../types/#array">array</a>. Requires <a href="#text-field"><code>text-field</code></a>. Requires <code>symbol-placement</code> to be <code>point</code>.</em></p>
 <p>To increase the chance of placing high-priority labels on the map, you can provide an array of <a href="../layers/#text-anchor"><code>text-anchor</code></a> locations: the renderer will attempt to place the label at each location, in order, before moving onto the next label. Use <code>text-justify: auto</code> to choose justification based on anchor position. To apply an offset, use the <a href="../layers/#text-radial-offset"><code>text-radial-offset</code></a> or the two-dimensional <a href="../layers/#text-offset"><code>text-offset</code></a>.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">"text-variable-anchor"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"center"</span><span class="p">,</span><span class="w"> </span><span class="s2">"left"</span><span class="p">,</span><span class="w"> </span><span class="s2">"right"</span><span class="p">]</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">"text-variable-anchor"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"center"</span><span class="p">,</span><span class="w"> </span><span class="s2">"left"</span><span class="p">,</span><span class="w"> </span><span class="s2">"right"</span><span class="p">]</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -8238,11 +8290,11 @@
 <p>To increase the chance of placing high-priority labels on the map, you can provide an array of <a href="../layers/#text-anchor"><code>text-anchor</code></a> locations, each paired with an offset value. The renderer will attempt to place the label at each location, in order, before moving on to the next location+offset. Use <code>text-justify: auto</code> to choose justification based on anchor position. </p>
 <p>The length of the array must be even, and must alternate between enum and point entries. i.e., each anchor location must be accompanied by a point, and that point defines the offset when the corresponding anchor location is used. Positive offset values indicate right and down, while negative values indicate left and up. Anchor locations may repeat, allowing the renderer to try multiple offsets to try and place a label using the same anchor. </p>
 <p>When present, this property takes precedence over <code>text-anchor</code>, <a href="../layers/#text-variable-anchor"><code>text-variable-anchor</code></a>, <a href="../layers/#text-offset"><code>text-offset</code></a>, and <a href="../layers/#text-radial-offset"><code>text-radial-offset</code></a>. </p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"text-variable-anchor-offset"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"top"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="s2">"left"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s2">"bottom"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"text-variable-anchor-offset"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"top"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="s2">"left"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s2">"bottom"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span>
 </span></code></pre></div>
 <p>When the renderer chooses the <code>top</code> anchor, <code>[0, 4]</code> will be used for <code>text-offset</code>; the text will be shifted down by 4 ems. </p>
 <p>When the renderer chooses the <code>left</code> anchor, <code>[3, 0]</code> will be used for <code>text-offset</code>; the text will be shifted right by 3 ems.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">"text-variable-anchor-offset"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"top"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="s2">"left"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s2">"bottom"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]]</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">"text-variable-anchor-offset"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"top"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="s2">"left"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="s2">"bottom"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]]</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -9875,15 +9927,15 @@
 <h3 id="color-relief-color">color-relief-color<a class="headerlink" href="#color-relief-color" title="Permanent link">&para;</a></h3>
 <p><em><a href="#paint">Paint</a> property. Optional <a href="../types/#color">color</a>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions.</em></p>
 <p>Defines the color of each pixel based on its elevation. Should be an expression that uses the <a href="../expressions/#elevation"><code>elevation</code></a> expression as input.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">"color-relief-color"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="s2">"interpolate"</span><span class="p">,</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="p">[</span><span class="s2">"linear"</span><span class="p">],</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="p">[</span><span class="s2">"elevation"</span><span class="p">],</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="s2">"black"</span><span class="p">,</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="mi">8849</span><span class="p">,</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="s2">"white"</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">]</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">"color-relief-color"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="s2">"interpolate"</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="p">[</span><span class="s2">"linear"</span><span class="p">],</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="p">[</span><span class="s2">"elevation"</span><span class="p">],</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="s2">"black"</span><span class="p">,</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="mi">8849</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="s2">"white"</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">]</span>
 </span></code></pre></div>
 <table>
 <thead>
