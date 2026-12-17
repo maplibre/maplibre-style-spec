@@ -9,9 +9,6 @@
 ### ✨ Features and improvements
 - Add `light.ambient-color` and `light.ambient-intensity` properties to configure ambient lighting independently of the directional light ([#2053](https://github.com/maplibre/maplibre-style-spec/pull/2053)) (by [@Raphy177](https://github.com/Raphy177))
 
-### 🐞 Bug fixes
-- Fix 27.5.0 changelog entries ([#2073](https://github.com/maplibre/maplibre-style-spec/pull/2073)) (by [@CommanderStorm](https://github.com/CommanderStorm))
-
 ## 27.5.0
 
 ### ✨ Features and improvements
