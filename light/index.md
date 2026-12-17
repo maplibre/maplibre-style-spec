@@ -54,7 +54,7 @@ Color tint for lighting extruded geometries.
 
 *Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, 1]`. Defaults to `0.5`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast.
+Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast. Controls the directional light; ambient lighting can be overridden independently with `ambient-intensity`.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
@@ -74,3 +74,31 @@ Intensity of shadows cast by the light (on a scale from 0 to 1). Higher numbers 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
 | basic functionality | ❌ ([\#8830](<https://github.com/maplibre/maplibre-gl-js/issues/8830>)) | ❌ ([\#4802](<https://github.com/maplibre/maplibre-native/issues/4802>)) | ❌ ([\#4802](<https://github.com/maplibre/maplibre-native/issues/4802>)) |
+
+## ambient-color
+
+*Optional [color](<https://maplibre.org/maplibre-style-spec/types/index.md#color>). Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
+
+Color tint for ambient lighting. Defaults to `color` if unspecified.
+
+```json
+"ambient-color": "#3a4a7a"
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9299](<https://github.com/maplibre/maplibre-gl-js/issues/9299>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) |
+
+## ambient-intensity
+
+*Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, 1]`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
+
+Intensity of ambient lighting (on a scale from 0 to 1). Defaults to `1 - intensity` if unspecified.
+
+```json
+"ambient-intensity": 0.3
+```
+
+| SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
+| --- | --- | --- | --- |
+| basic functionality | ❌ ([\#9299](<https://github.com/maplibre/maplibre-gl-js/issues/9299>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) |

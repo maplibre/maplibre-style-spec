@@ -538,6 +538,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ambient-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ambient-color
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ambient-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ambient-intensity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -901,6 +923,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ambient-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ambient-color
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ambient-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ambient-intensity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1016,7 +1060,7 @@
 </table>
 <h2 id="intensity">intensity<a class="headerlink" href="#intensity" title="Permanent link">&para;</a></h2>
 <p><em>Optional <a href="../types/#number">number</a> in range <code>[0, 1]</code>. Defaults to <code>0.5</code>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
-<p>Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast.</p>
+<p>Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast. Controls the directional light; ambient lighting can be overridden independently with <code>ambient-intensity</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1061,6 +1105,52 @@
 <td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/8830">#8830</a>)</td>
 <td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4802">#4802</a>)</td>
 <td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/4802">#4802</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ambient-color">ambient-color<a class="headerlink" href="#ambient-color" title="Permanent link">&para;</a></h2>
+<p><em>Optional <a href="../types/#color">color</a>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>Color tint for ambient lighting. Defaults to <code>color</code> if unspecified.</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">"ambient-color"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#3a4a7a"</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9299">#9299</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5251">#5251</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5251">#5251</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ambient-intensity">ambient-intensity<a class="headerlink" href="#ambient-intensity" title="Permanent link">&para;</a></h2>
+<p><em>Optional <a href="../types/#number">number</a> in range <code>[0, 1]</code>. Supports <a href="../expressions/#interpolate">interpolate</a> expressions. <a href="../transition/">Transitionable</a>.</em></p>
+<p>Intensity of ambient lighting (on a scale from 0 to 1). Defaults to <code>1 - intensity</code> if unspecified.</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">"ambient-intensity"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>SDK Support</th>
+<th>MapLibre GL JS</th>
+<th>MapLibre Native<br>Android</th>
+<th>MapLibre Native<br>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basic functionality</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-gl-js/issues/9299">#9299</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5251">#5251</a>)</td>
+<td>❌ (<a href="https://github.com/maplibre/maplibre-native/issues/5251">#5251</a>)</td>
 </tr>
 </tbody>
 </table>
