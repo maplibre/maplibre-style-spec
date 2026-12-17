@@ -46,6 +46,8 @@ type ExpressionFixture = {
     expression: any[];
     inputs?: FixtureInput[];
     globalState?: Record<string, any>;
+    /** Evaluate as renderers do, falling back to the property's default when the expression has no value. */
+    useDefault?: boolean;
     expected?: FixtureResult;
 };
 
@@ -226,9 +228,13 @@ function evaluateFixture(
                 ? []
                 : evaluateExpression(
                       fixture.inputs,
-                      expression.value as Pick<StyleExpression, 'evaluateWithoutErrorHandling'>,
+                      expression.value as Pick<
+                          StyleExpression,
+                          'evaluate' | 'evaluateWithoutErrorHandling'
+                      >,
                       parsed.type,
-                      isFilter ? FILTER_ROOT_KEY : ROOT_KEY
+                      isFilter ? FILTER_ROOT_KEY : ROOT_KEY,
+                      fixture.useDefault
                   )
     };
 }
@@ -254,9 +260,10 @@ function getCompilationErrorResult(
 
 function evaluateExpression(
     inputs: FixtureInput[],
-    expression: Pick<StyleExpression, 'evaluateWithoutErrorHandling'>,
+    expression: Pick<StyleExpression, 'evaluate' | 'evaluateWithoutErrorHandling'>,
     type: Type,
-    rootKey: string
+    rootKey: string,
+    useDefault?: boolean
 ): EvaluationOutput[] {
     const outputs: EvaluationOutput[] = [];
 
@@ -280,13 +287,21 @@ function evaluateExpression(
         }
 
         try {
-            let value = expression.evaluateWithoutErrorHandling(
-                input[0] as GlobalProperties,
-                feature as Feature,
-                featureState ?? {},
-                canonical as ICanonicalTileID,
-                availableImages ?? []
-            );
+            let value = useDefault
+                ? expression.evaluate(
+                      input[0] as GlobalProperties,
+                      feature as Feature,
+                      featureState ?? {},
+                      canonical as ICanonicalTileID,
+                      availableImages ?? []
+                  )
+                : expression.evaluateWithoutErrorHandling(
+                      input[0] as GlobalProperties,
+                      feature as Feature,
+                      featureState ?? {},
+                      canonical as ICanonicalTileID,
+                      availableImages ?? []
+                  );
             if (type.kind === 'color') {
                 value = [value.r, value.g, value.b, value.a];
             }
