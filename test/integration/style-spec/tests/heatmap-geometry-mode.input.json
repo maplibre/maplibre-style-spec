@@ -1,0 +1,62 @@
+{
+  "version": 8,
+  "sources": {
+    "storms": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "valid-point",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry-mode": "point"
+      }
+    },
+    {
+      "id": "valid-line",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry-mode": "line"
+      }
+    },
+    {
+      "id": "valid-polygon",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry-mode": "polygon"
+      }
+    },
+    {
+      "id": "geometry-type-capitalization",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry-mode": "Polygon"
+      }
+    },
+    {
+      "id": "mode-from-feature",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry-mode": ["get", "mode"]
+      }
+    },
+    {
+      "id": "mode-by-zoom",
+      "type": "heatmap",
+      "source": "storms",
+      "layout": {
+        "heatmap-geometry-mode": ["step", ["zoom"], "point", 8, "polygon"]
+      }
+    }
+  ]
+}

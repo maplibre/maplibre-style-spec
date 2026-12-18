@@ -1173,6 +1173,31 @@
     }
   },
   "layout_heatmap": {
+    "heatmap-geometry-mode": {
+      "type": "enum",
+      "values": {
+        "point": {
+          "doc": "Every vertex of every feature is drawn as a point, so lines and polygon outlines contribute only at their vertices and the inside of a polygon contributes nothing."
+        },
+        "line": {
+          "doc": "Lines contribute along their whole length, spread by the same kernel as a point, so a long line adds `heatmap-weight` times `heatmap-intensity`. Polygons contribute along their outlines in the same way, as if each ring were a line. Points are drawn as with `point`."
+        },
+        "polygon": {
+          "doc": "Lines contribute as with `line`, and polygons over their whole area, spread by the same kernel as a point, so the inside of a large polygon adds `heatmap-weight` times `heatmap-intensity`. Points are drawn as with `point`."
+        }
+      },
+      "default": "point",
+      "doc": "How lines and polygons contribute to the heatmap. Each feature is spread out as geometry of at most this type: a polygon contributes over its area with `polygon`, along its outlines with `line`, and at its vertices with `point`. The values follow the geometry types that the `geometry-type` expression returns, `Point`, `LineString` and `Polygon`, but are lowercase, with `line` for `LineString`.\n\nThe same two overlapping squares, line and pair of points, drawn with each value:\n\n![The same features drawn with heatmap-geometry-mode set to point, line and polygon](assets/heatmap-geometry-mode.png)",
+      "example": "polygon",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9282",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5243",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5243"
+        }
+      },
+      "property-type": "constant"
+    },
     "visibility": {
       "type": "enum",
       "values": {
@@ -1319,7 +1344,7 @@
       "minimum": 0,
       "maximum": 360,
       "units": "degrees",
-      "doc": "Bearing of the main roof slope face in degrees clockwise from north, matching OSM `roof:direction`. When unset, the direction is derived from the roof frame.",
+      "doc": "The direction in which the main roof slope descends, measured in degrees clockwise from north, matching OSM `roof:direction`. For example, `90` means the slope faces east. If omitted, the roof orientation is inferred from the building footprint, typically aligning the ridge with its longest axis.",
       "sdk-support": {
         "basic functionality": {
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
@@ -6564,7 +6589,7 @@
         ]
       },
       "transition": true,
-      "doc": "Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast.",
+      "doc": "Intensity of lighting (on a scale from 0 to 1). Higher numbers will present as more extreme contrast. Controls the directional light; ambient lighting can be overridden independently with `ambient-intensity`.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.27.0",
@@ -6598,6 +6623,48 @@
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/8830",
           "android": "https://github.com/maplibre/maplibre-native/issues/4802",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4802"
+        }
+      }
+    },
+    "ambient-color": {
+      "type": "color",
+      "property-type": "data-constant",
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "transition": true,
+      "doc": "Color tint for ambient lighting. Defaults to `color` if unspecified.",
+      "example": "#3a4a7a",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9299",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5251",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5251"
+        }
+      }
+    },
+    "ambient-intensity": {
+      "type": "number",
+      "property-type": "data-constant",
+      "minimum": 0,
+      "maximum": 1,
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "transition": true,
+      "doc": "Intensity of ambient lighting (on a scale from 0 to 1). Defaults to `1 - intensity` if unspecified.",
+      "example": 0.3,
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9299",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5251",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5251"
         }
       }
     }
@@ -7269,7 +7336,7 @@
     },
     "fill-extrusion-roof-color": {
       "type": "color",
-      "doc": "The color of roof surfaces. Matches [`fill-extrusion-color`](layers/#fill-extrusion-color) if unspecified. Wall surfaces keep using `fill-extrusion-color`.",
+      "doc": "The color of roof surfaces. Defaults to [`fill-extrusion-color`](layers/#fill-extrusion-color). Wall surfaces, including gable ends, keep their original color. The alpha component of the roof color is ignored. Use [`fill-extrusion-opacity`](layers/#fill-extrusion-opacity) to set the opacity of both the roof and the walls.",
       "transition": true,
       "requires": [
         {
@@ -7302,7 +7369,7 @@
       "type": "number",
       "minimum": 0,
       "units": "meters",
-      "doc": "Height of the roof in meters, from the eave line to the highest point of the roof. When unset, a default height is derived from the roof frame and a per-shape pitch. A value of `0` means a zero-height roof.",
+      "doc": "The vertical distance in meters from the eaves to the highest point of the roof. Increasing this value lowers the eaves without changing [`fill-extrusion-height`](layers/#fill-extrusion-height). The eaves cannot fall below [`fill-extrusion-base`](layers/#fill-extrusion-base). When omitted, the roof height is derived from the building footprint and roof shape. The exact calculation is implementation-defined. A value of `0` produces a flat roof. This property has no effect when [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is `flat`.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -7426,7 +7493,7 @@
       "type": "number",
       "default": 0,
       "units": "meters",
-      "doc": "The height with which to extrude this layer. When [`fill-extrusion-roof-shape`](layers/#fill-extrusion-roof-shape) is not `flat`, this is the height of the top of the roof. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
+      "doc": "The height of the top of the extrusion, including the roof. For example, with a height of `12` meters and a [`fill-extrusion-roof-height`](layers/#fill-extrusion-roof-height) of `3` meters, a gabled roof has eaves at `9` meters and a ridge at `12` meters. Negative values extrude below ground level, so a floor that is entirely underground can be expressed.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
@@ -8462,7 +8529,7 @@
       "minimum": 1,
       "transition": true,
       "units": "pixels",
-      "doc": "Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed.",
+      "doc": "Radius of influence of one heatmap point in pixels. Increasing the value makes the heatmap smoother, but less detailed. With `heatmap-geometry-mode` set to `line` or `polygon`, it is also the distance over which lines and the edges of polygons fade out.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
@@ -8495,7 +8562,7 @@
       "default": 1,
       "minimum": 0,
       "transition": false,
-      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering.",
+      "doc": "A measure of how much an individual point contributes to the heatmap. A value of 10 would be equivalent to having 10 points of weight 1 in the same spot. Especially useful when combined with clustering. With `heatmap-geometry-mode` set to `line` or `polygon`, the weight is spread along the length of each line and polygon outline, or over the area of each polygon, rather than given to each of their vertices: a longer line or a larger polygon covers more of the map, but no part of it is any denser.",
       "sdk-support": {
         "basic functionality": {
           "js": "0.41.0",
