@@ -8,9 +8,7 @@ import {
     convertFunction,
     toString,
     ICanonicalTileID,
-    StylePropertyExpression,
     StylePropertySpecification,
-    StyleExpression,
     GlobalProperties,
     Feature
 } from '../../../src';
@@ -20,9 +18,10 @@ import {
     isGlobalPropertyConstant
 } from '../../../src/expression/compound_expression';
 import v8 from '../../../src/reference/v8.json' with {type: 'json'};
+import type {Type} from '../../../src/expression/types';
 import {getGeometry} from '../../lib/geometry';
 import {deepEqual, stripPrecision} from '../../lib/json-diff';
-import {describe, expect, test, vi} from 'vitest';
+import {assert, describe, expect, test, vi} from 'vitest';
 
 const DECIMAL_SIGNIFICANT_FIGURES = 6;
 
@@ -189,28 +188,32 @@ function evaluateFixture(
     spec: StylePropertySpecification | FilterSpec
 ): FixtureResult {
     const isFilter = isFilterSpec(spec);
-    const expression = isFilter
-        ? createExpression(
-              fixture.expression,
-              FILTER_ROOT_KEY,
-              v8.filter as StylePropertySpecification,
-              fixture.globalState
-          )
-        : createPropertyExpression(
-              isFunction(fixture.expression)
-                  ? convertFunction(fixture.expression, spec)
-                  : fixture.expression,
-              ROOT_KEY,
-              spec,
-              fixture.globalState
-          );
+    const rootKey = isFilter ? FILTER_ROOT_KEY : ROOT_KEY;
+    const propertySpec = isFilter ? (v8.filter as StylePropertySpecification) : spec;
+    const expressionInput =
+        !isFilter && isFunction(fixture.expression)
+            ? convertFunction(fixture.expression, propertySpec)
+            : fixture.expression;
+    const compile = () =>
+        isFilter
+            ? createExpression(expressionInput, rootKey, propertySpec, fixture.globalState)
+            : createPropertyExpression(expressionInput, rootKey, propertySpec, fixture.globalState);
+    const expression = compile();
 
     if (expression.result === 'error') {
         return {
             compiled: getCompilationErrorResult(expression.value)
         };
     }
-    const parsed = getStyleExpression(expression.value).expression;
+    // createPropertyExpression starts with this same parse, so it has already succeeded.
+    const styleExpression = createExpression(
+        expressionInput,
+        rootKey,
+        propertySpec,
+        fixture.globalState
+    );
+    assert(styleExpression.result === 'success');
+    const parsed = styleExpression.value.expression;
     return {
         compiled: {
             result: 'success',
@@ -219,16 +222,10 @@ function evaluateFixture(
             type: toString(parsed.type)
         },
         outputs:
-            fixture.inputs === undefined ? [] : evaluateExpression(fixture.inputs, expression.value)
+            fixture.inputs === undefined
+                ? []
+                : evaluateExpression(fixture.inputs, compile, parsed.type)
     };
-}
-
-/** The style expression that evaluates a compiled filter or property value. */
-function getStyleExpression(compiled: StyleExpression | StylePropertyExpression): StyleExpression {
-    return compiled instanceof StyleExpression
-        ? compiled
-        : (compiled as StylePropertyExpression & {_styleExpression: StyleExpression})
-              ._styleExpression;
 }
 
 function getCompilationErrorResult(
@@ -245,10 +242,11 @@ function getCompilationErrorResult(
 
 function evaluateExpression(
     inputs: FixtureInput[],
-    expression: StyleExpression | StylePropertyExpression
+    compile: () =>
+        | ReturnType<typeof createExpression>
+        | ReturnType<typeof createPropertyExpression>,
+    type: Type
 ): EvaluationOutput[] {
-    const styleExpression = getStyleExpression(expression);
-    const {type} = styleExpression.expression;
     const outputs: EvaluationOutput[] = [];
 
     for (const input of inputs) {
@@ -270,11 +268,12 @@ function evaluateExpression(
             }
         }
 
-        // Let evaluate warn for each input, even when the same error has already occurred.
-        styleExpression._warningHistory = {};
+        // Compile a fresh expression so repeated errors warn for each input.
+        const expression = compile();
+        assert(expression.result === 'success');
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         try {
-            const value = expression.evaluate(
+            const value = expression.value.evaluate(
                 input[0] as GlobalProperties,
                 feature as Feature,
                 featureState ?? {},
