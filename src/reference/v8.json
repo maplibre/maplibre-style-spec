@@ -774,6 +774,22 @@
       "default": false,
       "doc": "Whether to calculate line distance metrics. This is required for line layers that specify [`line-gradient`](layers/#line-gradient) values."
     },
+    "heightMode": {
+      "type": "enum",
+      "values": {
+        "none": {
+          "doc": "Z coordinates are ignored."
+        },
+        "ground": {
+          "doc": "Z coordinates are meters above the terrain, or above zero without terrain."
+        },
+        "absolute": {
+          "doc": "Z coordinates are meters above zero."
+        }
+      },
+      "default": "none",
+      "doc": "How to draw the Z coordinates of positions. Only `line` layers read them for now, and support for `circle` and `symbol` layers is planned. A position without a Z coordinate has a height of 0."
+    },
     "generateId": {
       "type": "boolean",
       "default": false,
