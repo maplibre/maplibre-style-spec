@@ -20,8 +20,6 @@ import {
     isGlobalPropertyConstant
 } from '../../../src/expression/compound_expression';
 import v8 from '../../../src/reference/v8.json' with {type: 'json'};
-import type {Type} from '../../../src/expression/types';
-import type {Expression} from '../../../src/expression/expression';
 import {getGeometry} from '../../lib/geometry';
 import {deepEqual, stripPrecision} from '../../lib/json-diff';
 import {describe, expect, test, vi} from 'vitest';
@@ -212,7 +210,7 @@ function evaluateFixture(
             compiled: getCompilationErrorResult(expression.value)
         };
     }
-    const parsed = getParsedExpression(expression.value);
+    const parsed = getStyleExpression(expression.value).expression;
     return {
         compiled: {
             result: 'success',
@@ -221,21 +219,16 @@ function evaluateFixture(
             type: toString(parsed.type)
         },
         outputs:
-            fixture.inputs === undefined
-                ? []
-                : evaluateExpression(
-                      fixture.inputs,
-                      expression.value as Pick<StyleExpression, 'evaluate'>,
-                      parsed.type
-                  )
+            fixture.inputs === undefined ? [] : evaluateExpression(fixture.inputs, expression.value)
     };
 }
 
-/** The parsed expression that a compiled filter or property value evaluates. */
-function getParsedExpression(compiled: StyleExpression | StylePropertyExpression): Expression {
+/** The style expression that evaluates a compiled filter or property value. */
+function getStyleExpression(compiled: StyleExpression | StylePropertyExpression): StyleExpression {
     return compiled instanceof StyleExpression
-        ? compiled.expression
-        : ((compiled as any)._styleExpression as StyleExpression).expression;
+        ? compiled
+        : (compiled as StylePropertyExpression & {_styleExpression: StyleExpression})
+              ._styleExpression;
 }
 
 function getCompilationErrorResult(
@@ -252,9 +245,10 @@ function getCompilationErrorResult(
 
 function evaluateExpression(
     inputs: FixtureInput[],
-    expression: Pick<StyleExpression, 'evaluate'>,
-    type: Type
+    expression: StyleExpression | StylePropertyExpression
 ): EvaluationOutput[] {
+    const styleExpression = getStyleExpression(expression);
+    const {type} = styleExpression.expression;
     const outputs: EvaluationOutput[] = [];
 
     for (const input of inputs) {
@@ -276,7 +270,8 @@ function evaluateExpression(
             }
         }
 
-        // Capture runtime errors because evaluate warns and returns the property default.
+        // Let evaluate warn for each input, even when the same error has already occurred.
+        styleExpression._warningHistory = {};
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         try {
             const value = expression.evaluate(

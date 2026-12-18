@@ -84,12 +84,18 @@
       {
         "error": "layers[0].paint.some-property: Expected value to be of type boolean, but found string instead."
       },
-      null,
+      {
+        "error": "layers[0].paint.some-property: Expected value to be of type boolean, but found string instead."
+      },
       {
         "error": "layers[0].paint.some-property: Expected value to be of type boolean, but found number instead."
       },
-      null,
-      null
+      {
+        "error": "layers[0].paint.some-property: Expected value to be of type boolean, but found number instead."
+      },
+      {
+        "error": "layers[0].paint.some-property: Expected value to be of type boolean, but found null instead."
+      }
     ]
   }
 }

@@ -67,7 +67,9 @@
       {
         "error": "layers[0].paint.some-property: Expected first argument to be of type array or string, but found object instead."
       },
-      null
+      {
+        "error": "layers[0].paint.some-property: Expected first argument to be of type array or string, but found null instead."
+      }
     ]
   }
 }

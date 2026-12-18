@@ -48,7 +48,9 @@
       {
         "error": "layers[0].paint.some-property[1]: Expected first argument to be of type boolean, string, number or null, but found object instead."
       },
-      null
+      {
+        "error": "layers[0].paint.some-property[1]: Expected first argument to be of type boolean, string, number or null, but found object instead."
+      }
     ]
   }
 }
