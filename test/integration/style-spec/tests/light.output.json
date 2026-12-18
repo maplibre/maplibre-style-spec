@@ -33,5 +33,10 @@
     "message": "ambient-intensity: -0.5 is less than the minimum value 0",
     "severity": "error",
     "line": 16
+  },
+  {
+    "message": "ground-intensity: 1.5 is greater than the maximum value 1",
+    "severity": "error",
+    "line": 17
   }
 ]

@@ -1,5 +1,6 @@
 ## main
 ### ✨ Features and improvements
+- Add `light.ground-intensity` property to apply global lighting to ground layers
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
