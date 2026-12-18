@@ -1,6 +1,7 @@
 ## main
 ### ✨ Features and improvements
 - _...Add new stuff here..._
+- Add `heightMode` to GeoJSON sources, so line layers can draw their Z coordinates above the terrain or above the zero height of its DEM
 
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
