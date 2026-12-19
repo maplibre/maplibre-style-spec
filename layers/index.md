@@ -757,21 +757,21 @@ Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If 
 
 *[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, 1]`. Defaults to `0`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.
+Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#6482](<https://github.com/maplibre/maplibre-gl-js/issues/6482>)) | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) |
+| basic functionality | 6.23.0 | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) |
 
 ### fill-extrusion-ambient-occlusion-wall-radius
 
 *[Paint](<#paint>) property. Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, ∞)`. Units in meters. Defaults to `3`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.
+Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#6482](<https://github.com/maplibre/maplibre-gl-js/issues/6482>)) | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) |
+| basic functionality | 6.23.0 | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) | ❌ ([\#4856](<https://github.com/maplibre/maplibre-native/issues/4856>)) |
 
 ### fill-extrusion-ambient-occlusion-ground-intensity
 

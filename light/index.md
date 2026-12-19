@@ -87,7 +87,7 @@ Color tint for ambient lighting. Defaults to `color` if unspecified.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#9299](<https://github.com/maplibre/maplibre-gl-js/issues/9299>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) |
+| basic functionality | 6.23.0 | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) |
 
 ## ambient-intensity
 
@@ -101,4 +101,4 @@ Intensity of ambient lighting (on a scale from 0 to 1). Defaults to `1 - intensi
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#9299](<https://github.com/maplibre/maplibre-gl-js/issues/9299>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) |
+| basic functionality | 6.23.0 | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) | ❌ ([\#5251](<https://github.com/maplibre/maplibre-native/issues/5251>)) |

@@ -2323,7 +2323,7 @@ Example:
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
-| basic functionality | ❌ ([\#9321](<https://github.com/maplibre/maplibre-gl-js/issues/9321>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
+| basic functionality | 6.23.0 | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) | ❌ ([\#4077](<https://github.com/maplibre/maplibre-native/issues/4077>)) |
 
 ## Heatmap
 
