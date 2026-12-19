@@ -5202,7 +5202,7 @@
         "group": "Camera",
         "sdk-support": {
           "basic functionality": {
-            "js": "https://github.com/maplibre/maplibre-gl-js/issues/9321",
+            "js": "6.23.0",
             "android": "https://github.com/maplibre/maplibre-native/issues/4077",
             "ios": "https://github.com/maplibre/maplibre-native/issues/4077"
           }
@@ -6640,7 +6640,7 @@
       "example": "#3a4a7a",
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9299",
+          "js": "6.23.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/5251",
           "ios": "https://github.com/maplibre/maplibre-native/issues/5251"
         }
@@ -6662,7 +6662,7 @@
       "example": 0.3,
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9299",
+          "js": "6.23.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/5251",
           "ios": "https://github.com/maplibre/maplibre-native/issues/5251"
         }
@@ -7598,11 +7598,11 @@
       "default": 0,
       "minimum": 0,
       "maximum": 1,
-      "doc": "Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "doc": "Intensity of the ambient occlusion darkening applied to the walls of extruded geometries, where `0` disables the effect and `1` is the strongest darkening. **Note:** this property is experimental and may change or be removed in a future minor release without notice.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "js": "6.23.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4856",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
         }
@@ -7620,11 +7620,11 @@
       "default": 3,
       "minimum": 0,
       "units": "meters",
-      "doc": "Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice. It is not yet implemented in any SDK.",
+      "doc": "Radius of the ambient occlusion effect applied to the walls of extruded geometries, i.e. the distance over which the darkening fades out. Has no visible effect when `fill-extrusion-ambient-occlusion-wall-intensity` is `0`. **Note:** this property is experimental and may change or be removed in a future minor release without notice.",
       "transition": true,
       "sdk-support": {
         "basic functionality": {
-          "js": "https://github.com/maplibre/maplibre-gl-js/issues/6482",
+          "js": "6.23.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4856",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4856"
         }
