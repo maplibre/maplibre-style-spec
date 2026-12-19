@@ -50,22 +50,24 @@ The base color at the horizon.
 
 *Optional [color](<https://maplibre.org/maplibre-style-spec/types/index.md#color>). Defaults to `"#ffffff"`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-The base color for the fog. Requires 3D terrain.
+The base color for the fog.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
 | basic functionality | 4.5.0 | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) |
+| without terrain | 6.22.0 | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 6.1.0 | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) |
 
 ## fog-ground-blend
 
 *Optional [number](<https://maplibre.org/maplibre-style-spec/types/index.md#number>) in range `[0, 1]`. Defaults to `0.5`. Supports [interpolate](<https://maplibre.org/maplibre-style-spec/expressions/index.md#interpolate>) expressions. [Transitionable](<https://maplibre.org/maplibre-style-spec/transition/index.md>).*
 
-How to blend the fog over the 3D terrain. Where 0 is the map center and 1 is the horizon.
+How to blend the fog over the ground. Where 0 is the map center and 1 is the horizon.
 
 | SDK Support | MapLibre GL JS | MapLibre Native<br>Android | MapLibre Native<br>iOS |
 | --- | --- | --- | --- |
 | basic functionality | 4.5.0 | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) |
+| without terrain | 6.22.0 | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) |
 | [`global-state`](<https://maplibre.org/maplibre-style-spec/expressions/index.md#global-state>) expression | 6.1.0 | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) | ❌ ([\#4414](<https://github.com/maplibre/maplibre-native/issues/4414>)) |
 
 ## horizon-fog-blend
