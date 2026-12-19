@@ -1,6 +1,11 @@
 {
   "version": 8,
   "sources": {
+    "none": {
+      "type": "geojson",
+      "data": "/test/integration/data/places.geojson",
+      "heightMode": "none"
+    },
     "ground": {
       "type": "geojson",
       "data": "/test/integration/data/places.geojson",

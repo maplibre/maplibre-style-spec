@@ -788,7 +788,7 @@
         }
       },
       "default": "none",
-      "doc": "How to draw the Z coordinates of positions. Only `line` layers read them for now, and support for `circle` and `symbol` layers is planned. A position without a Z coordinate has a height of 0."
+      "doc": "Experimental. How to draw the Z coordinates of positions. Only `line` layers read them for now, and support for `circle` and `symbol` layers is planned. A position without a Z coordinate has a height of 0."
     },
     "generateId": {
       "type": "boolean",
