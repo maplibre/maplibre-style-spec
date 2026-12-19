@@ -4,6 +4,7 @@
 - Add experimental `heightMode` to GeoJSON sources, so `line` layers can draw their Z coordinates as meters above the terrain or above zero ([#2077](https://github.com/maplibre/maplibre-style-spec/pull/2077)) (by [@lucaswoj](https://github.com/lucaswoj))
 
 ### 🐞 Bug fixes
+- Report a `NaN` haystack in the `in` expression as an invalid haystack type instead of silently returning `false` (by [@MSedgeMC](https://github.com/MSedgeMC))
 - _...Add new stuff here..._
 
 ## 27.6.0

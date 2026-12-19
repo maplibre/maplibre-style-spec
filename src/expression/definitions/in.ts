@@ -51,7 +51,9 @@ export class In implements Expression {
         const needle = this.needle.evaluate(ctx) as any;
         const haystack = this.haystack.evaluate(ctx) as any;
 
-        if (!haystack) return false;
+        // Falsy haystacks are treated as empty for backwards compatibility,
+        // except for NaN: it is a number, so the type check below must report it.
+        if (!haystack && !Number.isNaN(haystack)) return false;
 
         if (!isValidNativeType(needle, ['boolean', 'string', 'number', 'null'])) {
             throw new RuntimeError(
