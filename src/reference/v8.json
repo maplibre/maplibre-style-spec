@@ -6731,10 +6731,15 @@
         ]
       },
       "transition": true,
-      "doc": "The base color for the fog. Requires 3D terrain.",
+      "doc": "The base color for the fog.",
       "sdk-support": {
         "basic functionality": {
           "js": "4.5.0",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
+        },
+        "without terrain": {
+          "js": "6.22.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
@@ -6758,10 +6763,15 @@
         ]
       },
       "transition": true,
-      "doc": "How to blend the fog over the 3D terrain. Where 0 is the map center and 1 is the horizon.",
+      "doc": "How to blend the fog over the ground. Where 0 is the map center and 1 is the horizon.",
       "sdk-support": {
         "basic functionality": {
           "js": "4.5.0",
+          "android": "https://github.com/maplibre/maplibre-native/issues/4414",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
+        },
+        "without terrain": {
+          "js": "6.22.0",
           "android": "https://github.com/maplibre/maplibre-native/issues/4414",
           "ios": "https://github.com/maplibre/maplibre-native/issues/4414"
         },
