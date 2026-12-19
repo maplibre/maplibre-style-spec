@@ -543,6 +543,16 @@ For more advanced use cases, in place of `operator`, you can use a custom reduce
 
 Whether to calculate line distance metrics. This is required for line layers that specify [`line-gradient`](<https://maplibre.org/maplibre-style-spec/layers/index.md#line-gradient>) values.
 
+### heightMode
+
+*Optional [enum](<https://maplibre.org/maplibre-style-spec/types/index.md#enum>). Possible values: `none`, `ground`, `absolute`. Defaults to `"none"`.*
+
+Experimental. How to draw the Z coordinates of positions. Only `line` layers read them for now, and support for `circle` and `symbol` layers is planned. A position without a Z coordinate has a height of 0.
+
+- `none`: Z coordinates are ignored.
+- `ground`: Z coordinates are meters above the terrain, or above zero without terrain.
+- `absolute`: Z coordinates are meters above zero.
+
 ### generateId
 
 *Optional [boolean](<https://maplibre.org/maplibre-style-spec/types/index.md#boolean>). Defaults to `false`.*
