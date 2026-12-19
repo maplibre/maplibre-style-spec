@@ -4,7 +4,7 @@
 - Add experimental `heightMode` to GeoJSON sources, so `line` layers can draw their Z coordinates as meters above the terrain or above zero ([#2077](https://github.com/maplibre/maplibre-style-spec/pull/2077)) (by [@lucaswoj](https://github.com/lucaswoj))
 
 ### 🐞 Bug fixes
-- _...Add new stuff here..._
+- Count a UTF-16 surrogate pair as a single position for the start index of the `index-of` expression ([#2055](https://github.com/maplibre/maplibre-style-spec/pull/2055)) (by [@MSedgeMC](https://github.com/MSedgeMC))
 
 ## 27.6.0
 ### ✨ Features and improvements
