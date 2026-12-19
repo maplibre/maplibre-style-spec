@@ -70,7 +70,12 @@ export class IndexOf implements Expression {
         }
 
         if (isValidNativeType(haystack, ['string'])) {
-            const rawIndex = haystack.indexOf(needle, fromIndex);
+            // Positions in a string count a UTF-16 surrogate pair as a single code point, but
+            // String#indexOf takes a UTF-16 code unit index, so convert the search start.
+            const codePoints = [...haystack];
+            const start = fromIndex === undefined ? 0 : Math.max(0, fromIndex);
+            const rawFromIndex = codePoints.slice(0, start).join('').length;
+            const rawIndex = haystack.indexOf(needle, rawFromIndex);
             if (rawIndex === -1) {
                 return -1;
             } else {
