@@ -1,6 +1,7 @@
 ## main
 ### ✨ Features and improvements
 - _...Add new stuff here..._
+- Add `symbol-collision-groups` layout property for `symbol` layers to control which layers collide with each other ([#822](https://github.com/maplibre/maplibre-style-spec/issues/822))
 - Add experimental `heightMode` to GeoJSON sources, so `line` layers can draw their Z coordinates as meters above the terrain or above zero ([#2077](https://github.com/maplibre/maplibre-style-spec/pull/2077)) (by [@lucaswoj](https://github.com/lucaswoj))
 
 ### 🐞 Bug fixes

@@ -1,0 +1,102 @@
+{
+  "version": 8,
+  "state": {
+    "separatePins": {
+      "default": true
+    }
+  },
+  "sources": {
+    "pois": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "valid-single-group",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": ["pins"]
+      }
+    },
+    {
+      "id": "valid-default-and-named",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": ["default", "pins"]
+      }
+    },
+    {
+      "id": "valid-empty",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": []
+      }
+    },
+    {
+      "id": "valid-literal-expression",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": ["literal", ["all"]]
+      }
+    },
+    {
+      "id": "valid-zoom-expression",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": [
+          "step",
+          ["zoom"],
+          ["literal", ["default"]],
+          14,
+          ["literal", ["pins"]]
+        ]
+      }
+    },
+    {
+      "id": "valid-global-state-expression",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": [
+          "case",
+          ["boolean", ["global-state", "separatePins"], false],
+          ["literal", ["pins"]],
+          ["literal", ["default"]]
+        ]
+      }
+    },
+    {
+      "id": "invalid-string",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": "pins"
+      }
+    },
+    {
+      "id": "invalid-element-type",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": [123]
+      }
+    },
+    {
+      "id": "invalid-feature-expression",
+      "type": "symbol",
+      "source": "pois",
+      "layout": {
+        "symbol-collision-groups": ["array", "string", ["get", "groups"]]
+      }
+    }
+  ]
+}

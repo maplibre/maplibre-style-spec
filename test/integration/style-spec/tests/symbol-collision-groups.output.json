@@ -1,0 +1,17 @@
+[
+  {
+    "message": "layers[6].layout.symbol-collision-groups: array expected, string found",
+    "severity": "error",
+    "line": 82
+  },
+  {
+    "message": "layers[7].layout.symbol-collision-groups[0]: string expected, number found",
+    "severity": "error",
+    "line": 90
+  },
+  {
+    "message": "layers[8].layout.symbol-collision-groups: data expressions not supported",
+    "severity": "error",
+    "line": 98
+  }
+]
