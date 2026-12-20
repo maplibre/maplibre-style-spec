@@ -1764,7 +1764,7 @@
       "default": [
         "default"
       ],
-      "doc": "Experimental. Collision groups that this layer belongs to. Symbols in this layer only collide with symbols in layers that share at least one collision group (including the same layer). Layers that do not set this property belong to the `\"default\"` group; include `\"default\"` alongside other group names to collide with both unmodified layers and named groups. An empty array `[]` disables collisions with all symbols, including within the same layer. Within matching collision groups, [`icon-overlap`](layers/#icon-overlap), [`text-overlap`](layers/#text-overlap), [`icon-allow-overlap`](layers/#icon-allow-overlap), [`text-allow-overlap`](layers/#text-allow-overlap), [`icon-ignore-placement`](layers/#icon-ignore-placement), and [`text-ignore-placement`](layers/#text-ignore-placement) continue to control overlap and placement behavior.",
+      "doc": "Experimental. Named collision groups this layer belongs to. Symbols only collide with symbols whose layer shares at least one group (including their own layer). The default group is `\"default\"`, which can be combined with other names (for example `[\"default\", \"pins\"]`). An empty array `[]` collides with nothing.",
       "example": [
         "pins"
       ],
