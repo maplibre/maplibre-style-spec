@@ -801,6 +801,8 @@ Radius of the ambient occlusion effect applied to the ground around the base of 
 
 The display of line endings.
 
+![Visual comparison of butt, round and square line-cap](<https://maplibre.org/maplibre-style-spec/assets/line-cap.svg>)
+
 - `butt`: A cap with a squared-off end which is drawn to the exact endpoint of the line.
 - `round`: A cap with a rounded end which is drawn beyond the endpoint of the line at a radius of one-half of the line's width and centered on the endpoint of the line.
 - `square`: A cap with a squared-off end which is drawn beyond the endpoint of the line at a distance of one-half of the line's width.
@@ -816,6 +818,8 @@ The display of line endings.
 *[Layout](<#layout>) property. Optional [enum](<https://maplibre.org/maplibre-style-spec/types/index.md#enum>). Possible values: `bevel`, `round`, `miter`. Defaults to `"miter"`.*
 
 The display of lines when joining.
+
+![Visual comparison of bevel, round and miter line-join](<https://maplibre.org/maplibre-style-spec/assets/line-join.svg>)
 
 - `bevel`: A join with a squared-off end which is drawn beyond the endpoint of the line at a distance of one-half of the line's width.
 - `round`: A join with a rounded end which is drawn beyond the endpoint of the line at a radius of one-half of the line's width and centered on the endpoint of the line.
