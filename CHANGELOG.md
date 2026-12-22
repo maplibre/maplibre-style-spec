@@ -1,14 +1,20 @@
 ## main
 ### ✨ Features and improvements
 - _...Add new stuff here..._
-- Add illustrations of the `line-cap` and `line-join` values to the docs ([#741](https://github.com/maplibre/maplibre-style-spec/issues/741))
-- Add experimental `heightMode` to GeoJSON sources, so `line` layers can draw their Z coordinates as meters above the terrain or above zero ([#2077](https://github.com/maplibre/maplibre-style-spec/pull/2077)) (by [@lucaswoj](https://github.com/lucaswoj))
 
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
 
-## 27.6.0
+## 27.7.0
+
 ### ✨ Features and improvements
+
+- Add experimental `heightMode` to GeoJSON sources, so `line` layers can draw their Z coordinates as meters above the terrain or above zero ([#2077](https://github.com/maplibre/maplibre-style-spec/pull/2077)) (by [@lucaswoj](https://github.com/lucaswoj))
+
+## 27.6.0
+
+### ✨ Features and improvements
+
 - Add `light.ambient-color` and `light.ambient-intensity` properties to configure ambient lighting independently of the directional light ([#2053](https://github.com/maplibre/maplibre-style-spec/pull/2053)) (by [@Raphy177](https://github.com/Raphy177))
 
 ## 27.5.0
