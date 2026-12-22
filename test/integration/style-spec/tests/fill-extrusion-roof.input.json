@@ -95,6 +95,71 @@
       "layout": {
         "fill-extrusion-roof-shape": ["feature-state", "roof_shape"]
       }
+    },
+    {
+      "id": "valid-side-hipped-roof",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "side_hipped",
+        "fill-extrusion-roof-direction": 180
+      }
+    },
+    {
+      "id": "valid-side-half-hipped-roof",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "side_half_hipped",
+        "fill-extrusion-roof-direction": 270
+      }
+    },
+    {
+      "id": "valid-double-saltbox-roof",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "double_saltbox"
+      }
+    },
+    {
+      "id": "valid-quadruple-saltbox-roof",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "quadruple_saltbox"
+      }
+    },
+    {
+      "id": "valid-cone-roof",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "cone"
+      }
+    },
+    {
+      "id": "valid-onion-roof",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "onion"
+      }
+    },
+    {
+      "id": "hyphenated-side-half-hipped-roof",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "side_half-hipped"
+      }
     }
   ]
 }

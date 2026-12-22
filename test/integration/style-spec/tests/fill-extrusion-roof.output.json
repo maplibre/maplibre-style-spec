@@ -1,6 +1,6 @@
 [
   {
-    "message": "layers[2].layout.fill-extrusion-roof-shape: expected one of [flat, skillion, gabled, hipped, half_hipped, pyramidal, mansard, gambrel, saltbox, round, dome], \"half-hipped\" found",
+    "message": "layers[2].layout.fill-extrusion-roof-shape: expected one of [flat, skillion, gabled, hipped, half_hipped, side_hipped, side_half_hipped, pyramidal, mansard, gambrel, saltbox, double_saltbox, quadruple_saltbox, round, dome, cone, onion], \"half-hipped\" found",
     "severity": "error",
     "line": 59
   },
@@ -18,5 +18,10 @@
     "message": "layers[6].layout.fill-extrusion-roof-shape: \"feature-state\" data expressions are not supported with layout properties.",
     "severity": "error",
     "line": 96
+  },
+  {
+    "message": "layers[13].layout.fill-extrusion-roof-shape: expected one of [flat, skillion, gabled, hipped, half_hipped, side_hipped, side_half_hipped, pyramidal, mansard, gambrel, saltbox, double_saltbox, quadruple_saltbox, round, dome, cone, onion], \"side_half-hipped\" found",
+    "severity": "error",
+    "line": 161
   }
 ]
