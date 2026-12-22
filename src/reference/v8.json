@@ -6683,6 +6683,25 @@
           "ios": "https://github.com/maplibre/maplibre-native/issues/5251"
         }
       }
+    },
+    "ground-intensity": {
+      "type": "number",
+      "property-type": "data-constant",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "expression": {
+        "interpolated": true,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "transition": true,
+      "doc": "Intensity of lighting applied to ground layers (on a scale from 0 to 1). `0` leaves ground layers unlit; `1` applies the full ambient and directional light.",
+      "example": 1,
+      "sdk-support": {
+        "basic functionality": {}
+      }
     }
   },
   "sky": {
