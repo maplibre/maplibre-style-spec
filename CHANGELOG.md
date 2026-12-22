@@ -6,18 +6,15 @@
 - _...Add new stuff here..._
 
 ## 27.7.0
+
 ### ✨ Features and improvements
-- Add illustrations of the `line-cap` and `line-join` values to the docs ([#741](https://github.com/maplibre/maplibre-style-spec/issues/741))
+
 - Add experimental `heightMode` to GeoJSON sources, so `line` layers can draw their Z coordinates as meters above the terrain or above zero ([#2077](https://github.com/maplibre/maplibre-style-spec/pull/2077)) (by [@lucaswoj](https://github.com/lucaswoj))
 
-### 🐞 Bug fixes
-- docs: illustrate line-cap and line-join values ([#2096](https://github.com/maplibre/maplibre-style-spec/pull/2096)) (by [@AbdeldjalilChougui](https://github.com/AbdeldjalilChougui))
-- docs: drop fog's 3D terrain requirement ([#2080](https://github.com/maplibre/maplibre-style-spec/pull/2080)) (by [@sargunv](https://github.com/sargunv))
-- docs: mark GL JS 6.23.0 support for wall ambient occlusion, ambient light, and distance-from-camera ([#2081](https://github.com/maplibre/maplibre-style-spec/pull/2081)) (by [@sargunv](https://github.com/sargunv))
-- Run expression fixtures through evaluate, as renderers do ([#2070](https://github.com/maplibre/maplibre-style-spec/pull/2070)) (by [@jasperwchen](https://github.com/jasperwchen))
-
 ## 27.6.0
+
 ### ✨ Features and improvements
+
 - Add `light.ambient-color` and `light.ambient-intensity` properties to configure ambient lighting independently of the directional light ([#2053](https://github.com/maplibre/maplibre-style-spec/pull/2053)) (by [@Raphy177](https://github.com/Raphy177))
 
 ## 27.5.0
