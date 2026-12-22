@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 180" font-size="16" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="780" height="180" fill="#fff"/>
+  <!-- 1: bevel -->
+  <g transform="translate(0, 0)">
+    <text x="130" y="24" text-anchor="middle">line-join: bevel</text>
+    <polyline points="40,155 130,75 220,155" fill="none" stroke="#1f77b4" stroke-width="30" stroke-linejoin="bevel" stroke-miterlimit="2"/>
+    <!-- line geometry -->
+    <polyline points="40,155 130,75 220,155" fill="none" stroke="#d62728" stroke-width="2"/>
+    <circle cx="130" cy="75" r="4" fill="#d62728"/>
+  </g>
+  <!-- 2: round -->
+  <g transform="translate(260, 0)">
+    <text x="130" y="24" text-anchor="middle">line-join: round</text>
+    <polyline points="40,155 130,75 220,155" fill="none" stroke="#1f77b4" stroke-width="30" stroke-linejoin="round" stroke-miterlimit="2"/>
+    <!-- line geometry -->
+    <polyline points="40,155 130,75 220,155" fill="none" stroke="#d62728" stroke-width="2"/>
+    <circle cx="130" cy="75" r="4" fill="#d62728"/>
+  </g>
+  <!-- 3: miter -->
+  <g transform="translate(520, 0)">
+    <text x="130" y="24" text-anchor="middle">line-join: miter</text>
+    <polyline points="40,155 130,75 220,155" fill="none" stroke="#1f77b4" stroke-width="30" stroke-linejoin="miter" stroke-miterlimit="2"/>
+    <!-- line geometry -->
+    <polyline points="40,155 130,75 220,155" fill="none" stroke="#d62728" stroke-width="2"/>
+    <circle cx="130" cy="75" r="4" fill="#d62728"/>
+  </g>
+</svg>

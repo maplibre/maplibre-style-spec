@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 140" font-size="16" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="780" height="140" fill="#fff"/>
+  <!-- 1: butt -->
+  <g transform="translate(0, 0)">
+    <text x="130" y="24" text-anchor="middle">line-cap: butt</text>
+    <line x1="70" y1="85" x2="190" y2="85" stroke="#1f77b4" stroke-width="40" stroke-linecap="butt"/>
+    <!-- line geometry -->
+    <line x1="70" y1="85" x2="190" y2="85" stroke="#d62728" stroke-width="2"/>
+    <circle cx="70" cy="85" r="4" fill="#d62728"/>
+    <circle cx="190" cy="85" r="4" fill="#d62728"/>
+  </g>
+  <!-- 2: round -->
+  <g transform="translate(260, 0)">
+    <text x="130" y="24" text-anchor="middle">line-cap: round</text>
+    <line x1="70" y1="85" x2="190" y2="85" stroke="#1f77b4" stroke-width="40" stroke-linecap="round"/>
+    <!-- line geometry -->
+    <line x1="70" y1="85" x2="190" y2="85" stroke="#d62728" stroke-width="2"/>
+    <circle cx="70" cy="85" r="4" fill="#d62728"/>
+    <circle cx="190" cy="85" r="4" fill="#d62728"/>
+  </g>
+  <!-- 3: square -->
+  <g transform="translate(520, 0)">
+    <text x="130" y="24" text-anchor="middle">line-cap: square</text>
+    <line x1="70" y1="85" x2="190" y2="85" stroke="#1f77b4" stroke-width="40" stroke-linecap="square"/>
+    <!-- line geometry -->
+    <line x1="70" y1="85" x2="190" y2="85" stroke="#d62728" stroke-width="2"/>
+    <circle cx="70" cy="85" r="4" fill="#d62728"/>
+    <circle cx="190" cy="85" r="4" fill="#d62728"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+[
+  {
+    "message": "sources.invalid.heightMode: expected one of [none, ground, absolute], \"terrain\" found",
+    "severity": "error",
+    "line": 22
+  }
+]

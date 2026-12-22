@@ -10,7 +10,6 @@
       ]
     }
   },
-  "useDefault": true,
   "expression": [
     "feature-state",
     "color"
@@ -37,12 +36,9 @@
       "type": "color"
     },
     "outputs": [
-      [
-        0,
-        0,
-        0,
-        0
-      ],
+      {
+        "error": "layers[0].paint.some-property: Could not parse color from value 'null' Falling back to rgba(0,0,0,0)."
+      },
       [
         0,
         0,
