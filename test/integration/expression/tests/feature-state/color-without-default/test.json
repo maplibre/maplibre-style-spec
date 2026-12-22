@@ -1,0 +1,50 @@
+{
+  "propertySpec": {
+    "type": "color",
+    "property-type": "data-driven",
+    "expression": {
+      "interpolated": true,
+      "parameters": [
+        "zoom",
+        "feature"
+      ]
+    }
+  },
+  "expression": [
+    "feature-state",
+    "color"
+  ],
+  "inputs": [
+    [
+      {},
+      {}
+    ],
+    [
+      {},
+      {
+        "featureState": {
+          "color": "blue"
+        }
+      }
+    ]
+  ],
+  "expected": {
+    "compiled": {
+      "result": "success",
+      "isFeatureConstant": false,
+      "isZoomConstant": true,
+      "type": "color"
+    },
+    "outputs": [
+      {
+        "error": "layers[0].paint.some-property: Could not parse color from value 'null' Falling back to rgba(0,0,0,0)."
+      },
+      [
+        0,
+        0,
+        1,
+        1
+      ]
+    ]
+  }
+}

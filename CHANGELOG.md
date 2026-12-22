@@ -3,6 +3,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Fall back to transparent when a color property without a default, such as data-driven `fill-outline-color`, evaluates to no value, instead of returning `null` ([#2049](https://github.com/maplibre/maplibre-style-spec/pull/2049))
 - _...Add new stuff here..._
 
 ## 27.7.0
