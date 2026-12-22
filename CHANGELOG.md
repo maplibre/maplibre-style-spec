@@ -1,6 +1,7 @@
 ## main
 ### ✨ Features and improvements
 - _...Add new stuff here..._
+- Add `fill-extrusion-roof-direction-anchor` (`north` / `main-axis`) layout property so `fill-extrusion-roof-direction` can be specified relative to the building footprint's main axis ([#2084](https://github.com/maplibre/maplibre-style-spec/issues/2084)) (by [@sargunv](https://github.com/sargunv))
 
 ### 🐞 Bug fixes
 - Fall back to transparent when a color property without a default, such as data-driven `fill-outline-color`, evaluates to no value, instead of returning `null` ([#2049](https://github.com/maplibre/maplibre-style-spec/pull/2049))

@@ -14,7 +14,8 @@
       "source-layer": "building",
       "layout": {
         "fill-extrusion-roof-shape": "gabled",
-        "fill-extrusion-roof-direction": 90
+        "fill-extrusion-roof-direction": 90,
+        "fill-extrusion-roof-direction-anchor": "main-axis"
       },
       "paint": {
         "fill-extrusion-height": 20,
@@ -29,7 +30,20 @@
       "source-layer": "building",
       "layout": {
         "fill-extrusion-roof-shape": ["get", "roof_shape"],
-        "fill-extrusion-roof-direction": ["to-number", ["get", "roof_direction"]]
+        "fill-extrusion-roof-direction": [
+          "case",
+          ["has", "roof_direction"],
+          ["to-number", ["get", "roof_direction"]],
+          ["==", ["get", "roof_orientation"], "across"],
+          90,
+          0
+        ],
+        "fill-extrusion-roof-direction-anchor": [
+          "case",
+          ["has", "roof_direction"],
+          "north",
+          "main-axis"
+        ]
       },
       "paint": {
         "fill-extrusion-height": ["get", "height"],
@@ -94,6 +108,40 @@
       "source-layer": "building",
       "layout": {
         "fill-extrusion-roof-shape": ["feature-state", "roof_shape"]
+      }
+    },
+    {
+      "id": "valid-north-direction-anchor",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-shape": "skillion",
+        "fill-extrusion-roof-direction": 180,
+        "fill-extrusion-roof-direction-anchor": "north"
+      }
+    },
+    {
+      "id": "unknown-roof-direction-anchor",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-direction": 90,
+        "fill-extrusion-roof-direction-anchor": "east"
+      }
+    },
+    {
+      "id": "feature-state-in-layout-roof-direction-anchor",
+      "type": "fill-extrusion",
+      "source": "vector",
+      "source-layer": "building",
+      "layout": {
+        "fill-extrusion-roof-direction": 90,
+        "fill-extrusion-roof-direction-anchor": [
+          "feature-state",
+          "roof_direction_anchor"
+        ]
       }
     }
   ]

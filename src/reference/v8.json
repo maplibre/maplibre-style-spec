@@ -1360,7 +1360,43 @@
       "minimum": 0,
       "maximum": 360,
       "units": "degrees",
-      "doc": "The direction in which the main roof slope descends, measured in degrees clockwise from north, matching OSM `roof:direction`. For example, `90` means the slope faces east. If omitted, the roof orientation is inferred from the building footprint, typically aligning the ridge with its longest axis.",
+      "doc": "The direction in which the main roof slope descends, measured in degrees clockwise from the reference frame set by [`fill-extrusion-roof-direction-anchor`](layers/#fill-extrusion-roof-direction-anchor). With the default `north` anchor, this is a compass bearing matching OSM `roof:direction` (for example, `90` means the slope faces east, with the ridge running north–south). With `main-axis`, `0` aligns the ridge along the footprint's longest axis (with the main slope descending 90° clockwise from the main axis, oriented in `[0°, 180°)` clockwise from north) and `90` aligns the ridge perpendicular to it. If omitted, the roof orientation is inferred from the building footprint, typically aligning the ridge with its longest axis.",
+      "sdk-support": {
+        "basic functionality": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        },
+        "data-driven styling": {
+          "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
+          "android": "https://github.com/maplibre/maplibre-native/issues/5195",
+          "ios": "https://github.com/maplibre/maplibre-native/issues/5195"
+        }
+      },
+      "expression": {
+        "interpolated": false,
+        "parameters": [
+          "zoom",
+          "feature"
+        ]
+      },
+      "property-type": "data-driven"
+    },
+    "fill-extrusion-roof-direction-anchor": {
+      "type": "enum",
+      "values": {
+        "north": {
+          "doc": "Measures [`fill-extrusion-roof-direction`](layers/#fill-extrusion-roof-direction) in degrees clockwise from north (compass bearing), matching OSM `roof:direction`."
+        },
+        "main-axis": {
+          "doc": "Measures [`fill-extrusion-roof-direction`](layers/#fill-extrusion-roof-direction) in degrees clockwise relative to the building footprint's longest axis, oriented in `[0°, 180°)` clockwise from north. `0` aligns the ridge along the longest axis (with the main slope descending 90° clockwise from that axis; `180` descends to the opposite side), and `90` or `270` aligns the ridge perpendicular to the longest axis (across it, facing opposite sides)."
+        }
+      },
+      "default": "north",
+      "doc": "Controls the frame of reference for [`fill-extrusion-roof-direction`](layers/#fill-extrusion-roof-direction). Ignored when `fill-extrusion-roof-direction` is omitted, and has no effect on non-directional shapes (`flat`, `hipped`, `mansard`, `pyramidal`, `dome`).",
+      "requires": [
+        "fill-extrusion-roof-direction"
+      ],
       "sdk-support": {
         "basic functionality": {
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
