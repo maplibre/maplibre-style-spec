@@ -1398,7 +1398,7 @@
         }
       },
       "default": "butt",
-      "doc": "The display of line endings.",
+      "doc": "The display of line endings.\n\n![Visual comparison of butt, round and square line-cap](assets/line-cap.svg)",
       "sdk-support": {
         "basic functionality": {
           "js": "0.10.0",
@@ -1439,7 +1439,7 @@
         }
       },
       "default": "miter",
-      "doc": "The display of lines when joining.",
+      "doc": "The display of lines when joining.\n\n![Visual comparison of bevel, round and miter line-join](assets/line-join.svg)",
       "sdk-support": {
         "basic functionality": {
           "js": "0.10.0",
