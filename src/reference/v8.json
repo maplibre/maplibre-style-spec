@@ -1758,6 +1758,27 @@
       },
       "property-type": "data-constant"
     },
+    "symbol-collision-groups": {
+      "type": "array",
+      "value": "string",
+      "default": [
+        "default"
+      ],
+      "doc": "Experimental. Named collision groups this layer belongs to. Symbols only collide with symbols whose layer shares at least one group (including their own layer). The default group is `\"default\"`, which can be combined with other names (for example `[\"default\", \"pins\"]`). An empty array `[]` collides with nothing.",
+      "example": [
+        "pins"
+      ],
+      "sdk-support": {
+        "basic functionality": {}
+      },
+      "expression": {
+        "interpolated": false,
+        "parameters": [
+          "zoom"
+        ]
+      },
+      "property-type": "data-constant"
+    },
     "icon-allow-overlap": {
       "type": "boolean",
       "default": false,
