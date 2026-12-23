@@ -66,4 +66,4 @@ repository removed: a file changed on one side only is taken from that side, and
 and listed in the pull request. `localFiles` are the renderer's own files inside those folders, never synced.
 
 To start, a renderer writes the file without `commit` and runs `init`, which copies the tests and assets into its
-folders and records the commit. A test the renderer cannot pass goes on the renderer's own ignore list, not here.
+folders and records the commit. A test a renderer fails is a gap to fix, in the renderer or in the test.
