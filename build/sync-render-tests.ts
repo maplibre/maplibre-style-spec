@@ -88,6 +88,22 @@ function blobHash(content: Buffer): string {
 }
 
 /**
+ * Makes sure a repository has a commit, fetching it from `origin` when it does not. The commit a renderer
+ * synced with can be on no branch, such as the head of a pull request that was squashed when merged, and
+ * GitHub serves such a commit by its id.
+ *
+ * @param repo - The repository's root.
+ * @param commit - The commit's id.
+ */
+function ensureCommit(repo: string, commit: string) {
+    try {
+        git(repo, ['cat-file', '-e', `${commit}^{commit}`]);
+    } catch {
+        git(repo, ['fetch', '--quiet', 'origin', commit]);
+    }
+}
+
+/**
  * Lists a folder as it is in a commit, from git's trees alone, so the files' content need not be fetched.
  *
  * @param repo - The repository's root.
@@ -96,6 +112,7 @@ function blobHash(content: Buffer): string {
  * @returns The files below `folder` in `commit`.
  */
 function readCommit(repo: string, commit: string, folder: string): Tree {
+    ensureCommit(repo, commit);
     const tree: Tree = new Map();
     const output = git(repo, ['ls-tree', '-r', '-z', '--full-tree', commit, '--', `${folder}/`]);
     for (const record of output.split('\0')) {
