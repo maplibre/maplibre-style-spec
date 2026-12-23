@@ -41,3 +41,29 @@ Test options live in `metadata.test` of `style.json`:
 | `pixelRatio` | Device pixel ratio (default 1)                                 |
 | `allowed`    | Allowed fraction of mismatching pixels                         |
 | `operations` | `runtime` only: `[name, ...args]` steps run before the capture |
+
+## Syncing with renderers
+
+Each renderer keeps a copy of `tests/` and `assets/` and runs them with its own harness. Changes travel both ways
+through this repository with [`build/sync-render-tests.ts`](../../../build/sync-render-tests.ts):
+
+- A renderer's daily job runs `pull-spec` from a clone of this repository and opens a pull request in the renderer.
+- This repository's daily job runs `pull-renderer` for each renderer and opens a pull request here.
+
+A renderer describes its copy in `render-test-sync.json` at the root of its repository:
+
+```json
+{
+    "commit": "<the style spec commit the copy was last synced with>",
+    "tests": "test/integration/render/tests/spec",
+    "assets": "test/integration/assets",
+    "localFiles": ["test/integration/assets/test-page.html"]
+}
+```
+
+Only the sync writes `commit`. Comparing both sides with that commit tells a test a renderer added from one this
+repository removed: a file changed on one side only is taken from that side, and a file changed on both is left alone
+and listed in the pull request. `localFiles` are the renderer's own files inside those folders, never synced.
+
+To start, a renderer writes the file without `commit` and runs `init`, which copies the tests and assets into its
+folders and records the commit. A test the renderer cannot pass goes on the renderer's own ignore list, not here.
