@@ -1,6 +1,7 @@
 ## main
 ### ✨ Features and improvements
 - _...Add new stuff here..._
+- Add `side_hipped`, `side_half_hipped`, `double_saltbox`, `quadruple_saltbox`, `cone`, and `onion` values to `fill-extrusion-roof-shape` and clarify roof direction semantics ([#2058](https://github.com/maplibre/maplibre-style-spec/issues/2058)) (by [@sargunv](https://github.com/sargunv))
 
 ### 🐞 Bug fixes
 - Fall back to transparent when a color property without a default, such as data-driven `fill-outline-color`, evaluates to no value, instead of returning `null` ([#2049](https://github.com/maplibre/maplibre-style-spec/pull/2049))

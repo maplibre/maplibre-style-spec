@@ -1313,6 +1313,12 @@
         "half_hipped": {
           "doc": "A gabled roof with hips on the short ends."
         },
+        "side_hipped": {
+          "doc": "A gabled roof that is hipped on one end and vertically gabled on the other. Uses [`fill-extrusion-roof-direction`](layers/#fill-extrusion-roof-direction) to identify the hipped end; falls back to `hipped` when omitted."
+        },
+        "side_half_hipped": {
+          "doc": "A gabled roof that is half-hipped on one end and vertically gabled on the other. Uses [`fill-extrusion-roof-direction`](layers/#fill-extrusion-roof-direction) to identify the half-hipped end; falls back to `half_hipped` when omitted."
+        },
         "pyramidal": {
           "doc": "A roof that rises to a single apex."
         },
@@ -1325,15 +1331,27 @@
         "saltbox": {
           "doc": "An asymmetrical two-sided roof with one long and one short slope."
         },
+        "double_saltbox": {
+          "doc": "A two-sided sloped roof with vertical gable walls and a flat top."
+        },
+        "quadruple_saltbox": {
+          "doc": "A roof that slopes down to the eaves on all sides with a flat top."
+        },
         "round": {
           "doc": "A vaulted roof approximated by a sequence of planes."
         },
         "dome": {
           "doc": "A dome profile extruded radially over the footprint."
+        },
+        "cone": {
+          "doc": "A conical roof that rises smoothly to a single apex."
+        },
+        "onion": {
+          "doc": "A bulbous dome that tapers to a point. Its sides may extend beyond the outer walls of the building. Courtyards remain open."
         }
       },
       "default": "flat",
-      "doc": "The LOD2 roof shape used when extruding the fill. Values are a subset of Overture Maps `roof_shape`. Unknown values fall back to `flat`.\n![fill-extrusion-roof-shape values](assets/fill-extrusion-roof-shape.png)",
+      "doc": "The LOD2 roof shape used when extruding the fill. Values match OpenStreetMap `roof:shape` (normalized to `snake_case`) and Overture Maps `roof_shape`. Unknown values fall back to `flat`.\n![fill-extrusion-roof-shape values](assets/fill-extrusion-roof-shape.png)",
       "sdk-support": {
         "basic functionality": {
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
@@ -1360,7 +1378,7 @@
       "minimum": 0,
       "maximum": 360,
       "units": "degrees",
-      "doc": "The direction in which the main roof slope descends, measured in degrees clockwise from north, matching OSM `roof:direction`. For example, `90` means the slope faces east. If omitted, the roof orientation is inferred from the building footprint, typically aligning the ridge with its longest axis.",
+      "doc": "The bearing of the roof in degrees clockwise from north, matching OSM `roof:direction`. For most directional shapes (`skillion`, `gabled`, `half_hipped`, `gambrel`, `saltbox`, `double_saltbox`, `round`), this is the direction in which the main roof slope descends (for example, `90` means the slope faces east, with the ridge running north–south). For `side_hipped` and `side_half_hipped`, this is the direction the hipped end faces. Has no effect on non-directional shapes (`flat`, `hipped`, `mansard`, `quadruple_saltbox`, `pyramidal`, `cone`, `dome`, `onion`). If omitted, `side_hipped` and `side_half_hipped` fall back to `hipped` and `half_hipped`, and other directional shapes infer their orientation from the building footprint, typically aligning the ridge with its longest axis.",
       "sdk-support": {
         "basic functionality": {
           "js": "https://github.com/maplibre/maplibre-gl-js/issues/9203",
