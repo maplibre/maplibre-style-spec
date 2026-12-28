@@ -75,7 +75,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-jsdoc": "^65.10.0",
     "glob": "^15.0.8",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "oxfmt": "^0.83.0",
     "rolldown": "^1.6.0",
     "rolldown-plugin-dts": "^0.31.2",
