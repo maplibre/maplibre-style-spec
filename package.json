@@ -73,7 +73,7 @@
     "@vitest/ui": "5.1.2",
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
-    "eslint-plugin-jsdoc": "^65.8.6",
+    "eslint-plugin-jsdoc": "^65.10.0",
     "glob": "^15.0.8",
     "globals": "^17.15.0",
     "oxfmt": "^0.83.0",
