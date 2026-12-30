@@ -1,6 +1,6 @@
 [
   {
-    "message": "anchor: expected one of [map, viewport], true found",
+    "message": "anchor: expected one of [map, viewport, planet], true found",
     "severity": "error",
     "line": 10
   },
