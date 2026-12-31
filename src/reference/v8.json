@@ -6502,10 +6502,13 @@
       "default": "viewport",
       "values": {
         "map": {
-          "doc": "The position of the light source is aligned to the rotation of the map."
+          "doc": "The light follows the map center, staying aligned to compass north. Wherever you pan, the light shines from the same compass direction and height above the ground."
         },
         "viewport": {
-          "doc": "The position of the light source is aligned to the rotation of the viewport."
+          "doc": "The light is aligned to the viewport, staying fixed relative to the camera as you pan and rotate."
+        },
+        "planet": {
+          "doc": "The light stays fixed relative to the Earth as a whole, like the sun at a fixed moment in time—panning across the globe moves between day and night. On flat projections such as Mercator, the scene is lit from whatever direction that light has in the sky at the map center, avoiding a jump when transitioning from globe."
         }
       },
       "property-type": "data-constant",
@@ -6516,7 +6519,7 @@
           "zoom"
         ]
       },
-      "doc": "Whether extruded geometries are lit relative to the map or viewport.",
+      "doc": "Whether the light is positioned relative to the map, viewport, or planet.",
       "example": "map",
       "sdk-support": {
         "basic functionality": {
@@ -6528,7 +6531,8 @@
           "js": "6.1.0",
           "android": "13.7.1",
           "ios": "7.0.0"
-        }
+        },
+        "`planet`": {}
       }
     },
     "position": {
@@ -6548,7 +6552,7 @@
           "zoom"
         ]
       },
-      "doc": "Position of the light source relative to lit (extruded) geometries, in `[r radial coordinate, a azimuthal angle, p polar angle]` where r indicates the distance from the center of the base of an object to its light, a indicates the position of the light relative to 0° (0° when `light.anchor` is set to `viewport` corresponds to the top of the viewport, or 0° when `light.anchor` is set to `map` corresponds to due north, and degrees proceed clockwise), and p indicates the height of the light (from 0°, directly above, to 180°, directly below).",
+      "doc": "Position of the light source in `[r, a, p]` spherical coordinates:\n\n- `r` (radial coordinate): distance from the center of the base of an object to the light.\n- `a` (azimuthal angle, degrees clockwise): horizontal direction of the light—`0°` is the top of the viewport when `light.anchor` is `viewport`, due north at the map center when `light.anchor` is `map`, or due north as viewed from `0°N, 0°E` when `light.anchor` is `planet`.\n- `p` (polar angle, `0°` to `180°`): angle from straight overhead (`0°`) to straight below (`180°`).\n\nFor `light.anchor: \"planet\"`, `[a, p]` gives the light's direction in the sky as seen from `0°N, 0°E` (the equator on the prime meridian): `[1.5, 0, 0]` puts it overhead at `0°N, 0°E`, `[1.5, 90, 90]` overhead at `0°N, 90°E`, `[1.5, 0, 90]` overhead at the North Pole, and `[1.5, 0, 180]` overhead at `0°N, 180°E`.",
       "example": [
         1.5,
         90,

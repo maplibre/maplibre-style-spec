@@ -1,6 +1,7 @@
 ## main
 ### ✨ Features and improvements
 - _...Add new stuff here..._
+- Add `planet` value to `light.anchor` for Earth-fixed lighting and clarify `light.anchor` / `light.position` globe semantics ([#2097](https://github.com/maplibre/maplibre-style-spec/issues/2097)) (by [@sargunv](https://github.com/sargunv))
 
 ### 🐞 Bug fixes
 - Fall back to transparent when a color property without a default, such as data-driven `fill-outline-color`, evaluates to no value, instead of returning `null` ([#2049](https://github.com/maplibre/maplibre-style-spec/pull/2049))
